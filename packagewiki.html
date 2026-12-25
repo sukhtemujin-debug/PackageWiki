@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="PackageWiki is a practical encyclopedia of Linux package managers, package formats, repositories, and commands.">
+  <meta name="theme-color" content="#0c0b13">
+  <title>PackageWiki | The Linux Package Encyclopedia</title>
+  <meta name="claude:search" content="PackageWiki is a Linux package manager reference with a practice terminal. Pick a distro, try simulated install, remove and search commands with sample packages, and browse a command library.">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&family=Source+Serif+4:wght@600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #0c0b13;
+  --panel: #14121e;
+  --panel-2: #191625;
+  --line: #ffffff12;
+  --text: #f3efff;
+  --muted: #a49bb8;
+  --soft: #716982;
+  --purple: #b99aff;
+  --purple-bright: #a78bfa;
+  --cyan: #7bdff2;
+  --green: #83e6ba;
+  --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  --sans: "Manrope", Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+code, kbd { font-family: var(--mono); }
+::selection { background: #a78bfa55; color: white; }
+.ambient { position: fixed; z-index: -1; width: 520px; height: 520px; border-radius: 50%; filter: blur(110px); opacity: .12; pointer-events: none; }
+.ambient-one { top: -260px; left: 10%; background: #8155d9; }
+.ambient-two { top: 900px; right: -350px; background: #287ca0; }
+.section-wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+.topbar { height: 76px; padding: 0 max(24px, calc((100vw - 1160px)/2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: #0c0b13d9; backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 20; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; letter-spacing: -.7px; white-space: nowrap; }
+.brand-mark { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: linear-gradient(140deg,#c4a5ff,#7655c8); color: #171020; font-weight: 900; box-shadow: 0 0 24px #a78bfa35; }
+.brand-accent { color: var(--purple); }
+.version-tag, .tag, .command-family { font: 10px var(--mono); letter-spacing: 1px; color: #bca9e5; border: 1px solid #b99aff2c; background: #a78bfa0d; padding: 4px 7px; border-radius: 5px; }
+.topnav { display: flex; align-items: center; gap: 31px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.topnav a:hover, .top-action:hover { color: white; }
+.top-action { font-size: 12px; color: #d7c9f8; font-weight: 800; }
+.top-action span { color: var(--purple); margin-left: 6px; }
+.hero { min-height: 530px; display: flex; align-items: center; justify-content: space-between; gap: 42px; padding-top: 60px; padding-bottom: 60px; }
+.hero-copy { max-width: 590px; position: relative; z-index: 2; }
+.eyebrow { color: #bca9e5; font: 10px var(--mono); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); margin-right: 8px; }
+h1 { font-size: clamp(48px, 6.2vw, 78px); line-height: 1.04; letter-spacing: -5px; margin: 0; font-weight: 800; }
+.gradient-text { background: linear-gradient(100deg,#d5c1ff 0%,#a78bfa 46%,#78d9ed 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-lede { max-width: 550px; color: var(--muted); font-size: 15px; line-height: 1.9; margin: 25px 0 27px; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; padding: 0 17px; border-radius: 8px; font-size: 11px; font-weight: 800; transition: transform .2s, border-color .2s, background .2s; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { color: #171020; background: linear-gradient(110deg,#c5a8ff,#8c75df); box-shadow: 0 8px 28px #9875e52b; }
+.button-primary:hover { box-shadow: 0 10px 35px #9875e550; }
+.button-quiet { border: 1px solid var(--line); color: #d1c9df; background: #ffffff05; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 30px; color: var(--soft); font-size: 10px; }
+.hero-meta i { display: inline-block; width: 5px; height: 5px; background: #8e79c5; border-radius: 50%; margin: 0 6px 1px 0; }
+.hero-decoration { width: 370px; height: 370px; flex: 0 0 370px; position: relative; display: grid; place-items: center; perspective: 1000px; margin-right: 15px; }
+.orbit { position: absolute; width: var(--orbit-size); height: calc(var(--orbit-size) * .56); border: 1px solid var(--orbit-color); border-radius: 50%; transform: rotate(var(--orbit-angle)); transform-style: preserve-3d; animation: orbital-spin var(--orbit-speed) linear infinite; box-shadow: 0 0 13px color-mix(in srgb, var(--orbit-color), transparent 65%); }
+.orbit::after { content: ""; position: absolute; inset: 5px; border: 1px solid #ffffff09; border-radius: 50%; }
+.orbit-1 { --orbit-size: 94px; --orbit-angle: 18deg; --orbit-speed: 7s; --orbit-color: #c4a5ff9c; }
+.orbit-2 { --orbit-size: 137px; --orbit-angle: -32deg; --orbit-speed: 10s; --orbit-color: #91aaff85; }
+.orbit-3 { --orbit-size: 181px; --orbit-angle: 55deg; --orbit-speed: 13s; --orbit-color: #ed9aff80; }
+.orbit-4 { --orbit-size: 226px; --orbit-angle: -62deg; --orbit-speed: 17s; --orbit-color: #ffffff62; }
+.orbit-5 { --orbit-size: 270px; --orbit-angle: 13deg; --orbit-speed: 21s; --orbit-color: #f4ce9170; }
+.orbit-6 { --orbit-size: 315px; --orbit-angle: 73deg; --orbit-speed: 26s; --orbit-color: #82e8ff72; }
+.orbit-7 { --orbit-size: 350px; --orbit-angle: -12deg; --orbit-speed: 32s; --orbit-color: #83e6ba55; }
+@keyframes orbital-spin { from { transform: rotate(var(--orbit-angle)) rotate(0deg); } to { transform: rotate(var(--orbit-angle)) rotate(360deg); } }
+.planet { position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%; transform: translateX(-50%); box-shadow: 0 0 14px currentColor; }
+.planet-purple { background:#c4a5ff;color:#c4a5ff; } .planet-blue { background:#91aaff;color:#91aaff; } .planet-pink { background:#ed9aff;color:#ed9aff; } .planet-white { background:#fff;color:#fff; } .planet-gold { background:#f4ce91;color:#f4ce91; } .planet-cyan { background:#82e8ff;color:#82e8ff; } .planet-green { background:#83e6ba;color:#83e6ba; }
+.solar-core { position: absolute; z-index: 3; width: 76px; height: 76px; border: 1px solid #c4a5ff; border-radius: 23px; display: grid; place-items: center; background: radial-gradient(circle at 35% 25%,#57417e,#21182f 72%); box-shadow: 0 0 27px #a78bfa70,0 0 78px #8b5cf638,inset 0 0 18px #c4a5ff28; animation: core-pulse 4s ease-in-out infinite; }
+.core-label { color: #eee5ff; font-weight: 800; letter-spacing: 2px; font-size: 19px; }
+.core-glow { position: absolute; inset: -11px; border: 1px solid #a78bfa55; border-radius: 30px; animation: glow-pulse 4s ease-in-out infinite; }
+@keyframes core-pulse { 50% { box-shadow: 0 0 42px #a78bfaad,0 0 100px #8b5cf65c,inset 0 0 22px #c4a5ff40; } }
+@keyframes glow-pulse { 0%,100% { transform:scale(.94);opacity:.45; } 50% { transform:scale(1.15);opacity:1; } }
+.orbit-caption { position: absolute; bottom: -4px; color: #71658b; font: 9px var(--mono); letter-spacing: 2px; }
+.search-section { margin-top: -5px; margin-bottom: 78px; }
+.search-box { height: 58px; display: flex; align-items: center; gap: 13px; border: 1px solid #b99aff38; background: #171421; border-radius: 11px; padding: 0 17px; box-shadow: 0 12px 45px #0003, inset 0 1px #ffffff08; }
+.search-icon { color: #b99aff; font-size: 27px; line-height: 1; }
+.search-box input { flex: 1; min-width: 0; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 13px; }
+.search-box input::placeholder { color: #766e85; }
+.search-box kbd { color: #827990; border: 1px solid #ffffff1b; border-radius: 5px; padding: 3px 8px; font-size: 11px; }
+.clear-search { border: 0; background: transparent; color: #8f849f; font-size: 22px; display: none; }
+.search-hint { color: var(--soft); font-size: 10px; margin: 10px 2px 0; }
+.search-suggestion { color: #c7b4f1; border: 0; background: transparent; padding: 0 2px; font: inherit; }
+.search-suggestion:hover { text-decoration: underline; }
+.search-status { color: #c4a5ff; font: 10px var(--mono); min-height: 14px; margin: 8px 2px 0; }
+.section-block { margin-bottom: 94px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 27px; }
+.section-heading .eyebrow { margin-bottom: 9px; }
+h2 { margin: 0; font-size: clamp(29px,3vw,39px); line-height: 1.2; letter-spacing: -1.8px; }
+.section-heading > p { max-width: 460px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.manager-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+.manager-card, .format-card, .concept-card { border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg,#191625,#12111a); transition: transform .2s,border-color .2s,background .2s; }
+.manager-card { min-height: 218px; padding: 19px; display: flex; flex-direction: column; }
+.manager-card:hover, .format-card:hover, .concept-card:hover { transform: translateY(-3px); border-color: #b99aff55; background: linear-gradient(145deg,#211b31,#15131f); }
+.manager-card.featured { border-color: #a78bfa4d; background: linear-gradient(145deg,#211a31,#14121e); }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.manager-icon { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 9px; font-weight: 900; font-size: 15px; }
+.arch-icon { color:#d6c5ff;background:#7654c52c; } .deb-icon { color:#9db4ff;background:#496bd32c; } .fedora-icon { color:#8ec8ff;background:#267ec02b; } .suse-icon { color:#8ee6a9;background:#36a95a2b; } .gentoo-icon { color:#d7b6ff;background:#8553bb2b; } .void-icon { color:#9fe8ed;background:#359da32b; } .nix-icon { color:#b7caff;background:#5679d52b; } .alpine-icon { color:#9dd8ff;background:#398ac22b; } .flatpak-icon { color:#a7e9c7;background:#36a8752b; } .snap-icon { color:#b5eaff;background:#3b9cc22b; }
+.manager-card h3 { font-size: 17px; letter-spacing: -.5px; margin: 15px 0 5px; }
+.manager-card p, .format-card p, .concept-card p { color: var(--muted); font-size: 11px; line-height: 1.8; margin: 0; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 13px; margin-top: auto; color: var(--soft); font-size: 9px; }
+.card-foot b { color: #c9b9e8; font: 9px var(--mono); }
+.card-foot a { color: #c9b2ff; font-weight: 800; }
+.no-results { margin-top: 15px; padding: 22px; text-align: center; color: var(--muted); border: 1px dashed #ffffff2b; border-radius: 10px; font-size: 12px; }
+.format-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+.format-card { padding: 19px; min-height: 190px; }
+.format-symbol { display: inline-grid; place-items: center; min-width: 63px; height: 36px; padding: 0 9px; border-radius: 7px; font: 12px var(--mono); font-weight: 500; }
+.deb-symbol { color:#a8baff;background:#5b75d62a; } .rpm-symbol { color:#ffbdad;background:#b65e4828; } .arch-symbol { color:#c9b7ff;background:#8a66d62b; } .flatpak-symbol { color:#a8e5c4;background:#399c6a2b; } .appimage-symbol { color:#ffc8a0;background:#c47a4228; } .apk-symbol { color:#9ed9ff;background:#398ac22b; }
+.format-card h3 { margin: 14px 0 5px; font-size: 14px; }
+.format-note { display: inline-block; margin-top: 14px; color: #a995d4; font: 9px var(--mono); letter-spacing: .5px; }
+.notice { display: flex; gap: 13px; align-items: flex-start; padding: 14px 16px; border: 1px solid #d2ae6b32; background: #d2ae6b0b; border-radius: 9px; margin-bottom: 25px; }
+.notice-icon { flex: 0 0 20px; width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid #d2ae6b80; color: #e8c987; border-radius: 50%; font: 11px var(--mono); }
+.notice p { color: #b8ad99; font-size: 10px; line-height: 1.8; margin: 0; }
+.notice b { color: #e6d1a5; }
+.subtle-notice { margin: 0 0 17px; border-color: #a78bfa30; background: #a78bfa09; }
+.subtle-notice .notice-icon { color: #c4a5ff; border-color: #a78bfa77; }
+.subtle-notice p { color: #b6abc9; }
+.command-section { margin-top: 29px; padding: 22px; border: 1px solid var(--line); border-radius: 13px; background: #111019b8; }
+.command-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 19px; }
+.command-heading h3 { margin: 0; font-size: 17px; }
+.command-heading p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+.command-family { margin-left: auto; white-space: nowrap; }
+.command-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.command-card { min-width: 0; padding: 14px; border: 1px solid #ffffff10; background: #191724; border-radius: 9px; }
+.command-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px; }
+.command-top > span { color: #9f91b9; font: 9px var(--mono); letter-spacing: 1px; }
+.copy-command { color: #bba5ed; background: #a78bfa10; border: 1px solid #a78bfa30; border-radius: 5px; padding: 4px 8px; font: 9px var(--mono); }
+.copy-command:hover { color: white; background: #a78bfa28; }
+.command-card > code { display: block; overflow-wrap: anywhere; color: #d8c9ff; font-size: 11px; line-height: 1.7; padding: 9px 10px; background: #0d0c13; border-radius: 6px; border: 1px solid #ffffff0c; }
+.command-card p { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 10px 0 0; }
+.command-card p code, .notice code { color: #d9caff; font-size: .95em; }
+.concept-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.concept-card { padding: 17px; min-height: 190px; }
+.concept-number { display: block; color: #927bc7; font: 10px var(--mono); margin-bottom: 23px; }
+.concept-card h3 { margin: 0 0 7px; font-size: 13px; }
+.distro-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; background: #14121d; }
+.distro-table { border-collapse: collapse; width: 100%; min-width: 680px; text-align: left; font-size: 11px; }
+.distro-table th { color: #a99abb; background: #1b1827; font: 9px var(--mono); letter-spacing: 1px; text-transform: uppercase; }
+.distro-table th, .distro-table td { padding: 14px 17px; border-bottom: 1px solid var(--line); }
+.distro-table tr:last-child td { border-bottom: 0; }
+.distro-table td { color: #c4bbd2; }
+.distro-table td:first-child { color: #eee8fa; font-weight: 800; }
+.distro-table code { color: #d0baff; font-size: 10px; }
+.table-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; }
+.table-dot.purple { background:#b99aff; } .table-dot.orange { background:#f0a77e; } .table-dot.blue { background:#80b9f1; } .table-dot.green { background:#8de0a5; } .table-dot.cyan { background:#83dce4; } .table-dot.pink { background:#e2a0ed; }
+.closing { display: flex; align-items: end; justify-content: space-between; gap: 25px; padding: 35px; border: 1px solid #a78bfa30; border-radius: 15px; background: radial-gradient(ellipse at 80% 10%,#7956bd20,transparent 50%),#171421; margin-bottom: 65px; }
+.closing .eyebrow { margin-bottom: 10px; }
+.closing h2 { font-size: clamp(25px,3vw,35px); }
+.closing p { max-width: 570px; color: var(--muted); font-size: 11px; margin: 13px 0 0; }
+.footer { min-height: 86px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 20px; color: var(--soft); font-size: 10px; }
+.footer .brand { font-size: 14px; }
+.footer .brand-mark { width: 25px; height: 25px; }
+.footer p { margin-right: auto; }
+.footer-note { font: 9px var(--mono); }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media (max-width: 950px) {
+  .topnav { gap: 17px; }
+  .hero { gap: 10px; }
+  .hero-decoration { transform: scale(.82); margin: -25px -20px -25px 0; }
+  .manager-grid, .format-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .concept-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+  .section-wrap { width: min(100% - 32px,560px); }
+  .topbar { height: 64px; padding: 0 16px; }
+  .topnav { display: none; }
+  .top-action { font-size: 10px; }
+  .version-tag { display: none; }
+  .hero { min-height: auto; padding-top: 70px; padding-bottom: 55px; }
+  .hero-decoration { display: none; }
+  h1 { font-size: clamp(48px,14vw,68px); letter-spacing: -3.5px; }
+  .hero-lede { font-size: 13px; }
+  .hero-meta { gap: 10px 15px; }
+  .search-section { margin-bottom: 58px; }
+  .search-box { height: 54px; padding: 0 12px; }
+  .search-box input { font-size: 11px; }
+  .search-box kbd { display: none; }
+  .section-block { margin-bottom: 66px; }
+  .section-heading { display: block; }
+  .section-heading > p { margin-top: 12px; }
+  .manager-grid, .format-grid, .command-grid, .concept-grid { grid-template-columns: 1fr; }
+  .manager-card { min-height: 190px; }
+  .format-card { min-height: auto; }
+  .concept-card { min-height: 150px; }
+  .concept-number { margin-bottom: 13px; }
+  .command-section { padding: 13px; }
+  .command-heading { flex-wrap: wrap; }
+  .command-family { margin-left: auto; }
+  .closing { display: block; padding: 23px; }
+  .closing .button { margin-top: 22px; }
+  .footer { flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; gap: 10px 15px; }
+  .footer p { width: 100%; order: 3; margin: 0; }
+  .footer-note { margin-left: auto; }
+}
+
+/* Plain handbook look */
+:root { --bg:#191a1c; --line:#393c41; --text:#e8e6e1; --muted:#b0ada6; --soft:#8a877f; --link:#8fb8f0; --mono:"IBM Plex Mono",monospace; --sans:"IBM Plex Sans",system-ui,sans-serif; }
+.topbar { background:var(--bg); backdrop-filter:none; }
+h1,h2,h3,.brand { font-family:"Source Serif 4",Georgia,serif; letter-spacing:0; }
+h1 { font-size:clamp(38px,5vw,56px); line-height:1.15; }
+h2 { font-size:30px; }
+.gradient-text { background:none; color:inherit; }
+.brand-mark { background:var(--text); color:var(--bg); box-shadow:none; border-radius:4px; }
+.brand-accent, .card-foot a, .search-suggestion, .top-action { color:var(--link); }
+.hero { min-height:0; padding:56px 0 40px; }
+.hero-lede { font-size:17px; line-height:1.7; }
+.button, .button-primary { background:none; border:1px solid var(--line); color:var(--text); box-shadow:none; border-radius:5px; font-size:14px; }
+.button-primary { background:var(--link); border-color:var(--link); color:#111; }
+.button:hover { transform:none; }
+.section-block { margin-bottom:68px; }
+.section-heading { border-bottom:1px solid var(--line); padding-bottom:10px; }
+.section-heading > p, .manager-card p, .format-card p, .concept-card p, .command-card p, .command-heading p, .notice p { font-size:14px; line-height:1.65; }
+.manager-card, .format-card, .concept-card, .manager-card.featured { background:none; border:0; border-top:1px solid var(--line); border-radius:0; min-height:0; padding:16px 2px; }
+.manager-card:hover, .format-card:hover, .concept-card:hover { transform:none; background:none; border-color:var(--link); }
+.command-section, .command-card, .search-box, .distro-table-wrap, .distro-table th { background:#202225; border-color:var(--line); box-shadow:none; border-radius:6px; }
+.card-foot, .card-foot b, .tag, .command-family, .command-top > span, .copy-command { font-size:12px; letter-spacing:0; }
+.tag, .command-family { background:none; border:0; color:var(--soft); }
+.search-section { margin-bottom:56px; }
+.search-box input { font-size:15px; }
+:focus-visible { outline:2px solid var(--link); outline-offset:3px; }
+.other-distro { display:none !important; }
+.lib-pick { display:block; font-size:14px; }
+select, .term-tools button { font:13px var(--sans); color:var(--text); background:#26282c; border:1px solid var(--line); border-radius:4px; padding:6px 9px; }
+.term { border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-top:14px; }
+.term-tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px; background:#202225; font-size:13px; }
+.term-tools span { display:flex; flex-wrap:wrap; gap:6px; }
+.term-title { text-align:center; padding:5px; background:#2d2f33; font-size:12px; color:var(--muted); }
+#term-screen { height:420px; overflow:auto; padding:12px; background:#0d0e0f; color:#d6d6d6; font:13px/1.55 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; }
+#term-screen .err { color:#ff9d94; }
+.term-line { display:flex; white-space:pre-wrap; }
+.term-line input { flex:1; min-width:8ch; border:0; outline:0; padding:0; background:none; color:inherit; font:inherit; }
+#term-screen { white-space:normal; } #term-output { white-space:pre-wrap; }
+
+#terminal { padding-top:28px; }
+:root { padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px); }
+
+/* Polish pass: same colors, more breathing room */
+.section-wrap { width:min(1040px, calc(100% - 40px)); }
+.topbar { padding-inline:max(20px, calc((100% - 1040px)/2)); }
+.topnav a { border-bottom:2px solid transparent; border-radius:0; }
+.topnav a:hover { background:none; border-color:var(--link); }
+.hero { padding:52px 0 28px; }
+.hero-copy { max-width:720px; animation:none; }
+h1 { font-size:clamp(42px,6vw,64px); letter-spacing:-.5px; }
+.hero-lede { font-size:18px; max-width:600px; margin:16px 0 22px; }
+.button, .button-primary { font-size:14px; min-height:44px; border-radius:999px; }
+#terminal { padding-top:0; }
+h2 { font-size:32px; margin-bottom:6px; }
+.section-block { margin-bottom:88px; }
+.section-heading { display:block; margin-bottom:24px; border:0; padding:0; }
+.section-heading > p { max-width:620px; font-size:15px; }
+#terminal .notice { background:none; border:0; padding:0; margin:0; box-shadow:none; }
+.term { border-radius:14px; box-shadow:0 24px 60px #0007; }
+.term-tools { padding:14px 16px; }
+select, .term-tools button { border-radius:8px; }
+.term-tools button:hover, select:hover { border-color:var(--link); }
+.term-title { position:relative; padding:9px; }
+.term-title::before { content:""; position:absolute; left:16px; top:14px; width:10px; height:10px; border-radius:50%; background:#e8837a; box-shadow:17px 0 #e6c06b, 34px 0 #8fcf8a; }
+#term-screen { padding:18px 20px; font-size:13.5px; }
+#term-screen .cmd, #term-prompt { color:#a9d99b; }
+.manager-grid, .format-grid, .concept-grid { gap:14px; }
+.manager-card, .format-card, .concept-card, .manager-card.featured { background:#202225; border:1px solid #2e3135; border-radius:14px; padding:22px; }
+.manager-card:hover, .format-card:hover, .concept-card:hover { background:#24262a; border-color:var(--link); }
+.concept-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.concept-card h3 { font-size:18px; }
+.command-section { border-radius:16px; padding:24px; }
+.command-card { border-radius:10px; background:#24262a; }
+.command-card > code { background:#0d0e0f; font-size:13px; padding:11px 12px; }
+.copy-command { border-radius:999px; }
+.search-box { border-radius:999px; padding-inline:24px; }
+.lib-pick select { margin-left:8px; }
+@media (max-width:680px) { .concept-grid { grid-template-columns:1fr; } .hero { padding-top:36px; } .command-section { padding:14px; } }
+
+/* Solar system */
+.hero { justify-content:space-between; gap:24px; }
+.hero-copy { flex:1; }
+.solar { position:relative; flex:none; width:540px; aspect-ratio:1; container-type:inline-size; border-radius:50%; }
+.solar::before { content:""; position:absolute; inset:0; border-radius:50%; background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent), radial-gradient(1.5px 1.5px at 70% 18%,#fff,transparent), radial-gradient(1px 1px at 85% 62%,#fff,transparent), radial-gradient(1.5px 1.5px at 33% 78%,#fff,transparent), radial-gradient(1px 1px at 55% 44%,#fff,transparent), radial-gradient(1px 1px at 12% 58%,#fff,transparent), radial-gradient(1px 1px at 62% 88%,#fff,transparent); animation:twinkle 3s ease-in-out infinite alternate; }
+.sun { position:absolute; inset:0; margin:auto; width:14cqw; height:14cqw; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff3c4,#e6a93c 70%); color:#2b1b00; font:700 3.6cqw var(--mono); animation:sunpulse 3.5s ease-in-out infinite; }
+.orb { position:absolute; inset:0; margin:auto; width:var(--d); height:var(--d); border:1px solid #ffffff1f; border-radius:50%; pointer-events:none; transform:rotate(var(--a)); animation:orbit var(--t) linear infinite; }
+.globe { position:absolute; top:0; left:50%; translate:-50% -50%; width:max(34px,9cqw); aspect-ratio:1; padding:0; border:1px solid #ffffff55; border-radius:50%; color:#fff; font:500 clamp(8px,1.9cqw,11px) var(--mono); pointer-events:auto; transform:rotate(calc(-1 * var(--a))); animation:counter var(--t) linear infinite; box-shadow:inset -5px -6px 10px #0006, 0 0 14px #0008; }
+.globe:hover { scale:1.2; }
+.solar:hover .orb, .solar:hover .globe, .solar:focus-within .orb, .solar:focus-within .globe { animation-play-state:paused; }
+@keyframes orbit { to { rotate:360deg; } }
+@keyframes counter { to { rotate:-360deg; } }
+@keyframes twinkle { from { opacity:.25; } to { opacity:.9; } }
+@keyframes sunpulse { 0%,100% { box-shadow:0 0 24px #e6a93c77; } 50% { box-shadow:0 0 52px #e6a93ccc; } }
+@media (max-width:980px) { .hero { flex-direction:column; align-items:flex-start; } .solar { width:min(540px,100%); align-self:center; } }
+
+/* Distro logo colors */
+.arch-icon { --c:#1793d1; } .deb-icon { --c:#d70a53; } .fedora-icon { --c:#3c6eb4; } .suse-icon { --c:#73ba25; } .gentoo-icon { --c:#54487a; } .void-icon { --c:#478061; } .nix-icon { --c:#5277c3; } .alpine-icon { --c:#0d597f; } .flatpak-icon { --c:#4a90d9; } .snap-icon { --c:#e95420; }
+.manager-icon { background:var(--c); color:#fff; }
+.manager-card:has(.arch-icon), .command-section#pacman-commands { --c:#1793d1; }
+.manager-card:has(.deb-icon), #apt-commands { --c:#d70a53; }
+.manager-card:has(.fedora-icon), #dnf-commands { --c:#3c6eb4; }
+.manager-card:has(.suse-icon), #zypper-commands { --c:#73ba25; }
+.manager-card:has(.gentoo-icon), #portage-commands { --c:#7a6bab; }
+.manager-card:has(.void-icon), #xbps-commands { --c:#478061; }
+.manager-card:has(.nix-icon), #nix-commands { --c:#7ebae4; }
+.manager-card:has(.alpine-icon), #apk-commands { --c:#2f86b5; }
+.manager-card:has(.flatpak-icon), #flatpak-commands { --c:#4a90d9; }
+.manager-card:has(.snap-icon), #snap-commands { --c:#e95420; }
+.manager-card, .manager-card.featured, .command-section { border-top:3px solid var(--c); }
+.manager-card:hover { border-color:var(--c); }
+.term { border-top:3px solid var(--c); transition:border-color .4s; }
+.table-dot.purple { background:#1793d1; } .table-dot.orange { background:#d70a53; } .table-dot.green { background:#7a6bab; } .table-dot.cyan { background:#478061; } .table-dot.pink { background:#2f86b5; }
+
+/* Shells and fastfetch */
+.term-field { flex:1; position:relative; min-width:8ch; display:flex; }
+.term-line .term-field input { width:100%; }
+#term-ghost { position:absolute; left:0; top:0; white-space:pre; pointer-events:none; }
+#term-ghost span { visibility:hidden; }
+#term-ghost b { font-weight:400; color:#6f7278; pointer-events:auto; cursor:pointer; position:relative; z-index:1; }
+#term-screen .art { color:var(--c); font-weight:500; white-space:pre; }
+</style>
+  
+</head>
+<body>
+  
+  
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="PackageWiki home">
+      <span class="brand-mark">P</span>
+      <span>Package<span class="brand-accent">Wiki</span></span>
+      
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#managers">Managers</a>
+      <a href="#formats">Formats</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#commands">Commands</a>
+      <a href="#concepts">Concepts</a>
+    </nav>
+    <a class="top-action" href="#commands">Explore commands</a>
+  </header>
+
+  <main>
+    
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        
+        <h1>Know what you're<br> <span class="gradient-text">installing.</span></h1>
+        <p class="hero-lede">A growing encyclopedia of Linux package managers, software formats, repositories, and the commands that keep a system running.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#managers">Explore package managers</a>
+          <a class="button button-quiet" href="#commands">Browse the command index</a>
+        </div>
+        
+      </div>
+
+        <div class="solar" id="solar" aria-label="Package managers orbiting PKG"></div>
+    </section>
+
+    
+
+    <section class="section-wrap section-block" id="terminal">
+      <h2>Try it in a terminal</h2>
+      <div class="notice" role="note"><span class="notice-icon">!</span><p><b>Example only:</b> you can’t download anything here, and no other packages will work. The sample packages are <code>firefox</code>, <code>git</code>, <code>vim</code>, <code>neovim</code>, <code>curl</code>, <code>htop</code>, <code>python</code>, <code>nodejs</code>, <code>vlc</code> and <code>gimp</code>. Flatpak and Snap offer only some of them.</p></div>
+      <div class="term">
+        <div class="term-tools">
+          <label>Shell <select id="term-shell"><option>bash</option><option>zsh</option><option>fish</option></select></label>
+          <label>Distro <select id="term-distro"></select></label>
+          <label>Package <select id="term-pkg"></select></label>
+          <label>Using <select id="term-tool"><option value="">distro default</option><option value="flatpak">Flatpak</option><option value="snap">Snap</option></select></label>
+          <span><button type="button" data-action="0">Install</button><button type="button" data-action="1">Remove</button><button type="button" data-action="2">Search</button><button type="button" data-action="3">Info</button><button type="button" data-action="4">Update</button><button type="button" data-action="5">List</button></span>
+        </div>
+        <div class="term-title" id="term-title"></div>
+        <div id="term-screen"><div id="term-output" role="log" aria-live="polite"></div>
+          <label class="term-line"><span id="term-prompt"></span><span class="term-field"><span id="term-ghost" aria-hidden="true"></span><input id="term-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-section section-wrap" aria-label="Search PackageWiki">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="site-search" type="search" placeholder="Search managers, commands, formats, or concepts..." autocomplete="off">
+        <kbd> / </kbd>
+        <button id="clear-search" class="clear-search" type="button" aria-label="Clear search">×</button>
+      </div>
+      <p class="search-hint">Try <button class="search-suggestion" data-search="flatpak">flatpak</button>, <button class="search-suggestion" data-search="remove">remove</button>, <button class="search-suggestion" data-search="repository">repository</button>, or <button class="search-suggestion" data-search="dependency">dependency</button>.</p>
+      <p id="search-status" class="search-status" aria-live="polite"></p>
+    </section>
+
+    <section class="section-wrap section-block" id="managers">
+      <div class="section-heading">
+        <div><h2>Package managers</h2></div>
+        <p>Different ecosystems, different philosophies. Pick a manager to understand how your distribution handles software.</p>
+      </div>
+      <div class="manager-grid searchable">
+        <article class="manager-card featured" data-search="pacman arch cachyos manjaro package manager sync install remove upgrade query database pkg.tar.zst">
+          <div class="card-top"><span class="manager-icon arch-icon">P</span><span class="tag">Arch family</span></div>
+          <h3>Pacman</h3><p>The native package manager for Arch Linux and its derivatives, including CachyOS. Fast, direct, and tightly integrated with the system.</p>
+          <div class="card-foot"><span>Format: <b>.pkg.tar.zst</b></span><a href="#pacman-commands">Commands</a></div>
+        </article>
+        <article class="manager-card" data-search="apt debian ubuntu linux mint pop os package manager deb install remove upgrade">
+          <div class="card-top"><span class="manager-icon deb-icon">A</span><span class="tag">Debian family</span></div>
+          <h3>APT</h3><p>The high-level package manager used by Debian and many derivatives. It resolves dependencies using configured repositories.</p>
+          <div class="card-foot"><span>Format: <b>.deb</b></span><a href="#apt-commands">Commands</a></div>
+        </article>
+        <article class="manager-card" data-search="dnf fedora red hat rpm package manager install remove upgrade">
+          <div class="card-top"><span class="manager-icon fedora-icon">D</span><span class="tag">RPM family</span></div>
+          <h3>DNF</h3><p>Fedora's modern package manager. It works with RPM packages and repository metadata to manage system software.</p>
+          <div class="card-foot"><span>Format: <b>.rpm</b></span><a href="#dnf-commands">Commands</a></div>
+        </article>
+        <article class="manager-card" data-search="zypper opensuse suse rpm package manager">
+          <div class="card-top"><span class="manager-icon suse-icon">Z</span><span class="tag">openSUSE</span></div>
+          <h3>Zypper</h3><p>openSUSE's command-line package management tool, known for detailed repository and dependency operations.</p>
+          <div class="card-foot"><span>Format: <b>.rpm</b></span><a href="#zypper-commands">Commands</a></div>
+        </article>
+        <article class="manager-card" data-search="portage gentoo emerge ebuild source compile package manager">
+          <div class="card-top"><span class="manager-icon gentoo-icon">G</span><span class="tag">Gentoo</span></div>
+          <h3>Portage</h3><p>Gentoo's flexible package management system. Its emerge tool builds and installs software based on ebuild recipes.</p>
+          <div class="card-foot"><span>Recipe: <b>ebuild</b></span><a href="#portage-commands">Commands</a></div>
+        </article>
+        <article class="manager-card" data-search="xbps void linux package manager install remove query">
+          <div class="card-top"><span class="manager-icon void-icon">X</span><span class="tag">Void Linux</span></div>
+          <h3>XBPS</h3><p>Void Linux's binary package system. It provides separate tools for installation, removal, and package queries.</p>
+          <div class="card-foot"><span>Format: <b>.xbps</b></span><a href="#xbps-commands">Commands</a></div>
+        </article>
+        <article class="manager-card" data-search="nix nixos declarative reproducible package manager store generations">
+          <div class="card-top"><span class="manager-icon nix-icon">N</span><span class="tag">Cross-distro</span></div>
+          <h3>Nix</h3><p>A functional package manager focused on reproducible builds, isolated package storage, and declarative configuration.</p>
+          <div class="card-foot"><span>Model: <b>Store paths</b></span><a href="#nix-commands">Commands</a></div>
+        </article>
+        <article class="manager-card" data-search="apk alpine linux package manager apk-tools">
+          <div class="card-top"><span class="manager-icon alpine-icon">A</span><span class="tag">Alpine Linux</span></div>
+          <h3>APK</h3><p>Alpine Linux's lightweight package manager, designed for a small, efficient base system.</p>
+          <div class="card-foot"><span>Format: <b>.apk</b></span><a href="#apk-commands">Commands</a></div>
+        </article>
+        <article class="manager-card" data-search="flatpak flathub sandbox runtime desktop applications universal cross distribution">
+          <div class="card-top"><span class="manager-icon flatpak-icon">F</span><span class="tag">Cross-distro apps</span></div>
+          <h3>Flatpak</h3><p>A cross-distribution system for desktop applications. Apps can use shared runtimes and sandbox permissions.</p>
+          <div class="card-foot"><span>Source: <b>Flathub / remotes</b></span><a href="#flatpak-commands">Commands</a></div>
+        </article>
+        <article class="manager-card" data-search="snap canonical ubuntu snapd confinement channels packages">
+          <div class="card-top"><span class="manager-icon snap-icon">S</span><span class="tag">Cross-distro apps</span></div>
+          <h3>Snap</h3><p>Canonical's application packaging and delivery system, commonly associated with Ubuntu and snapd.</p>
+          <div class="card-foot"><span>Format: <b>.snap</b></span><a href="#snap-commands">Commands</a></div>
+        </article>
+      </div>
+      <div id="no-results" class="no-results" hidden>No matching entries. Try a different search term.</div>
+    </section>
+
+    <section class="section-wrap section-block" id="formats">
+      <div class="section-heading">
+        <div><h2>Package formats</h2></div>
+        <p>A package format is the file structure used to distribute software. It is not always the same thing as the package manager.</p>
+      </div>
+      <div class="format-grid searchable">
+        <article class="format-card" data-search="deb Debian Ubuntu package format control scripts dependencies dpkg apt"><div class="format-symbol deb-symbol">.deb</div><h3>Debian package</h3><p>Used by Debian and derivatives. Commonly managed with APT and handled at a lower level by dpkg.</p><span class="format-note">Debian ecosystem</span></article>
+        <article class="format-card" data-search="rpm red hat fedora opensuse package format"><div class="format-symbol rpm-symbol">.rpm</div><h3>RPM package</h3><p>Used across RPM-based distributions such as Fedora and openSUSE. DNF and Zypper manage repository operations.</p><span class="format-note">RPM ecosystem</span></article>
+        <article class="format-card" data-search="pkg.tar.zst Arch pacman package format zstandard"><div class="format-symbol arch-symbol">.pkg</div><h3>Arch package</h3><p>Arch packages commonly use the <code>.pkg.tar.zst</code> filename extension and are managed by pacman.</p><span class="format-note">Arch ecosystem</span></article>
+        <article class="format-card" data-search="flatpak app runtime ref ostree bundle"><div class="format-symbol flatpak-symbol">.flatpak</div><h3>Flatpak app</h3><p>Flatpak apps are normally installed from remotes by application ID. A standalone bundle is also possible.</p><span class="format-note">Cross-distribution</span></article>
+        <article class="format-card" data-search="AppImage portable application executable no install"><div class="format-symbol appimage-symbol">.AppImage</div><h3>AppImage</h3><p>A portable application image. It is generally run directly rather than installed through a system repository.</p><span class="format-note">Portable application</span></article>
+        <article class="format-card" data-search="apk Alpine Linux package format"><div class="format-symbol apk-symbol">.apk</div><h3>Alpine package</h3><p>Alpine's package archive format, managed using the apk-tools command-line utilities.</p><span class="format-note">Alpine ecosystem</span></article>
+      </div>
+    </section>
+
+    
+
+    <section class="section-wrap section-block" id="commands">
+      <div class="section-heading">
+        <div><h2>Command library</h2></div>
+        <p>Commands are grouped by tool. Read the explanation before running commands, especially operations that remove packages or change repositories.</p>
+      </div>
+      <div class="notice"><span class="notice-icon">i</span><p><b>Safety note:</b> commands below are examples. Replace placeholder names with real package names. Review a package manager's proposed transaction before confirming it. Avoid partial upgrades and do not blindly paste commands from the internet.</p></div>
+
+      <label class="lib-pick">Show commands for <select id="lib-distro"></select></label>
+      <div class="command-section searchable" id="pacman-commands" data-search="pacman arch cachyos package install remove upgrade search query sync database clean orphan">
+        <div class="command-heading"><span class="manager-icon arch-icon">P</span><div><h3>Pacman</h3><p>Arch Linux, CachyOS, EndeavourOS, Manjaro and other Arch-based systems.</p></div><span class="command-family">ARCH</span></div>
+        <div class="command-grid">
+          <article class="command-card" data-search="pacman -S install package"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="sudo pacman -S package_name">Copy</button></div><code>sudo pacman -S package_name</code><p>Installs a package from enabled repositories and resolves its required dependencies.</p></article>
+          <article class="command-card" data-search="pacman -Syu update upgrade full system refresh"><div class="command-top"><span>FULL SYSTEM UPDATE</span><button class="copy-command" data-copy="sudo pacman -Syu">Copy</button></div><code>sudo pacman -Syu</code><p>Refreshes repository databases and upgrades installed packages together. This is the normal full-update operation.</p></article>
+          <article class="command-card" data-search="pacman -Ss search"><div class="command-top"><span>SEARCH</span><button class="copy-command" data-copy="pacman -Ss search_term">Copy</button></div><code>pacman -Ss search_term</code><p>Searches enabled repository databases for matching package names and descriptions.</p></article>
+          <article class="command-card" data-search="pacman -Si information info"><div class="command-top"><span>PACKAGE INFO</span><button class="copy-command" data-copy="pacman -Si package_name">Copy</button></div><code>pacman -Si package_name</code><p>Displays repository information such as version, description, dependencies, and download size.</p></article>
+          <article class="command-card" data-search="pacman -Q installed query list"><div class="command-top"><span>LIST INSTALLED</span><button class="copy-command" data-copy="pacman -Q">Copy</button></div><code>pacman -Q</code><p>Lists packages currently recorded as installed on the system.</p></article>
+          <article class="command-card" data-search="pacman -Qs local search installed"><div class="command-top"><span>SEARCH INSTALLED</span><button class="copy-command" data-copy="pacman -Qs search_term">Copy</button></div><code>pacman -Qs search_term</code><p>Searches the local installed-package database, rather than repository listings.</p></article>
+          <article class="command-card" data-search="pacman -Qi local info installed"><div class="command-top"><span>INSTALLED INFO</span><button class="copy-command" data-copy="pacman -Qi package_name">Copy</button></div><code>pacman -Qi package_name</code><p>Shows detailed information about an installed package, including install date and reason.</p></article>
+          <article class="command-card" data-search="pacman -Ql list files package"><div class="command-top"><span>PACKAGE FILES</span><button class="copy-command" data-copy="pacman -Ql package_name">Copy</button></div><code>pacman -Ql package_name</code><p>Lists files installed by a package. Useful for finding binaries, icons, and configuration examples.</p></article>
+          <article class="command-card" data-search="pacman -Qo owner file"><div class="command-top"><span>FIND FILE OWNER</span><button class="copy-command" data-copy="pacman -Qo /path/to/file">Copy</button></div><code>pacman -Qo /path/to/file</code><p>Finds which installed package owns a particular file.</p></article>
+          <article class="command-card" data-search="pacman -R remove uninstall"><div class="command-top"><span>REMOVE</span><button class="copy-command" data-copy="sudo pacman -R package_name">Copy</button></div><code>sudo pacman -R package_name</code><p>Removes the named package. Dependencies installed for it may remain if nothing else needs them.</p></article>
+          <article class="command-card" data-search="pacman -Rs remove dependencies recursive"><div class="command-top"><span>REMOVE UNUSED DEPS</span><button class="copy-command" data-copy="sudo pacman -Rs package_name">Copy</button></div><code>sudo pacman -Rs package_name</code><p>Removes the package and dependencies that were installed with it and are no longer required. Review the removal list.</p></article>
+          <article class="command-card" data-search="pacman -Qdt orphan dependencies"><div class="command-top"><span>FIND ORPHANS</span><button class="copy-command" data-copy="pacman -Qdt">Copy</button></div><code>pacman -Qdt</code><p>Lists installed packages marked as dependencies that are no longer required by another installed package.</p></article>
+          <article class="command-card" data-search="pacman -Sc cache clean"><div class="command-top"><span>CLEAN CACHE</span><button class="copy-command" data-copy="sudo pacman -Sc">Copy</button></div><code>sudo pacman -Sc</code><p>Removes cached package files that are not currently installed. Keeping some cache can help with rollback.</p></article>
+          <article class="command-card" data-search="pacman -Sy partial upgrade caution sync"><div class="command-top"><span>DATABASE REFRESH ONLY</span><button class="copy-command" data-copy="sudo pacman -Sy">Copy</button></div><code>sudo pacman -Sy</code><p>Refreshes package databases without upgrading installed packages. Avoid following this with a standalone install, as partial upgrades are unsupported.</p></article>
+        
+          <article class="command-card" data-search="remove config files too sudo pacman -rns package_name removes the package, unneeded dependencies, and system-wide configuration files tracked by the package. user data in your home folder is not automatically erased."><div class="command-top"><span>REMOVE CONFIG FILES TOO</span><button class="copy-command" data-copy="sudo pacman -Rns package_name">Copy</button></div><code>sudo pacman -Rns package_name</code><p>Removes the package, unneeded dependencies, and system-wide configuration files tracked by the package. User data in your home folder is not automatically erased.</p></article>
+          <article class="command-card" data-search="explicitly installed pacman -qe lists packages marked as explicitly installed rather than pulled in only as dependencies."><div class="command-top"><span>EXPLICITLY INSTALLED</span><button class="copy-command" data-copy="pacman -Qe">Copy</button></div><code>pacman -Qe</code><p>Lists packages marked as explicitly installed rather than pulled in only as dependencies.</p></article>
+          <article class="command-card" data-search="dependency tree pactree package_name displays a dependency tree. the pactree utility is provided by the pacman-contrib package on arch-based systems."><div class="command-top"><span>DEPENDENCY TREE</span><button class="copy-command" data-copy="pactree package_name">Copy</button></div><code>pactree package_name</code><p>Displays a dependency tree. The pactree utility is provided by the pacman-contrib package on Arch-based systems.</p></article>
+          <article class="command-card" data-search="package file list pacman -fl package_name lists files contained in a package in the synchronized repository database. useful before installing."><div class="command-top"><span>PACKAGE FILE LIST</span><button class="copy-command" data-copy="pacman -Fl package_name">Copy</button></div><code>pacman -Fl package_name</code><p>Lists files contained in a package in the synchronized repository database. Useful before installing.</p></article>
+          <article class="command-card" data-search="check package owner pacman -qo /usr/bin/bash finds which installed package owns a file path. replace the example path with the file you want to inspect."><div class="command-top"><span>CHECK PACKAGE OWNER</span><button class="copy-command" data-copy="pacman -Qo /usr/bin/bash">Copy</button></div><code>pacman -Qo /usr/bin/bash</code><p>Finds which installed package owns a file path. Replace the example path with the file you want to inspect.</p></article>
+          <article class="command-card" data-search="verify package files pacman -qk package_name checks whether files recorded for an installed package are present. it is a quick integrity check, not a full security audit."><div class="command-top"><span>VERIFY PACKAGE FILES</span><button class="copy-command" data-copy="pacman -Qk package_name">Copy</button></div><code>pacman -Qk package_name</code><p>Checks whether files recorded for an installed package are present. It is a quick integrity check, not a full security audit.</p></article>
+        </div>
+      </div>
+
+      <div class="command-section searchable" id="apt-commands" data-search="apt debian ubuntu install remove upgrade update purge autoremove search show">
+        <div class="command-heading"><span class="manager-icon deb-icon">A</span><div><h3>APT</h3><p>Debian, Ubuntu, Linux Mint and related distributions.</p></div><span class="command-family">DEBIAN</span></div>
+        <div class="command-grid">
+          <article class="command-card"><div class="command-top"><span>REFRESH LISTS</span><button class="copy-command" data-copy="sudo apt update">Copy</button></div><code>sudo apt update</code><p>Downloads current package indexes from configured repositories. It does not install upgrades by itself.</p></article>
+          <article class="command-card"><div class="command-top"><span>UPGRADE</span><button class="copy-command" data-copy="sudo apt upgrade">Copy</button></div><code>sudo apt upgrade</code><p>Upgrades installed packages when the operation does not require removing other packages.</p></article>
+          <article class="command-card"><div class="command-top"><span>FULL UPGRADE</span><button class="copy-command" data-copy="sudo apt full-upgrade">Copy</button></div><code>sudo apt full-upgrade</code><p>Performs a broader upgrade that may install or remove packages to complete dependency changes. Review the plan.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="sudo apt install package_name">Copy</button></div><code>sudo apt install package_name</code><p>Installs a package and resolves dependencies from configured repositories.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE</span><button class="copy-command" data-copy="sudo apt remove package_name">Copy</button></div><code>sudo apt remove package_name</code><p>Removes the package but generally leaves its system configuration files behind.</p></article>
+          <article class="command-card"><div class="command-top"><span>PURGE</span><button class="copy-command" data-copy="sudo apt purge package_name">Copy</button></div><code>sudo apt purge package_name</code><p>Removes the package and its package-managed system configuration files.</p></article>
+          <article class="command-card"><div class="command-top"><span>AUTOREMOVE</span><button class="copy-command" data-copy="sudo apt autoremove">Copy</button></div><code>sudo apt autoremove</code><p>Offers to remove automatically installed packages that are no longer needed.</p></article>
+          <article class="command-card"><div class="command-top"><span>SEARCH</span><button class="copy-command" data-copy="apt search search_term">Copy</button></div><code>apt search search_term</code><p>Searches package names and descriptions in available package indexes.</p></article>
+          <article class="command-card"><div class="command-top"><span>SHOW DETAILS</span><button class="copy-command" data-copy="apt show package_name">Copy</button></div><code>apt show package_name</code><p>Displays package metadata, including version, dependencies, and description.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALLED PACKAGES</span><button class="copy-command" data-copy="apt list --installed">Copy</button></div><code>apt list --installed</code><p>Lists packages that APT recognizes as installed.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALL LOCAL DEB</span><button class="copy-command" data-copy="sudo apt install ./package.deb">Copy</button></div><code>sudo apt install ./package.deb</code><p>Installs a local Debian package file and can resolve dependencies using configured repositories.</p></article>
+          <article class="command-card"><div class="command-top"><span>DPKG FILE LIST</span><button class="copy-command" data-copy="dpkg -L package_name">Copy</button></div><code>dpkg -L package_name</code><p>Lists files recorded as belonging to an installed Debian package.</p></article>
+        
+          <article class="command-card" data-search="find package provider apt-file search filename searches package file indexes for a filename. requires the optional apt-file tool and its index to be updated."><div class="command-top"><span>FIND PACKAGE PROVIDER</span><button class="copy-command" data-copy="apt-file search filename">Copy</button></div><code>apt-file search filename</code><p>Searches package file indexes for a filename. Requires the optional apt-file tool and its index to be updated.</p></article>
+          <article class="command-card" data-search="download only apt-get download package_name downloads a package file into the current directory without installing it."><div class="command-top"><span>DOWNLOAD ONLY</span><button class="copy-command" data-copy="apt-get download package_name">Copy</button></div><code>apt-get download package_name</code><p>Downloads a package file into the current directory without installing it.</p></article>
+          <article class="command-card" data-search="fix broken dependencies sudo apt --fix-broken install asks apt to repair an incomplete dependency state. inspect the proposed changes before confirming."><div class="command-top"><span>FIX BROKEN DEPENDENCIES</span><button class="copy-command" data-copy="sudo apt --fix-broken install">Copy</button></div><code>sudo apt --fix-broken install</code><p>Asks APT to repair an incomplete dependency state. Inspect the proposed changes before confirming.</p></article>
+          <article class="command-card" data-search="package policy apt-cache policy package_name shows installed and candidate versions and which repositories provide them."><div class="command-top"><span>PACKAGE POLICY</span><button class="copy-command" data-copy="apt-cache policy package_name">Copy</button></div><code>apt-cache policy package_name</code><p>Shows installed and candidate versions and which repositories provide them.</p></article>
+        </div>
+      </div>
+
+      <div class="command-section searchable" id="dnf-commands" data-search="dnf fedora rpm install remove upgrade search info history clean">
+        <div class="command-heading"><span class="manager-icon fedora-icon">D</span><div><h3>DNF</h3><p>Fedora and other DNF-based RPM distributions.</p></div><span class="command-family">RPM</span></div>
+        <div class="command-grid">
+          <article class="command-card"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="sudo dnf install package_name">Copy</button></div><code>sudo dnf install package_name</code><p>Installs a package from enabled repositories and resolves dependencies.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE</span><button class="copy-command" data-copy="sudo dnf remove package_name">Copy</button></div><code>sudo dnf remove package_name</code><p>Removes a package and may also remove dependencies that are no longer needed.</p></article>
+          <article class="command-card"><div class="command-top"><span>UPDATE SYSTEM</span><button class="copy-command" data-copy="sudo dnf upgrade">Copy</button></div><code>sudo dnf upgrade</code><p>Checks repositories and upgrades installed packages to available versions.</p></article>
+          <article class="command-card"><div class="command-top"><span>SEARCH</span><button class="copy-command" data-copy="dnf search search_term">Copy</button></div><code>dnf search search_term</code><p>Searches package names and summaries.</p></article>
+          <article class="command-card"><div class="command-top"><span>PACKAGE INFO</span><button class="copy-command" data-copy="dnf info package_name">Copy</button></div><code>dnf info package_name</code><p>Shows package metadata such as version, repository, and description.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALLED LIST</span><button class="copy-command" data-copy="dnf list installed">Copy</button></div><code>dnf list installed</code><p>Lists packages currently installed and known to DNF.</p></article>
+          <article class="command-card"><div class="command-top"><span>HISTORY</span><button class="copy-command" data-copy="dnf history">Copy</button></div><code>dnf history</code><p>Displays a history of package transactions.</p></article>
+          <article class="command-card"><div class="command-top"><span>CLEAN METADATA</span><button class="copy-command" data-copy="sudo dnf clean all">Copy</button></div><code>sudo dnf clean all</code><p>Removes cached repository metadata and package data. DNF downloads what it needs again.</p></article>
+        
+          <article class="command-card" data-search="list installed dnf list --installed lists packages installed on the system."><div class="command-top"><span>LIST INSTALLED</span><button class="copy-command" data-copy="dnf list --installed">Copy</button></div><code>dnf list --installed</code><p>Lists packages installed on the system.</p></article>
+          <article class="command-card" data-search="find file provider dnf provides /path/to/file finds which available package provides a file path or command."><div class="command-top"><span>FIND FILE PROVIDER</span><button class="copy-command" data-copy="dnf provides /path/to/file">Copy</button></div><code>dnf provides /path/to/file</code><p>Finds which available package provides a file path or command.</p></article>
+          <article class="command-card" data-search="undo transaction sudo dnf history undo transaction_id attempts to reverse a previous transaction. check the proposed changes and package availability first."><div class="command-top"><span>UNDO TRANSACTION</span><button class="copy-command" data-copy="sudo dnf history undo transaction_id">Copy</button></div><code>sudo dnf history undo transaction_id</code><p>Attempts to reverse a previous transaction. Check the proposed changes and package availability first.</p></article>
+          <article class="command-card" data-search="reinstall package sudo dnf reinstall package_name downloads and reinstalls an already installed package from an enabled repository."><div class="command-top"><span>REINSTALL PACKAGE</span><button class="copy-command" data-copy="sudo dnf reinstall package_name">Copy</button></div><code>sudo dnf reinstall package_name</code><p>Downloads and reinstalls an already installed package from an enabled repository.</p></article>
+        </div>
+      </div>
+
+      <div class="command-section searchable" id="zypper-commands" data-search="zypper opensuse refresh update install remove search repositories">
+        <div class="command-heading"><span class="manager-icon suse-icon">Z</span><div><h3>Zypper</h3><p>openSUSE Leap and Tumbleweed.</p></div><span class="command-family">OPENSUSE</span></div>
+        <div class="command-grid">
+          <article class="command-card"><div class="command-top"><span>REFRESH REPOS</span><button class="copy-command" data-copy="sudo zypper refresh">Copy</button></div><code>sudo zypper refresh</code><p>Refreshes metadata for configured repositories.</p></article>
+          <article class="command-card"><div class="command-top"><span>UPDATE</span><button class="copy-command" data-copy="sudo zypper update">Copy</button></div><code>sudo zypper update</code><p>Updates installed packages where updates are available.</p></article>
+          <article class="command-card"><div class="command-top"><span>DISTRIBUTION UPGRADE</span><button class="copy-command" data-copy="sudo zypper dup">Copy</button></div><code>sudo zypper dup</code><p>Performs a distribution upgrade by reconciling installed packages with repository state. Commonly used for Tumbleweed snapshots; understand vendor and repository changes first.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="sudo zypper install package_name">Copy</button></div><code>sudo zypper install package_name</code><p>Installs a package and required dependencies.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE</span><button class="copy-command" data-copy="sudo zypper remove package_name">Copy</button></div><code>sudo zypper remove package_name</code><p>Removes a package after showing the proposed transaction.</p></article>
+          <article class="command-card"><div class="command-top"><span>SEARCH</span><button class="copy-command" data-copy="zypper search search_term">Copy</button></div><code>zypper search search_term</code><p>Searches package metadata in enabled repositories.</p></article>
+          <article class="command-card"><div class="command-top"><span>LIST REPOS</span><button class="copy-command" data-copy="zypper repos">Copy</button></div><code>zypper repos</code><p>Lists configured repositories and their enabled status.</p></article>
+        
+          <article class="command-card" data-search="package details zypper info package_name displays package description, version, repository, and other metadata."><div class="command-top"><span>PACKAGE DETAILS</span><button class="copy-command" data-copy="zypper info package_name">Copy</button></div><code>zypper info package_name</code><p>Displays package description, version, repository, and other metadata.</p></article>
+          <article class="command-card" data-search="list installed zypper search --installed-only lists packages currently installed."><div class="command-top"><span>LIST INSTALLED</span><button class="copy-command" data-copy="zypper search --installed-only">Copy</button></div><code>zypper search --installed-only</code><p>Lists packages currently installed.</p></article>
+          <article class="command-card" data-search="find file provider zypper search --provides filename searches package metadata for packages that provide a file or capability."><div class="command-top"><span>FIND FILE PROVIDER</span><button class="copy-command" data-copy="zypper search --provides filename">Copy</button></div><code>zypper search --provides filename</code><p>Searches package metadata for packages that provide a file or capability.</p></article>
+          <article class="command-card" data-search="clean cache sudo zypper clean --all clears cached repository and package data."><div class="command-top"><span>CLEAN CACHE</span><button class="copy-command" data-copy="sudo zypper clean --all">Copy</button></div><code>sudo zypper clean --all</code><p>Clears cached repository and package data.</p></article>
+        </div>
+      </div>
+
+      <div class="command-section searchable" id="portage-commands" data-search="portage gentoo emerge sync install remove world update">
+        <div class="command-heading"><span class="manager-icon gentoo-icon">G</span><div><h3>Portage / emerge</h3><p>Gentoo Linux.</p></div><span class="command-family">GENTOO</span></div>
+        <div class="command-grid">
+          <article class="command-card"><div class="command-top"><span>SYNC TREE</span><button class="copy-command" data-copy="sudo emerge --sync">Copy</button></div><code>sudo emerge --sync</code><p>Synchronizes the local Portage tree with configured repository data.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="sudo emerge --ask category/package">Copy</button></div><code>sudo emerge --ask category/package</code><p>Builds and installs a package. The <code>--ask</code> option shows the planned actions before proceeding.</p></article>
+          <article class="command-card"><div class="command-top"><span>UPDATE WORLD</span><button class="copy-command" data-copy="sudo emerge --ask --update --deep --newuse @world">Copy</button></div><code>sudo emerge --ask --update --deep --newuse @world</code><p>Updates the selected system set, including deep dependencies and USE-flag changes. This can take time and may require configuration work.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE</span><button class="copy-command" data-copy="sudo emerge --ask --deselect category/package">Copy</button></div><code>sudo emerge --ask --deselect category/package</code><p>Removes a package from the world set. This does not necessarily uninstall it immediately.</p></article>
+          <article class="command-card"><div class="command-top"><span>DEPENDENCY CLEANUP</span><button class="copy-command" data-copy="sudo emerge --ask --depclean">Copy</button></div><code>sudo emerge --ask --depclean</code><p>Proposes removal of packages no longer required. Inspect the proposed list carefully.</p></article>
+        
+          <article class="command-card" data-search="pretend install emerge --pretend category/package shows what portage would install or change without performing the operation."><div class="command-top"><span>PRETEND INSTALL</span><button class="copy-command" data-copy="emerge --pretend category/package">Copy</button></div><code>emerge --pretend category/package</code><p>Shows what Portage would install or change without performing the operation.</p></article>
+          <article class="command-card" data-search="search packages emerge --search search_term searches the portage package tree for matching package names and descriptions."><div class="command-top"><span>SEARCH PACKAGES</span><button class="copy-command" data-copy="emerge --search search_term">Copy</button></div><code>emerge --search search_term</code><p>Searches the Portage package tree for matching package names and descriptions.</p></article>
+          <article class="command-card" data-search="package details emerge --info category/package displays build and environment information relevant to a package."><div class="command-top"><span>PACKAGE DETAILS</span><button class="copy-command" data-copy="emerge --info category/package">Copy</button></div><code>emerge --info category/package</code><p>Displays build and environment information relevant to a package.</p></article>
+          <article class="command-card" data-search="package dependencies emerge --pretend --tree category/package shows a proposed dependency tree without installing anything."><div class="command-top"><span>PACKAGE DEPENDENCIES</span><button class="copy-command" data-copy="emerge --pretend --tree category/package">Copy</button></div><code>emerge --pretend --tree category/package</code><p>Shows a proposed dependency tree without installing anything.</p></article>
+          <article class="command-card" data-search="update config files sudo dispatch-conf reviews and helps merge updated configuration files after package updates."><div class="command-top"><span>UPDATE CONFIG FILES</span><button class="copy-command" data-copy="sudo dispatch-conf">Copy</button></div><code>sudo dispatch-conf</code><p>Reviews and helps merge updated configuration files after package updates.</p></article>
+          <article class="command-card" data-search="rebuild dependencies sudo emerge --ask --emptytree @world rebuilds the selected world set and its dependency tree. this is an advanced, time-consuming operation."><div class="command-top"><span>REBUILD DEPENDENCIES</span><button class="copy-command" data-copy="sudo emerge --ask --emptytree @world">Copy</button></div><code>sudo emerge --ask --emptytree @world</code><p>Rebuilds the selected world set and its dependency tree. This is an advanced, time-consuming operation.</p></article>
+        </div>
+      </div>
+
+      <div class="command-section searchable" id="xbps-commands" data-search="xbps void linux install remove update query search">
+        <div class="command-heading"><span class="manager-icon void-icon">X</span><div><h3>XBPS</h3><p>Void Linux.</p></div><span class="command-family">VOID</span></div>
+        <div class="command-grid">
+          <article class="command-card"><div class="command-top"><span>SYNC REPOS</span><button class="copy-command" data-copy="sudo xbps-install -S">Copy</button></div><code>sudo xbps-install -S</code><p>Synchronizes repository indexes.</p></article>
+          <article class="command-card"><div class="command-top"><span>UPDATE SYSTEM</span><button class="copy-command" data-copy="sudo xbps-install -Su">Copy</button></div><code>sudo xbps-install -Su</code><p>Synchronizes repositories and upgrades installed packages.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="sudo xbps-install package_name">Copy</button></div><code>sudo xbps-install package_name</code><p>Installs a package and its dependencies.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE</span><button class="copy-command" data-copy="sudo xbps-remove package_name">Copy</button></div><code>sudo xbps-remove package_name</code><p>Removes a package from the system.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE ORPHANS</span><button class="copy-command" data-copy="sudo xbps-remove -o">Copy</button></div><code>sudo xbps-remove -o</code><p>Removes orphaned packages that are no longer required by installed packages.</p></article>
+          <article class="command-card"><div class="command-top"><span>SEARCH REPOS</span><button class="copy-command" data-copy="xbps-query -Rs search_term">Copy</button></div><code>xbps-query -Rs search_term</code><p>Searches repository package metadata.</p></article>
+          <article class="command-card"><div class="command-top"><span>LIST INSTALLED</span><button class="copy-command" data-copy="xbps-query -l">Copy</button></div><code>xbps-query -l</code><p>Lists installed packages.</p></article>
+        
+          <article class="command-card" data-search="package details xbps-query -r package_name shows information about a package in the repository index."><div class="command-top"><span>PACKAGE DETAILS</span><button class="copy-command" data-copy="xbps-query -R package_name">Copy</button></div><code>xbps-query -R package_name</code><p>Shows information about a package in the repository index.</p></article>
+          <article class="command-card" data-search="search installed xbps-query -s search_term searches the local installed-package database."><div class="command-top"><span>SEARCH INSTALLED</span><button class="copy-command" data-copy="xbps-query -s search_term">Copy</button></div><code>xbps-query -s search_term</code><p>Searches the local installed-package database.</p></article>
+          <article class="command-card" data-search="show package files xbps-query -f package_name lists files installed by a package."><div class="command-top"><span>SHOW PACKAGE FILES</span><button class="copy-command" data-copy="xbps-query -f package_name">Copy</button></div><code>xbps-query -f package_name</code><p>Lists files installed by a package.</p></article>
+          <article class="command-card" data-search="find file owner xbps-query -o /path/to/file finds the installed package that owns a file."><div class="command-top"><span>FIND FILE OWNER</span><button class="copy-command" data-copy="xbps-query -o /path/to/file">Copy</button></div><code>xbps-query -o /path/to/file</code><p>Finds the installed package that owns a file.</p></article>
+          <article class="command-card" data-search="reinstall package sudo xbps-install -f package_name forces reinstallation of a package. useful for repairing files, but it downloads and replaces package contents."><div class="command-top"><span>REINSTALL PACKAGE</span><button class="copy-command" data-copy="sudo xbps-install -f package_name">Copy</button></div><code>sudo xbps-install -f package_name</code><p>Forces reinstallation of a package. Useful for repairing files, but it downloads and replaces package contents.</p></article>
+          <article class="command-card" data-search="remove package and deps sudo xbps-remove -r package_name removes a package along with unneeded dependencies. check the transaction carefully."><div class="command-top"><span>REMOVE PACKAGE AND DEPS</span><button class="copy-command" data-copy="sudo xbps-remove -R package_name">Copy</button></div><code>sudo xbps-remove -R package_name</code><p>Removes a package along with dependencies nothing else needs. Check the transaction carefully.</p></article>
+          <article class="command-card" data-search="show package reverse deps xbps-query -x package_name shows packages that depend on the selected package."><div class="command-top"><span>SHOW PACKAGE REVERSE DEPS</span><button class="copy-command" data-copy="xbps-query -x package_name">Copy</button></div><code>xbps-query -x package_name</code><p>Shows packages that depend on the selected package.</p></article>
+        </div>
+      </div>
+
+      <div class="command-section searchable" id="nix-commands" data-search="nix nixos profile install search list upgrade remove garbage collect">
+        <div class="command-heading"><span class="manager-icon nix-icon">N</span><div><h3>Nix</h3><p>NixOS and standalone Nix installations.</p></div><span class="command-family">NIX</span></div>
+        <div class="command-grid">
+          <article class="command-card"><div class="command-top"><span>SEARCH</span><button class="copy-command" data-copy="nix search nixpkgs package_name">Copy</button></div><code>nix search nixpkgs package_name</code><p>Searches the nixpkgs package collection for a matching attribute or description.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALL TO PROFILE</span><button class="copy-command" data-copy="nix profile install nixpkgs#package_name">Copy</button></div><code>nix profile install nixpkgs#package_name</code><p>Installs a package into the current user's Nix profile.</p></article>
+          <article class="command-card"><div class="command-top"><span>LIST PROFILE</span><button class="copy-command" data-copy="nix profile list">Copy</button></div><code>nix profile list</code><p>Lists packages installed in the active Nix profile.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE PROFILE ITEM</span><button class="copy-command" data-copy="nix profile remove package_name">Copy</button></div><code>nix profile remove package_name</code><p>Removes a selected item from the current profile. Check the profile list for the correct selector.</p></article>
+          <article class="command-card"><div class="command-top"><span>GARBAGE COLLECT</span><button class="copy-command" data-copy="nix-collect-garbage">Copy</button></div><code>nix-collect-garbage</code><p>Removes unreachable store paths. Older generations may be needed for rollback, so understand what will become unavailable.</p></article>
+        
+          <article class="command-card" data-search="update flake inputs nix flake update updates inputs recorded by the flake in the current directory and writes the new lock file."><div class="command-top"><span>UPDATE FLAKE INPUTS</span><button class="copy-command" data-copy="nix flake update">Copy</button></div><code>nix flake update</code><p>Updates inputs recorded by the flake in the current directory and writes the new lock file.</p></article>
+          <article class="command-card" data-search="build flake output nix build builds the default output described by the flake in the current directory."><div class="command-top"><span>BUILD FLAKE OUTPUT</span><button class="copy-command" data-copy="nix build">Copy</button></div><code>nix build</code><p>Builds the default output described by the flake in the current directory.</p></article>
+          <article class="command-card" data-search="enter dev shell nix develop enters a development shell defined by the current flake or project."><div class="command-top"><span>ENTER DEV SHELL</span><button class="copy-command" data-copy="nix develop">Copy</button></div><code>nix develop</code><p>Enters a development shell defined by the current flake or project.</p></article>
+          <article class="command-card" data-search="show store path nix path-info nixpkgs#package_name prints store path information for a flake installable."><div class="command-top"><span>SHOW STORE PATH</span><button class="copy-command" data-copy="nix path-info nixpkgs#package_name">Copy</button></div><code>nix path-info nixpkgs#package_name</code><p>Prints store path information for a flake installable.</p></article>
+          <article class="command-card" data-search="list generations nix profile history shows profile history on supported nix versions, helping inspect previous profile states."><div class="command-top"><span>LIST GENERATIONS</span><button class="copy-command" data-copy="nix profile history">Copy</button></div><code>nix profile history</code><p>Shows profile history on supported Nix versions, helping inspect previous profile states.</p></article>
+          <article class="command-card" data-search="collect garbage nix-collect-garbage -d removes unreachable store paths and old profile generations. this reduces rollback options, so use deliberately."><div class="command-top"><span>COLLECT GARBAGE</span><button class="copy-command" data-copy="nix-collect-garbage -d">Copy</button></div><code>nix-collect-garbage -d</code><p>Removes unreachable store paths and old profile generations. This reduces rollback options, so use deliberately.</p></article>
+        </div>
+      </div>
+
+      <div class="command-section searchable" id="apk-commands" data-search="apk alpine linux add del update upgrade search info">
+        <div class="command-heading"><span class="manager-icon alpine-icon">A</span><div><h3>APK</h3><p>Alpine Linux.</p></div><span class="command-family">ALPINE</span></div>
+        <div class="command-grid">
+          <article class="command-card"><div class="command-top"><span>UPDATE INDEX</span><button class="copy-command" data-copy="sudo apk update">Copy</button></div><code>sudo apk update</code><p>Refreshes the local package index from configured repositories.</p></article>
+          <article class="command-card"><div class="command-top"><span>UPGRADE</span><button class="copy-command" data-copy="sudo apk upgrade">Copy</button></div><code>sudo apk upgrade</code><p>Upgrades installed packages to available versions.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="sudo apk add package_name">Copy</button></div><code>sudo apk add package_name</code><p>Installs a package and required dependencies.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE</span><button class="copy-command" data-copy="sudo apk del package_name">Copy</button></div><code>sudo apk del package_name</code><p>Removes a package and dependencies that are no longer needed when possible.</p></article>
+          <article class="command-card"><div class="command-top"><span>SEARCH</span><button class="copy-command" data-copy="apk search search_term">Copy</button></div><code>apk search search_term</code><p>Searches available package indexes.</p></article>
+          <article class="command-card"><div class="command-top"><span>PACKAGE INFO</span><button class="copy-command" data-copy="apk info package_name">Copy</button></div><code>apk info package_name</code><p>Displays information about a package.</p></article>
+        
+          <article class="command-card" data-search="list installed apk info lists installed packages."><div class="command-top"><span>LIST INSTALLED</span><button class="copy-command" data-copy="apk info">Copy</button></div><code>apk info</code><p>Lists installed packages.</p></article>
+          <article class="command-card" data-search="package contents apk info -l package_name lists files installed by a package."><div class="command-top"><span>PACKAGE CONTENTS</span><button class="copy-command" data-copy="apk info -L package_name">Copy</button></div><code>apk info -L package_name</code><p>Lists files installed by a package.</p></article>
+          <article class="command-card" data-search="reverse dependencies apk info -r package_name shows packages that depend on the selected package."><div class="command-top"><span>REVERSE DEPENDENCIES</span><button class="copy-command" data-copy="apk info -r package_name">Copy</button></div><code>apk info -r package_name</code><p>Shows packages that depend on the selected package.</p></article>
+          <article class="command-card" data-search="package description apk info -a package_name displays detailed metadata for an installed package."><div class="command-top"><span>PACKAGE DESCRIPTION</span><button class="copy-command" data-copy="apk info -a package_name">Copy</button></div><code>apk info -a package_name</code><p>Displays detailed metadata for an installed package.</p></article>
+          <article class="command-card" data-search="search descriptions apk search -d search_term searches package names and descriptions."><div class="command-top"><span>SEARCH DESCRIPTIONS</span><button class="copy-command" data-copy="apk search -d search_term">Copy</button></div><code>apk search -d search_term</code><p>Searches package names and descriptions.</p></article>
+          <article class="command-card" data-search="simulate changes apk add --simulate package_name shows the changes an install would make without applying them."><div class="command-top"><span>SIMULATE CHANGES</span><button class="copy-command" data-copy="apk add --simulate package_name">Copy</button></div><code>apk add --simulate package_name</code><p>Shows the changes an install would make without applying them.</p></article>
+        </div>
+      </div>
+
+      <div class="command-section searchable" id="flatpak-commands" data-search="flatpak flathub install uninstall update apps remote runtime sandbox permissions">
+        <div class="command-heading"><span class="manager-icon flatpak-icon">F</span><div><h3>Flatpak</h3><p>Cross-distribution desktop applications. Examples use Flathub as the remote.</p></div><span class="command-family">CROSS-DISTRO</span></div>
+        <div class="notice subtle-notice"><span class="notice-icon">i</span><p>Flatpak is mainly an application distribution system, not a replacement for your distribution's system package manager. An app ID such as <code>org.mozilla.firefox</code> identifies an application.</p></div>
+        <div class="command-grid">
+          <article class="command-card"><div class="command-top"><span>SEARCH FLATHUB</span><button class="copy-command" data-copy="flatpak search firefox">Copy</button></div><code>flatpak search firefox</code><p>Searches configured Flatpak remotes for applications matching the search term.</p></article>
+          <article class="command-card"><div class="command-top"><span>ADD FLATHUB</span><button class="copy-command" data-copy="flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo">Copy</button></div><code>flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</code><p>Adds Flathub as a user-level remote by default. Use <code>--system</code> if you intentionally want a system-wide remote.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALL APP</span><button class="copy-command" data-copy="flatpak install flathub org.mozilla.firefox">Copy</button></div><code>flatpak install flathub org.mozilla.firefox</code><p>Installs Firefox from Flathub. Flatpak asks for confirmation and any required runtime downloads.</p></article>
+          <article class="command-card"><div class="command-top"><span>RUN APP</span><button class="copy-command" data-copy="flatpak run org.mozilla.firefox">Copy</button></div><code>flatpak run org.mozilla.firefox</code><p>Launches an installed Flatpak application by its application ID.</p></article>
+          <article class="command-card"><div class="command-top"><span>LIST INSTALLED</span><button class="copy-command" data-copy="flatpak list">Copy</button></div><code>flatpak list</code><p>Lists installed applications and runtimes.</p></article>
+          <article class="command-card"><div class="command-top"><span>SHOW APP INFO</span><button class="copy-command" data-copy="flatpak info org.mozilla.firefox">Copy</button></div><code>flatpak info org.mozilla.firefox</code><p>Displays information about an installed application or runtime.</p></article>
+          <article class="command-card"><div class="command-top"><span>UPDATE EVERYTHING</span><button class="copy-command" data-copy="flatpak update">Copy</button></div><code>flatpak update</code><p>Updates installed Flatpak applications and runtimes.</p></article>
+          <article class="command-card"><div class="command-top"><span>UNINSTALL APP</span><button class="copy-command" data-copy="flatpak uninstall org.mozilla.firefox">Copy</button></div><code>flatpak uninstall org.mozilla.firefox</code><p>Uninstalls the selected application. Its user data is normally retained unless you explicitly remove it.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE UNUSED RUNTIMES</span><button class="copy-command" data-copy="flatpak uninstall --unused">Copy</button></div><code>flatpak uninstall --unused</code><p>Offers to remove runtimes and extensions no longer used by installed apps.</p></article>
+          <article class="command-card"><div class="command-top"><span>LIST REMOTES</span><button class="copy-command" data-copy="flatpak remotes --show-details">Copy</button></div><code>flatpak remotes --show-details</code><p>Shows configured remotes and details such as their URLs and scope.</p></article>
+          <article class="command-card"><div class="command-top"><span>SHOW PERMISSIONS</span><button class="copy-command" data-copy="flatpak info --show-permissions org.mozilla.firefox">Copy</button></div><code>flatpak info --show-permissions org.mozilla.firefox</code><p>Displays the permissions declared for an installed app, such as filesystem and device access.</p></article>
+          <article class="command-card"><div class="command-top"><span>REPAIR INSTALLATION</span><button class="copy-command" data-copy="flatpak repair">Copy</button></div><code>flatpak repair</code><p>Checks and repairs Flatpak installation data. System-wide repair may require elevated privileges.</p></article>
+        
+          <article class="command-card" data-search="update one app flatpak update org.mozilla.firefox updates only the selected application and its required runtime components."><div class="command-top"><span>UPDATE ONE APP</span><button class="copy-command" data-copy="flatpak update org.mozilla.firefox">Copy</button></div><code>flatpak update org.mozilla.firefox</code><p>Updates only the selected application and its required runtime components.</p></article>
+          <article class="command-card" data-search="show remote app info flatpak remote-info flathub org.mozilla.firefox shows information about an application available from a configured remote, without installing it."><div class="command-top"><span>SHOW REMOTE APP INFO</span><button class="copy-command" data-copy="flatpak remote-info flathub org.mozilla.firefox">Copy</button></div><code>flatpak remote-info flathub org.mozilla.firefox</code><p>Shows information about an application available from a configured remote, without installing it.</p></article>
+          <article class="command-card" data-search="show overrides flatpak override --show org.mozilla.firefox displays permission overrides applied to an application."><div class="command-top"><span>SHOW OVERRIDES</span><button class="copy-command" data-copy="flatpak override --show org.mozilla.firefox">Copy</button></div><code>flatpak override --show org.mozilla.firefox</code><p>Displays permission overrides applied to an application.</p></article>
+          <article class="command-card" data-search="show portal permissions flatpak permission-show org.mozilla.firefox shows permissions recorded by the desktop portal permission store for the application."><div class="command-top"><span>SHOW PORTAL PERMISSIONS</span><button class="copy-command" data-copy="flatpak permission-show org.mozilla.firefox">Copy</button></div><code>flatpak permission-show org.mozilla.firefox</code><p>Shows permissions recorded by the desktop portal permission store for the application.</p></article>
+          <article class="command-card" data-search="uninstall and delete data flatpak uninstall --delete-data org.mozilla.firefox uninstalls the app and removes its app-specific user data. this is destructive for that app profile."><div class="command-top"><span>UNINSTALL AND DELETE DATA</span><button class="copy-command" data-copy="flatpak uninstall --delete-data org.mozilla.firefox">Copy</button></div><code>flatpak uninstall --delete-data org.mozilla.firefox</code><p>Uninstalls the app and removes its app-specific user data. This is destructive for that app profile.</p></article>
+          <article class="command-card" data-search="repair user install flatpak repair --user checks and repairs the per-user flatpak installation."><div class="command-top"><span>REPAIR USER INSTALL</span><button class="copy-command" data-copy="flatpak repair --user">Copy</button></div><code>flatpak repair --user</code><p>Checks and repairs the per-user Flatpak installation.</p></article>
+          <article class="command-card" data-search="show history flatpak history displays flatpak installation and update history when supported by the system."><div class="command-top"><span>SHOW HISTORY</span><button class="copy-command" data-copy="flatpak history">Copy</button></div><code>flatpak history</code><p>Displays Flatpak installation and update history when supported by the system.</p></article>
+          <article class="command-card" data-search="list app ids flatpak list --app lists installed applications without listing runtimes."><div class="command-top"><span>LIST APP IDS</span><button class="copy-command" data-copy="flatpak list --app">Copy</button></div><code>flatpak list --app</code><p>Lists installed applications without listing runtimes.</p></article>
+        </div>
+      </div>
+
+      <div class="command-section searchable" id="snap-commands" data-search="snap install remove refresh update list info find snapd">
+        <div class="command-heading"><span class="manager-icon snap-icon">S</span><div><h3>Snap</h3><p>Canonical's application packaging system.</p></div><span class="command-family">SNAP</span></div>
+        <div class="command-grid">
+          <article class="command-card"><div class="command-top"><span>SEARCH</span><button class="copy-command" data-copy="snap find search_term">Copy</button></div><code>snap find search_term</code><p>Searches the Snap Store for matching applications.</p></article>
+          <article class="command-card"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="sudo snap install package_name">Copy</button></div><code>sudo snap install package_name</code><p>Installs a snap package. The snapd service must be available on the distribution.</p></article>
+          <article class="command-card"><div class="command-top"><span>LIST</span><button class="copy-command" data-copy="snap list">Copy</button></div><code>snap list</code><p>Lists installed snaps and their versions.</p></article>
+          <article class="command-card"><div class="command-top"><span>REFRESH</span><button class="copy-command" data-copy="sudo snap refresh">Copy</button></div><code>sudo snap refresh</code><p>Checks for and applies available snap updates.</p></article>
+          <article class="command-card"><div class="command-top"><span>REMOVE</span><button class="copy-command" data-copy="sudo snap remove package_name">Copy</button></div><code>sudo snap remove package_name</code><p>Removes an installed snap.</p></article>
+        
+          <article class="command-card" data-search="show snap details snap info package_name displays publisher, channels, versions, and other information about a snap."><div class="command-top"><span>SHOW SNAP DETAILS</span><button class="copy-command" data-copy="snap info package_name">Copy</button></div><code>snap info package_name</code><p>Displays publisher, channels, versions, and other information about a snap.</p></article>
+          <article class="command-card" data-search="revert snap sudo snap revert package_name reverts a snap to its previously installed revision when that revision is available."><div class="command-top"><span>REVERT SNAP</span><button class="copy-command" data-copy="sudo snap revert package_name">Copy</button></div><code>sudo snap revert package_name</code><p>Reverts a snap to its previously installed revision when that revision is available.</p></article>
+          <article class="command-card" data-search="show snap connections snap connections package_name lists interfaces connected to a snap, which helps inspect its access to system resources."><div class="command-top"><span>SHOW SNAP CONNECTIONS</span><button class="copy-command" data-copy="snap connections package_name">Copy</button></div><code>snap connections package_name</code><p>Lists interfaces connected to a snap, which helps inspect its access to system resources.</p></article>
+          <article class="command-card" data-search="remove with saved data sudo snap remove --purge package_name removes a snap without creating the usual automatic data snapshot. check before using because it discards that recovery path."><div class="command-top"><span>REMOVE WITH SAVED DATA</span><button class="copy-command" data-copy="sudo snap remove --purge package_name">Copy</button></div><code>sudo snap remove --purge package_name</code><p>Removes a snap without creating the usual automatic data snapshot. Check before using because it discards that recovery path.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="concepts">
+      <div class="section-heading">
+        <div><h2>Core concepts</h2></div>
+        <p>Understanding these ideas makes package-manager output much less mysterious.</p>
+      </div>
+      <div class="concept-grid searchable">
+        <article class="concept-card" data-search="repository repo source packages server mirror"><h3>Repository</h3><p>A collection of packages and metadata maintained by a distribution, project, or software publisher. Your package manager downloads from configured repositories.</p></article>
+        <article class="concept-card" data-search="dependency required library software package"><h3>Dependency</h3><p>A package or component another program needs to work. Package managers resolve many dependencies automatically.</p></article>
+        <article class="concept-card" data-search="mirror server repository download mirrorlist"><h3>Mirror</h3><p>A server that hosts a copy of repository data. Mirrors help distribute downloads across regions and reduce load on a single server.</p></article>
+        <article class="concept-card" data-search="package database installed files metadata"><h3>Package database</h3><p>Local records about installed packages, versions, files, and dependencies. Package managers use this to track system state.</p></article>
+        <article class="concept-card" data-search="runtime shared library flatpak application"><h3>Runtime</h3><p>A shared set of libraries and components an application can use. Flatpak runtimes reduce the need for every app to bundle everything.</p></article>
+        <article class="concept-card" data-search="sandbox isolation permissions flatpak security"><h3>Sandbox</h3><p>A boundary that limits what an application can access. Sandboxing can reduce exposure, but actual protection depends on permissions and system configuration.</p></article>
+        <article class="concept-card" data-search="rolling release stable release distribution update"><h3>Release model</h3><p>Rolling distributions update continuously. Fixed-release distributions publish larger, versioned releases with a more defined support period.</p></article>
+        <article class="concept-card" data-search="orphan package unused dependency cleanup"><h3>Orphan package</h3><p>A package installed as a dependency that is no longer required by another installed package. Check before removing it.</p></article>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block distro-section" id="distros">
+      <div class="section-heading">
+        <div><h2>Distribution families</h2></div>
+        <p>Distributions often share a package format or toolchain, but their repositories, release policies, and defaults can differ.</p>
+      </div>
+      <div class="distro-table-wrap">
+        <table class="distro-table">
+          <thead><tr><th>Family</th><th>Examples</th><th>Typical package tooling</th><th>Common format</th></tr></thead>
+          <tbody>
+            <tr><td><span class="table-dot purple"></span> Arch</td><td>Arch, CachyOS, EndeavourOS</td><td>pacman</td><td><code>.pkg.tar.zst</code></td></tr>
+            <tr><td><span class="table-dot orange"></span> Debian</td><td>Debian, Ubuntu, Mint</td><td>APT / dpkg</td><td><code>.deb</code></td></tr>
+            <tr><td><span class="table-dot blue"></span> RPM</td><td>Fedora, RHEL, openSUSE</td><td>DNF / Zypper / RPM</td><td><code>.rpm</code></td></tr>
+            <tr><td><span class="table-dot green"></span> Gentoo</td><td>Gentoo</td><td>Portage / emerge</td><td>ebuild recipes</td></tr>
+            <tr><td><span class="table-dot cyan"></span> Void</td><td>Void Linux</td><td>XBPS</td><td><code>.xbps</code></td></tr>
+            <tr><td><span class="table-dot pink"></span> Alpine</td><td>Alpine Linux</td><td>APK</td><td><code>.apk</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">P</span><span>Package<span class="brand-accent">Wiki</span></span></a><p>An independent learning project about Linux software management.</p><span class="footer-note">Built for curious Linux users · 2026</span></footer>
+<script>
+const searchInput = document.getElementById("site-search");
+const clearButton = document.getElementById("clear-search");
+const searchStatus = document.getElementById("search-status");
+const searchableItems = [...document.querySelectorAll(
+  ".manager-card, .format-card, .command-section, .command-card, .concept-card"
+)];
+
+function runSearch() {
+  const query = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+
+  searchableItems.forEach((item) => {
+    const text = `${item.innerText} ${item.dataset.search || ""}`.toLowerCase();
+    const matches = !query || text.includes(query);
+    item.hidden = !matches;
+    if (matches) visible++;
+  });
+
+  // Hide a command group if every command inside it is hidden.
+  document.querySelectorAll(".command-section").forEach((section) => {
+    const cards = [...section.querySelectorAll(".command-card")];
+    const anyVisible = cards.some((card) => !card.hidden);
+    const sectionMatches = !query || section.dataset.search?.toLowerCase().includes(query);
+    section.hidden = query ? (!anyVisible && !sectionMatches) : false;
+    if (query && sectionMatches && !anyVisible) {
+      cards.forEach((card) => { card.hidden = false; });
+    }
+  });
+
+  // Manager and format cards are counted separately from nested command cards.
+  const managerVisible = [...document.querySelectorAll(".manager-card")].filter((x) => !x.hidden).length;
+  const formatVisible = [...document.querySelectorAll(".format-card")].filter((x) => !x.hidden).length;
+  const commandVisible = [...document.querySelectorAll(".command-card")].filter((x) => !x.hidden).length;
+  const conceptVisible = [...document.querySelectorAll(".concept-card")].filter((x) => !x.hidden).length;
+  const total = managerVisible + formatVisible + commandVisible + conceptVisible;
+
+  searchStatus.textContent = query ? `${total} matching entries` : "";
+  clearButton.style.display = query ? "inline-block" : "none";
+  const noResults = document.getElementById("no-results");
+  noResults.hidden = !query || total !== 0;
+}
+
+searchInput.addEventListener("input", runSearch);
+clearButton.addEventListener("click", () => {
+  searchInput.value = "";
+  runSearch();
+  searchInput.focus();
+});
+
+document.querySelectorAll(".search-suggestion").forEach((button) => {
+  button.addEventListener("click", () => {
+    searchInput.value = button.dataset.search || "";
+    runSearch();
+    searchInput.focus();
+  });
+});
+
+document.addEventListener("keydown", (event) => {
+  const active = document.activeElement;
+  const typing = active && ["INPUT", "TEXTAREA"].includes(active.tagName);
+  if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    searchInput.focus();
+  }
+  if (event.key === "Escape" && active === searchInput) {
+    searchInput.value = "";
+    runSearch();
+    searchInput.blur();
+  }
+});
+
+document.querySelectorAll(".copy-command").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const command = button.dataset.copy;
+    if (!command) return;
+
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(command);
+      button.textContent = "Copied!";
+    } catch {
+      // Fallback for browsers where Clipboard API is unavailable.
+      const temporary = document.createElement("textarea");
+      temporary.value = command;
+      temporary.setAttribute("readonly", "");
+      temporary.style.position = "fixed";
+      temporary.style.opacity = "0";
+      document.body.appendChild(temporary);
+      temporary.select();
+      const copied = document.execCommand("copy");
+      temporary.remove();
+      button.textContent = copied ? "Copied!" : "Select manually";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1300);
+  });
+});
+
+// ---- Practice terminal (simulation only) ----
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // key: [version, MB, dependencies, description]
+  const PKGS = {
+    firefox: ["140.0", 78, ["gtk3", "nss", "dbus-glib"], "Web browser"],
+    git: ["2.50.1", 9, ["curl", "expat", "perl"], "Version control system"],
+    vim: ["9.1.1500", 4, ["vim-runtime", "gpm"], "Text editor"],
+    neovim: ["0.11.3", 7, ["libuv", "luajit", "tree-sitter"], "Modern Vim-based editor"],
+    curl: ["8.15.0", 2, ["libcurl", "openssl", "zlib"], "URL transfer tool"],
+    htop: ["3.4.1", 1, ["ncurses", "libnl"], "Process viewer"],
+    python: ["3.13.5", 22, ["libffi", "sqlite", "readline"], "Programming language"],
+    nodejs: ["24.4.1", 31, ["icu", "libuv", "openssl"], "JavaScript runtime"],
+    vlc: ["3.0.21", 34, ["ffmpeg", "qt5-base", "libdvdread"], "Media player"],
+    gimp: ["3.0.4", 45, ["gegl", "babl", "gtk3"], "Image editor"],
+  };
+  const gentoo = { firefox: "www-client", git: "dev-vcs", vim: "app-editors", neovim: "app-editors", curl: "net-misc", htop: "sys-process", python: "dev-lang", nodejs: "net-libs", vlc: "media-video", gimp: "media-gfx" };
+  const flat = { firefox: "org.mozilla.firefox", vlc: "org.videolan.VLC", gimp: "org.gimp.GIMP", neovim: "io.neovim.nvim" };
+  const snaps = ["firefox", "vlc", "gimp", "htop", "curl", "nodejs", "neovim"];
+  const py3 = (k) => (k === "python" ? "python3" : k);
+
+  // cmds and patterns are in this order: install, remove, search, info, update, list
+  const M = {
+    pacman: { root: true, ver: "-1", cmds: ["sudo pacman -S {p}", "sudo pacman -Rs {p}", "pacman -Ss {p}", "pacman -Si {p}", "sudo pacman -Syu", "pacman -Q"],
+      re: [/^pacman -S [^-]/, /^pacman -R(s|ns)? /, /^pacman -Ss /, /^pacman -[SQ]i /, /^pacman -Syu$/, /^pacman -Q$/] },
+    apt: { root: true, ver: "-1", name: py3, cmds: ["sudo apt install {p}", "sudo apt remove {p}", "apt search {p}", "apt show {p}", "sudo apt update", "apt list --installed"],
+      re: [/^apt(-get)? install /, /^apt(-get)? (remove|purge) /, /^apt search /, /^apt show /, /^apt(-get)? (update|upgrade|full-upgrade)$/, /^apt list --installed$/] },
+    dnf: { root: true, ver: "-1.fc43", name: py3, cmds: ["sudo dnf install {p}", "sudo dnf remove {p}", "dnf search {p}", "dnf info {p}", "sudo dnf upgrade", "dnf list --installed"],
+      re: [/^dnf install /, /^dnf remove /, /^dnf search /, /^dnf info /, /^dnf (upgrade|update)$/, /^dnf list (--)?installed$/] },
+    zypper: { root: true, ver: "-1.1", name: py3, cmds: ["sudo zypper install {p}", "sudo zypper remove {p}", "zypper search {p}", "zypper info {p}", "sudo zypper update", "zypper search --installed-only"],
+      re: [/^zypper (install|in) /, /^zypper (remove|rm) /, /^zypper (search|se) [^-]/, /^zypper info /, /^zypper (refresh|update|dup)$/, /^zypper search --installed-only$/] },
+    emerge: { root: true, ver: "", name: (k) => `${gentoo[k]}/${k}`, cmds: ["sudo emerge --ask {p}", "sudo emerge --ask --depclean {p}", "emerge --search {p}", "emerge --pretend {p}", "sudo emerge --sync", "qlist -I"],
+      re: [/^emerge (--ask )?[^-@]/, /^emerge (--ask )?(--depclean|--deselect) /, /^emerge --search /, /^emerge --pretend /, /^emerge (--sync$|.*@world$)/, /^qlist -I$/] },
+    xbps: { root: true, ver: "_1", name: py3, cmds: ["sudo xbps-install {p}", "sudo xbps-remove -R {p}", "xbps-query -Rs {p}", "xbps-query -R {p}", "sudo xbps-install -Su", "xbps-query -l"],
+      re: [/^xbps-install [^-]/, /^xbps-remove (-R )?[^-]/, /^xbps-query -Rs /, /^xbps-query -R /, /^xbps-install -Su?$/, /^xbps-query -l$/] },
+    nix: { ver: "", name: py3, cmds: ["nix profile install nixpkgs#{p}", "nix profile remove {p}", "nix search nixpkgs {p}", "nix eval nixpkgs#{p}.version", "nix profile upgrade --all", "nix profile list"],
+      re: [/^nix profile (install|add) /, /^nix profile remove /, /^nix search nixpkgs /, /^nix eval /, /^nix (profile upgrade --all|flake update)$/, /^nix profile list$/] },
+    apk: { root: true, ver: "-r0", name: py3, cmds: ["sudo apk add {p}", "sudo apk del {p}", "apk search {p}", "apk info {p}", "sudo apk upgrade", "apk info"],
+      re: [/^apk add [^-]/, /^apk del /, /^apk search /, /^apk info (-a )?[^-]/, /^apk (update|upgrade)$/, /^apk info$/] },
+    flatpak: { ver: "", name: (k) => flat[k], cmds: ["flatpak install flathub {p}", "flatpak uninstall {p}", "flatpak search {p}", "flatpak remote-info flathub {p}", "flatpak update", "flatpak list"],
+      re: [/^flatpak install /, /^flatpak uninstall /, /^flatpak search /, /^flatpak (remote-)?info /, /^flatpak update$/, /^flatpak list( --app)?$/] },
+    snap: { ver: "", name: (k) => (snaps.includes(k) ? { nodejs: "node", neovim: "nvim" }[k] || k : undefined), cmds: ["sudo snap install {p}", "sudo snap remove {p}", "snap find {p}", "snap info {p}", "sudo snap refresh", "snap list"],
+      re: [/^snap install /, /^snap remove /, /^snap find /, /^snap info /, /^snap refresh$/, /^snap list$/] },
+  };
+  // id: [label, manager, kernel]
+  const D = { arch: ["Arch Linux", "pacman", "6.17.9-arch1-1"], debian: ["Debian", "apt", "6.12.57-amd64"], ubuntu: ["Ubuntu", "apt", "6.17.0-8-generic"], fedora: ["Fedora", "dnf", "6.17.8-300.fc43"], opensuse: ["openSUSE Tumbleweed", "zypper", "6.17.9-1-default"], gentoo: ["Gentoo", "emerge", "6.12.58-gentoo"], void: ["Void Linux", "xbps", "6.12.58_1"], nixos: ["NixOS", "nix", "6.12.59"], alpine: ["Alpine Linux", "apk", "6.12.59-0-lts"] };
+  const screen = $("term-output"), input = $("term-input"), distroBox = $("term-distro"), tool = $("term-tool"), pick = $("term-pkg"), lib = $("lib-distro");
+  const installed = {}, past = [];
+  let distro = "arch", mgr = "pacman", at = 0, busy = false, pending = null, cwd = "~";
+  const nameOf = (k, m = mgr) => (M[m].name ? M[m].name(k) : k);
+  const have = () => (installed[distro] ||= new Map());
+  const sleep = (ms) => new Promise((r) => setTimeout(r, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms));
+  const sh = () => $("term-shell").value;
+  const promptText = () => (sh() === "zsh" ? `user@${distro} ${cwd} % ` : sh() === "fish" ? `user@${distro} ${cwd}> ` : distro === "alpine" ? `alpine:${cwd}$ ` : `[user@${distro} ${cwd}]$ `);
+  const notFound = (x) => (sh() === "zsh" ? `zsh: command not found: ${x}` : sh() === "fish" ? `fish: Unknown command: ${x}` : `bash: ${x}: command not found`);
+  const refresh = () => { $("term-prompt").textContent = pending ? pending.q + " " : promptText(); $("term-title").textContent = `user@${distro}: ${cwd}`; };
+
+  function print(text, cls) {
+    const line = document.createElement("div");
+    if (cls) line.className = cls;
+    line.textContent = text || " ";
+    screen.appendChild(line);
+    $("term-screen").scrollTop = $("term-screen").scrollHeight;
+    return line;
+  }
+  async function stream(lines) {
+    for (const text of lines) {
+      if (text.endsWith("%")) {
+        const label = text.slice(0, -1).padEnd(34);
+        const line = print("");
+        for (let p = 0; p <= 4; p++) {
+          line.textContent = `${label} [${"#".repeat(p * 5).padEnd(20, "-")}] ${p * 25}%`;
+          await sleep(60);
+        }
+      } else { print(text); await sleep(110); }
+    }
+  }
+
+  function plan(k) {
+    const [v, mb, deps] = PKGS[k], n = nameOf(k), full = v + M[mgr].ver, all = [...deps, n], c = all.length;
+    const each = (fn) => all.flatMap((x, i) => fn(x, i + 1));
+    const size = `${mb}.00 MiB`;
+    return {
+      pacman: { pre: ["resolving dependencies...", "looking for conflicting packages...", "", `Packages (${c}) ${deps.join("  ")}  ${n}-${full}`, "", `Total Installed Size:  ${size}`, ""], q: ":: Proceed with installation? [Y/n]", post: [`(${c}/${c}) checking keys in keyring%`, `(${c}/${c}) checking package integrity%`, ...each((x, i) => [`(${i}/${c}) installing ${x}%`])] },
+      apt: { pre: ["Reading package lists... Done", "Building dependency tree... Done", "Reading state information... Done", "The following NEW packages will be installed:", "  " + all.join(" "), `0 upgraded, ${c} newly installed, 0 to remove and 0 not upgraded.`, `Need to get ${mb} MB of archives.`], q: "Do you want to continue? [Y/n]", post: [...each((x, i) => [`Get:${i} stable/main amd64 ${x}`]), ...each((x) => [`Unpacking ${x} ...`, `Setting up ${x} ...`])] },
+      dnf: { pre: ["Updating and loading repositories:", "Repositories loaded.", "Package                Arch     Repository", ...all.map((x) => ` ${x.padEnd(22)}x86_64   fedora`), "", "Transaction Summary:", ` Installing: ${c} packages`], q: "Is this ok [y/N]:", no: true, post: [...each((x, i) => [`[${i}/${c}] Installing ${x}%`]), "Complete!"] },
+      zypper: { pre: ["Loading repository data...", "Reading installed packages...", "Resolving package dependencies...", "", `The following ${c} NEW packages are going to be installed:`, "  " + all.join(" "), ""], q: "Continue? [y/n] (y):", post: each((x, i) => [`(${i}/${c}) Installing: ${x} ......[done]`]) },
+      emerge: { pre: ["", "These are the packages that would be merged, in order:", "", "Calculating dependencies... done!", ...deps.map((d) => `[ebuild  N     ] ${d}`), `[ebuild  N     ] ${n}-${v}`, ""], q: "Would you like to merge these packages? [Yes/No]", post: each((x, i) => [`>>> Emerging (${i} of ${c}) ${x}`, `>>> Installing (${i} of ${c}) ${x}`]) },
+      xbps: { pre: ["Name                 Action    Repository", ...all.map((x) => `${x.padEnd(21)}install   current`), "", `Size required on disk:  ${mb}MB`], q: "Do you want to continue? [Y/n]", post: ["[*] Downloading packages", ...each((x) => [`${x}: unpacking ...`, `${x}: installed successfully.`])] },
+      nix: { pre: [`these ${c} paths will be fetched (${size}):`, ...all.map((x) => `  /nix/store/…-${x}`)], post: [...each((x) => [`copying '${x}' from 'https://cache.nixos.org'...`]), "building profile..."] },
+      apk: { pre: [], post: [...each((x, i) => [`(${i}/${c}) Installing ${x}`]), "OK: packages installed"] },
+      flatpak: { pre: ["Looking for matches…", "", "        ID                          Branch   Remote", ` 1.     ${n.padEnd(28)}stable   flathub`, ""], q: "Proceed with these changes to the system installation? [Y/n]:", post: [`Installing ${n}%`, "Installation complete."] },
+      snap: { pre: [], post: [`Download snap "${n}"%`, `${n} ${v} installed`] },
+    }[mgr];
+  }
+
+  const UPDATE = {
+    pacman: [":: Synchronizing package databases...", " core%", " extra%", ":: Starting full system upgrade...", " there is nothing to do"],
+    apt: ["Hit:1 stable InRelease", "Reading package lists... Done", "All packages are up to date."],
+    dnf: ["Updating and loading repositories:", "Repositories loaded.", "Nothing to do."],
+    zypper: ["Loading repository data...", "Reading installed packages...", "Nothing to do."],
+    emerge: [">>> Syncing repository 'gentoo'...", "Calculating dependencies... done!", "Nothing to merge; quitting."],
+    xbps: ["[*] Updating repository index%"], nix: ["unpacking channels...", "no upgrades available"],
+    apk: ["fetch APKINDEX.tar.gz", "OK: system is up to date"], flatpak: ["Looking for updates…", "Nothing to do."], snap: ["All snaps up to date."],
+  };
+  const TOOLS = { apt: "apt", "apt-get": "apt", pacman: "pacman", dnf: "dnf", zypper: "zypper", emerge: "emerge", qlist: "emerge", "xbps-install": "xbps", "xbps-remove": "xbps", "xbps-query": "xbps", nix: "nix", apk: "apk", flatpak: "flatpak", snap: "snap" };
+  const BINS = { python: "python", python3: "python", node: "nodejs", nvim: "neovim", firefox: "firefox", git: "git", vim: "vim", curl: "curl", htop: "htop", vlc: "vlc", gimp: "gimp" };
+
+  function shell(cmd) {
+    const [bin, ...args] = cmd.split(" "), arg = args.join(" ");
+    const [label, , kernel] = D[distro];
+    if (BINS[bin] && args[0] === "--version") return have().has(BINS[bin]) ? [`${bin} ${PKGS[BINS[bin]][0]}`] : null;
+    if (bin === "cd") {
+      const dirs = ["Desktop", "Documents", "Downloads", "Pictures", "projects"];
+      if (!arg || arg === "~" || arg === "..") cwd = "~";
+      else if (cwd === "~" && dirs.includes(arg)) cwd = "~/" + arg;
+      else return [`${sh()}: cd: ${arg}: No such file or directory`];
+      return [];
+    }
+    const out = {
+      ls: cwd === "~" ? ["Desktop  Documents  Downloads  Pictures  projects"] : [],
+      pwd: [cwd.replace("~", "/home/user")], whoami: ["user"], date: [new Date().toString()], echo: [arg],
+      uname: [arg === "-r" ? kernel : arg === "-a" ? `Linux ${distro} ${kernel} x86_64 GNU/Linux` : "Linux"],
+      cat: arg === "/etc/os-release" ? [`NAME="${label}"`, `ID=${distro}`] : [`cat: ${arg}: No such file or directory`],
+      free: ["       total   used   free", "Mem:    15Gi  3.2Gi  9.8Gi", "Swap:  4.0Gi     0B  4.0Gi"],
+      df: ["Filesystem  Size  Used Avail Use% Mounted on", "/dev/sda2   234G   41G  182G  19% /"],
+      fastfetch: [`user@${distro}`, "-------------", `OS: ${label} x86_64`, `Kernel: ${kernel}`, `Shell: ${sh()}`, `Packages: ${612 + have().size} (${D[distro][1]})`, "Memory: 3.2 GiB / 15.5 GiB"],
+      history: past.map((c, i) => `  ${i + 1}  ${c}`),
+      help: ["Shell: ls cd pwd cat /etc/os-release uname whoami date echo free df fastfetch history clear", `Packages on ${label}:`, ...M[D[distro][1]].cmds.map((c) => "  " + c.replace("{p}", nameOf(pick.value, D[distro][1]))), "After installing, try: " + pick.value + " --version"],
+    };
+    return Object.hasOwn(out, bin) ? out[bin] : null;
+  }
+
+  async function run(raw) {
+    raw = raw.trim().replace(/\s+/g, " ");
+    if (pending) {
+      const p = pending; pending = null;
+      print(`${p.q} ${raw}`);
+      const answer = raw.toLowerCase() || (p.no ? "n" : "y");
+      busy = true;
+      if (answer.startsWith("y")) { await stream(p.post); p.done(); } else print("Operation aborted.");
+      busy = false; return refresh();
+    }
+    print(promptText() + raw, "cmd");
+    if (!raw) return;
+    past.push(raw); at = past.length;
+    if (raw === "clear") { screen.textContent = ""; return; }
+    busy = true;
+    await exec(raw);
+    busy = false; refresh();
+  }
+
+  async function exec(raw) {
+    const sudo = raw.startsWith("sudo ");
+    const auto = / (-y|--noconfirm)(?= |$)/.test(raw);
+    const cmd = raw.replace(/^sudo /, "").replace(/ (-y|--noconfirm|--classic)(?= |$)/g, "");
+    const first = cmd.split(" ")[0], m = TOOLS[first];
+    if (first === "fastfetch" || first === "neofetch") return fastfetch();
+    if (["bash", "zsh", "fish"].includes(cmd)) { $("term-shell").value = cmd; return; }
+    if (!m) {
+      const out = shell(cmd);
+      return out ? stream(out) : print(notFound(first), "err");
+    }
+    if (m !== D[distro][1] && m !== "flatpak" && m !== "snap") return print(notFound(first), "err");
+    mgr = m;
+    const action = M[m].re.findIndex((r) => r.test(cmd));
+    if (action < 0) return print(`${first}: this practice shell doesn't simulate that. Type help.`, "err");
+    if ((M[m].root || m === "snap") && !sudo && [0, 1, 4].includes(action) && !cmd.includes("--pretend")) return print("error: you cannot perform this operation unless you are root.", "err");
+    const mine = [...have()].filter(([, by]) => by === m).map(([k]) => k);
+    if (action === 4) return stream(UPDATE[m]);
+    if (action === 5) return stream(mine.length ? mine.map((k) => `${nameOf(k)} ${PKGS[k][0]}${M[m].ver}`) : ["No practice packages installed yet."]);
+
+    const arg = cmd.split(" ").pop().replace("nixpkgs#", "").replace(/\.version$/, "");
+    const key = Object.keys(PKGS).find((k) => nameOf(k) && (arg === nameOf(k) || arg === k));
+    if (!key) return print(`error: target not found: ${arg}\nThis is an example terminal. Try: ${Object.keys(PKGS).map((k) => nameOf(k)).filter(Boolean).join(", ")}`, "err");
+    const [v, mb, deps, about] = PKGS[key], n = nameOf(key), full = v + M[m].ver;
+
+    if (action === 2) return stream([`${n} ${full}${mine.includes(key) ? " [installed]" : ""}`, `    ${about}`]);
+    if (action === 3) return stream([`Name         : ${n}`, `Version      : ${full}`, `Description  : ${about}`, `Depends On   : ${deps.join("  ")}`, `Size         : ${mb}.0 MiB`]);
+    const p = action === 0 ? plan(key) : { pre: ["checking dependencies...", `Packages to remove: ${n}-${full}`, ""], q: ["nix", "apk", "snap"].includes(m) ? "" : "Do you want to remove these packages? [Y/n]", post: [`removing ${n}%`] };
+    if (action === 0 && m === "snap" && ["nodejs", "neovim"].includes(key) && !raw.includes("--classic")) return print(`error: snap "${n}" requires classic confinement. Add --classic.`, "err");
+    if (action === 0 && mine.includes(key)) return print(`${n}-${full} is already installed -- nothing to do.`);
+    if (action === 1 && !mine.includes(key)) return print(`error: target not found: ${n} is not installed`, "err");
+    const done = () => (action === 0 ? have().set(key, m) : have().delete(key));
+    await stream(p.pre);
+    if (cmd.includes("--pretend") || cmd.includes("--simulate")) return;
+    const asks = p.q && !auto && (m !== "emerge" || cmd.includes("--ask"));
+    if (asks) { pending = { ...p, done }; return; }
+    await stream(p.post); done();
+  }
+
+  // Put your own art here to replace a picture, e.g. { arch: "line one\nline two" }
+  const CUSTOM_ART = {};
+  const ART = {
+    arch: String.raw` [####]      [####]
+ [####]--()--[####]
+ [####]  ||  [####]
+        _||_
+       (____)`,
+    debian: String.raw`       /\
+      /  \
+     | () |
+     |    |
+    /| || |\
+   /_|_||_|_\
+      *  *`,
+    ubuntu: String.raw`                .--.
+ -  - - ------ (    )
+- - --------- (  ()  )
+  - - - ------ (    )
+                '--'`,
+    fedora: String.raw`        .---.
+     __/ o o \__
+   (__o__o__o__o__)
+       /     \
+      /  . .  \
+     /  .   .  \ `,
+    opensuse: String.raw`            __
+         .-'  )
+      .-'  .-'
+     (__.-'     *
+       /|\
+      / | \
+     /  |  \ `,
+    gentoo: String.raw`       _.._      *
+     .' .-'
+    /  /     *
+    |  |
+    \  '.___.;
+  *  '._    .'
+        ''''`,
+    void: String.raw`  *
+   \       *
+    \     / \
+     *---*   \
+          \   *
+           *`,
+    nixos: String.raw`        .----.
+      /  o     \
+  ===|==========|===
+      \     o  /
+        '----'`,
+    alpine: String.raw`         |
+       \ | /
+    ----(*)----
+       / | \
+         |       +`,
+  };
+  const VERSIONS = { bash: "5.3", zsh: "5.9", fish: "4.1" };
+
+  function fastfetch() {
+    const [label, m, kernel] = D[distro];
+    const art = (CUSTOM_ART[distro] || ART[distro]).split("\n");
+    const info = [`user@${distro}`, "-".repeat(distro.length + 5), `OS: ${label} x86_64`, `Kernel: ${kernel}`, `Shell: ${sh()} ${VERSIONS[sh()]}`, `Packages: ${612 + have().size} (${m})`, "Terminal: PackageWiki", "Memory: 3.2 GiB / 15.5 GiB"];
+    const wide = $("term-screen").clientWidth > 520;
+    const width = Math.max(...art.map((l) => l.length)) + 3;
+    const rows = wide ? info.map((text, i) => [(art[i] || "").padEnd(width), text]) : [...art.map((l) => [l, ""]), ...info.map((t) => ["", t])];
+    rows.forEach(([left, right]) => {
+      const line = print("");
+      const picture = document.createElement("span");
+      picture.className = "art";
+      picture.textContent = left;
+      line.replaceChildren(picture, right || (left ? "" : " "));
+    });
+  }
+
+  // fish-style autosuggestion
+  const ghost = $("term-ghost");
+  let rest = "";
+  function suggest() {
+    const typed = input.value;
+    const known = [...past].reverse().concat(M[D[distro][1]].cmds.map((c) => c.replace("{p}", nameOf(pick.value, D[distro][1]))), "fastfetch", `${pick.value} --version`, "cat /etc/os-release", "uname -r", "whoami", "history", "clear");
+    const match = sh() === "fish" && typed && !pending && known.find((c) => c.startsWith(typed) && c !== typed);
+    rest = match ? match.slice(typed.length) : "";
+    const hidden = document.createElement("span"), shown = document.createElement("b");
+    hidden.textContent = typed; shown.textContent = rest;
+    ghost.replaceChildren(hidden, shown);
+  }
+  function accept() { input.value += rest; suggest(); input.focus(); }
+
+  const option = (select, value, text) => select.add(new Option(text, value));
+  option(lib, "all", "All distros");
+  Object.entries(D).forEach(([id, [label, m]]) => {
+    option(distroBox, id, label);
+    option(lib, (m === "emerge" ? "portage" : m) + "-commands", label);
+  });
+  option(lib, "flatpak-commands", "Flatpak"); option(lib, "snap-commands", "Snap");
+  Object.keys(PKGS).forEach((k) => option(pick, k, k));
+
+  function filterLibrary() {
+    document.querySelectorAll(".command-section").forEach((s) => s.classList.toggle("other-distro", lib.value !== "all" && s.id !== lib.value));
+  }
+  const showAll = () => { lib.value = "all"; filterLibrary(); };
+  lib.addEventListener("change", () => { $("site-search").value = ""; runSearch(); filterLibrary(); });
+  $("site-search").addEventListener("input", showAll);
+  document.querySelectorAll('.search-suggestion, a[href$="-commands"]').forEach((el) => el.addEventListener("click", showAll));
+
+  function start() {
+    distro = distroBox.value; mgr = D[distro][1]; cwd = "~"; pending = null; screen.textContent = "";
+    print(`${D[distro][0]} practice shell. Type help to see commands.`);
+    refresh();
+  }
+  distroBox.addEventListener("change", () => {
+    if (busy) { distroBox.value = distro; return; }
+    start();
+    lib.value = (D[distro][1] === "emerge" ? "portage" : D[distro][1]) + "-commands";
+    filterLibrary();
+  });
+  document.querySelectorAll("[data-action]").forEach((b) => b.addEventListener("click", () => {
+    if (busy || pending) return;
+    const m = tool.value || D[distro][1], i = Number(b.dataset.action), k = pick.value;
+    if (!nameOf(k, m)) { print(`${k} isn't offered through ${m} in this example.`, "err"); return; }
+    run(M[m].cmds[i].replace("{p}", nameOf(k, m)) + (m === "snap" && i === 0 && ["nodejs", "neovim"].includes(k) ? " --classic" : ""));
+  }));
+  $("term-screen").addEventListener("click", () => { if (!String(getSelection())) input.focus(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.key === "l") { e.preventDefault(); screen.textContent = ""; }
+    else if (e.ctrlKey && e.key === "c" && input.selectionStart === input.selectionEnd && !busy) { e.preventDefault(); print((pending ? pending.q : promptText()) + input.value + "^C"); pending = null; input.value = ""; refresh(); }
+    else if (e.key === "Enter" && !busy) { const value = input.value; input.value = ""; run(value); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      at = Math.max(0, Math.min(past.length, at + (e.key === "ArrowUp" ? -1 : 1)));
+      input.value = past[at] || "";
+    }
+  });
+  input.addEventListener("input", suggest);
+  input.addEventListener("keydown", (e) => {
+    const atEnd = input.selectionStart === input.value.length;
+    if (rest && atEnd && (["ArrowRight", "End", "Tab"].includes(e.key) || (e.ctrlKey && e.key === "f"))) { e.preventDefault(); accept(); }
+    else suggest();
+  });
+  ghost.addEventListener("click", (e) => { e.stopPropagation(); accept(); });
+  $("term-shell").addEventListener("change", () => { refresh(); suggest(); input.focus(); });
+  distroBox.addEventListener("change", suggest);
+  start();
+})();
+
+// ---- Solar system, distro colors and reveal animations ----
+(() => {
+  const system = document.getElementById("solar"), lib = document.getElementById("lib-distro");
+  // name, logo-inspired color, command section
+  const planets = [["pacman", "#1793d1", "pacman"], ["apt", "#d70a53", "apt"], ["dnf", "#3c6eb4", "dnf"], ["zypper", "#73ba25", "zypper"], ["emerge", "#54487a", "portage"], ["xbps", "#478061", "xbps"], ["nix", "#7ebae4", "nix"], ["apk", "#0d597f", "apk"], ["flatpak", "#4a90d9", "flatpak"], ["snap", "#e95420", "snap"]];
+  system.innerHTML = '<div class="sun">PKG</div>';
+  planets.forEach(([name, color, id], i) => {
+    const ring = i % 5;
+    const orbit = document.createElement("div");
+    orbit.className = "orb";
+    // two planets share each ring, on opposite sides
+    orbit.style.cssText = `--d:${28 + ring * 16.5}cqw;--a:${ring * 72 + (i < 5 ? 0 : 180)}deg;--t:${28 + ring * 11}s`;
+    const planet = document.createElement("button");
+    planet.type = "button";
+    planet.className = "globe";
+    planet.textContent = name;
+    planet.style.background = color;
+    if (name === "nix") planet.style.color = "#08131c";
+    planet.setAttribute("aria-label", `Show ${name} commands`);
+    planet.addEventListener("click", () => {
+      lib.value = `${id}-commands`;
+      lib.dispatchEvent(new Event("change"));
+      document.getElementById(lib.value).scrollIntoView();
+    });
+    orbit.appendChild(planet);
+    system.appendChild(orbit);
+  });
+
+  const brand = { arch: "#1793d1", debian: "#d70a53", ubuntu: "#e95420", fedora: "#51a2da", opensuse: "#73ba25", gentoo: "#9b8ec4", void: "#478061", nixos: "#7ebae4", alpine: "#2f86b5" };
+  const distro = document.getElementById("term-distro");
+  const paint = () => document.querySelector(".term").style.setProperty("--c", brand[distro.value]);
+  distro.addEventListener("change", paint);
+  paint();
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const watcher = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.animate([{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }], { duration: 500, easing: "ease-out" });
+      watcher.unobserve(entry.target);
+    }));
+    document.querySelectorAll(".manager-card, .format-card, .concept-card").forEach((card) => watcher.observe(card));
+  }
+})();
+</script>
+</body>
+</html>
