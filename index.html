@@ -8,21 +8,15 @@
   <title>PackageWiki | The Linux Package Encyclopedia</title>
   <meta name="claude:search" content="PackageWiki is a Linux package manager reference with a practice terminal. Pick a distro, try simulated install, remove and search commands with sample packages, and browse a command library.">
   <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&family=Source+Serif+4:wght@600;700&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&family=Source+Serif+4:wght@600;700&display=swap');
 :root {
   color-scheme: dark;
   --bg: #0c0b13;
-  --panel: #14121e;
-  --panel-2: #191625;
   --line: #ffffff12;
   --text: #f3efff;
   --muted: #a49bb8;
   --soft: #716982;
-  --purple: #b99aff;
-  --purple-bright: #a78bfa;
-  --cyan: #7bdff2;
-  --green: #83e6ba;
   --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
   --sans: "Manrope", Inter, system-ui, sans-serif;
 }
@@ -34,23 +28,18 @@ button, input { font: inherit; }
 button { cursor: pointer; }
 code, kbd { font-family: var(--mono); }
 ::selection { background: #a78bfa55; color: white; }
-.ambient { position: fixed; z-index: -1; width: 520px; height: 520px; border-radius: 50%; filter: blur(110px); opacity: .12; pointer-events: none; }
-.ambient-one { top: -260px; left: 10%; background: #8155d9; }
-.ambient-two { top: 900px; right: -350px; background: #287ca0; }
 .section-wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
 .topbar { height: 76px; padding: 0 max(24px, calc((100vw - 1160px)/2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: #0c0b13d9; backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 20; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; letter-spacing: -.7px; white-space: nowrap; }
 .brand-mark { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: linear-gradient(140deg,#c4a5ff,#7655c8); color: #171020; font-weight: 900; box-shadow: 0 0 24px #a78bfa35; }
 .brand-accent { color: var(--purple); }
-.version-tag, .tag, .command-family { font: 10px var(--mono); letter-spacing: 1px; color: #bca9e5; border: 1px solid #b99aff2c; background: #a78bfa0d; padding: 4px 7px; border-radius: 5px; }
+.tag, .command-family { font: 10px var(--mono); letter-spacing: 1px; color: #bca9e5; border: 1px solid #b99aff2c; background: #a78bfa0d; padding: 4px 7px; border-radius: 5px; }
 .topnav { display: flex; align-items: center; gap: 31px; color: var(--muted); font-size: 12px; font-weight: 700; }
 .topnav a:hover, .top-action:hover { color: white; }
 .top-action { font-size: 12px; color: #d7c9f8; font-weight: 800; }
 .top-action span { color: var(--purple); margin-left: 6px; }
 .hero { min-height: 530px; display: flex; align-items: center; justify-content: space-between; gap: 42px; padding-top: 60px; padding-bottom: 60px; }
 .hero-copy { max-width: 590px; position: relative; z-index: 2; }
-.eyebrow { color: #bca9e5; font: 10px var(--mono); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
-.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); margin-right: 8px; }
 h1 { font-size: clamp(48px, 6.2vw, 78px); line-height: 1.04; letter-spacing: -5px; margin: 0; font-weight: 800; }
 .gradient-text { background: linear-gradient(100deg,#d5c1ff 0%,#a78bfa 46%,#78d9ed 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-lede { max-width: 550px; color: var(--muted); font-size: 15px; line-height: 1.9; margin: 25px 0 27px; }
@@ -60,27 +49,6 @@ h1 { font-size: clamp(48px, 6.2vw, 78px); line-height: 1.04; letter-spacing: -5p
 .button-primary { color: #171020; background: linear-gradient(110deg,#c5a8ff,#8c75df); box-shadow: 0 8px 28px #9875e52b; }
 .button-primary:hover { box-shadow: 0 10px 35px #9875e550; }
 .button-quiet { border: 1px solid var(--line); color: #d1c9df; background: #ffffff05; }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 30px; color: var(--soft); font-size: 10px; }
-.hero-meta i { display: inline-block; width: 5px; height: 5px; background: #8e79c5; border-radius: 50%; margin: 0 6px 1px 0; }
-.hero-decoration { width: 370px; height: 370px; flex: 0 0 370px; position: relative; display: grid; place-items: center; perspective: 1000px; margin-right: 15px; }
-.orbit { position: absolute; width: var(--orbit-size); height: calc(var(--orbit-size) * .56); border: 1px solid var(--orbit-color); border-radius: 50%; transform: rotate(var(--orbit-angle)); transform-style: preserve-3d; animation: orbital-spin var(--orbit-speed) linear infinite; box-shadow: 0 0 13px color-mix(in srgb, var(--orbit-color), transparent 65%); }
-.orbit::after { content: ""; position: absolute; inset: 5px; border: 1px solid #ffffff09; border-radius: 50%; }
-.orbit-1 { --orbit-size: 94px; --orbit-angle: 18deg; --orbit-speed: 7s; --orbit-color: #c4a5ff9c; }
-.orbit-2 { --orbit-size: 137px; --orbit-angle: -32deg; --orbit-speed: 10s; --orbit-color: #91aaff85; }
-.orbit-3 { --orbit-size: 181px; --orbit-angle: 55deg; --orbit-speed: 13s; --orbit-color: #ed9aff80; }
-.orbit-4 { --orbit-size: 226px; --orbit-angle: -62deg; --orbit-speed: 17s; --orbit-color: #ffffff62; }
-.orbit-5 { --orbit-size: 270px; --orbit-angle: 13deg; --orbit-speed: 21s; --orbit-color: #f4ce9170; }
-.orbit-6 { --orbit-size: 315px; --orbit-angle: 73deg; --orbit-speed: 26s; --orbit-color: #82e8ff72; }
-.orbit-7 { --orbit-size: 350px; --orbit-angle: -12deg; --orbit-speed: 32s; --orbit-color: #83e6ba55; }
-@keyframes orbital-spin { from { transform: rotate(var(--orbit-angle)) rotate(0deg); } to { transform: rotate(var(--orbit-angle)) rotate(360deg); } }
-.planet { position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%; transform: translateX(-50%); box-shadow: 0 0 14px currentColor; }
-.planet-purple { background:#c4a5ff;color:#c4a5ff; } .planet-blue { background:#91aaff;color:#91aaff; } .planet-pink { background:#ed9aff;color:#ed9aff; } .planet-white { background:#fff;color:#fff; } .planet-gold { background:#f4ce91;color:#f4ce91; } .planet-cyan { background:#82e8ff;color:#82e8ff; } .planet-green { background:#83e6ba;color:#83e6ba; }
-.solar-core { position: absolute; z-index: 3; width: 76px; height: 76px; border: 1px solid #c4a5ff; border-radius: 23px; display: grid; place-items: center; background: radial-gradient(circle at 35% 25%,#57417e,#21182f 72%); box-shadow: 0 0 27px #a78bfa70,0 0 78px #8b5cf638,inset 0 0 18px #c4a5ff28; animation: core-pulse 4s ease-in-out infinite; }
-.core-label { color: #eee5ff; font-weight: 800; letter-spacing: 2px; font-size: 19px; }
-.core-glow { position: absolute; inset: -11px; border: 1px solid #a78bfa55; border-radius: 30px; animation: glow-pulse 4s ease-in-out infinite; }
-@keyframes core-pulse { 50% { box-shadow: 0 0 42px #a78bfaad,0 0 100px #8b5cf65c,inset 0 0 22px #c4a5ff40; } }
-@keyframes glow-pulse { 0%,100% { transform:scale(.94);opacity:.45; } 50% { transform:scale(1.15);opacity:1; } }
-.orbit-caption { position: absolute; bottom: -4px; color: #71658b; font: 9px var(--mono); letter-spacing: 2px; }
 .search-section { margin-top: -5px; margin-bottom: 78px; }
 .search-box { height: 58px; display: flex; align-items: center; gap: 13px; border: 1px solid #b99aff38; background: #171421; border-radius: 11px; padding: 0 17px; box-shadow: 0 12px 45px #0003, inset 0 1px #ffffff08; }
 .search-icon { color: #b99aff; font-size: 27px; line-height: 1; }
@@ -94,7 +62,6 @@ h1 { font-size: clamp(48px, 6.2vw, 78px); line-height: 1.04; letter-spacing: -5p
 .search-status { color: #c4a5ff; font: 10px var(--mono); min-height: 14px; margin: 8px 2px 0; }
 .section-block { margin-bottom: 94px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 27px; }
-.section-heading .eyebrow { margin-bottom: 9px; }
 h2 { margin: 0; font-size: clamp(29px,3vw,39px); line-height: 1.2; letter-spacing: -1.8px; }
 .section-heading > p { max-width: 460px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .manager-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
@@ -104,7 +71,16 @@ h2 { margin: 0; font-size: clamp(29px,3vw,39px); line-height: 1.2; letter-spacin
 .manager-card.featured { border-color: #a78bfa4d; background: linear-gradient(145deg,#211a31,#14121e); }
 .card-top { display: flex; justify-content: space-between; align-items: center; }
 .manager-icon { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 9px; font-weight: 900; font-size: 15px; }
-.arch-icon { color:#d6c5ff;background:#7654c52c; } .deb-icon { color:#9db4ff;background:#496bd32c; } .fedora-icon { color:#8ec8ff;background:#267ec02b; } .suse-icon { color:#8ee6a9;background:#36a95a2b; } .gentoo-icon { color:#d7b6ff;background:#8553bb2b; } .void-icon { color:#9fe8ed;background:#359da32b; } .nix-icon { color:#b7caff;background:#5679d52b; } .alpine-icon { color:#9dd8ff;background:#398ac22b; } .flatpak-icon { color:#a7e9c7;background:#36a8752b; } .snap-icon { color:#b5eaff;background:#3b9cc22b; }
+.arch-icon { color:#d6c5ff;background:#7654c52c; }
+.deb-icon { color:#9db4ff;background:#496bd32c; }
+.fedora-icon { color:#8ec8ff;background:#267ec02b; }
+.suse-icon { color:#8ee6a9;background:#36a95a2b; }
+.gentoo-icon { color:#d7b6ff;background:#8553bb2b; }
+.void-icon { color:#9fe8ed;background:#359da32b; }
+.nix-icon { color:#b7caff;background:#5679d52b; }
+.alpine-icon { color:#9dd8ff;background:#398ac22b; }
+.flatpak-icon { color:#a7e9c7;background:#36a8752b; }
+.snap-icon { color:#b5eaff;background:#3b9cc22b; }
 .manager-card h3 { font-size: 17px; letter-spacing: -.5px; margin: 15px 0 5px; }
 .manager-card p, .format-card p, .concept-card p { color: var(--muted); font-size: 11px; line-height: 1.8; margin: 0; }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 13px; margin-top: auto; color: var(--soft); font-size: 9px; }
@@ -114,7 +90,12 @@ h2 { margin: 0; font-size: clamp(29px,3vw,39px); line-height: 1.2; letter-spacin
 .format-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
 .format-card { padding: 19px; min-height: 190px; }
 .format-symbol { display: inline-grid; place-items: center; min-width: 63px; height: 36px; padding: 0 9px; border-radius: 7px; font: 12px var(--mono); font-weight: 500; }
-.deb-symbol { color:#a8baff;background:#5b75d62a; } .rpm-symbol { color:#ffbdad;background:#b65e4828; } .arch-symbol { color:#c9b7ff;background:#8a66d62b; } .flatpak-symbol { color:#a8e5c4;background:#399c6a2b; } .appimage-symbol { color:#ffc8a0;background:#c47a4228; } .apk-symbol { color:#9ed9ff;background:#398ac22b; }
+.deb-symbol { color:#a8baff;background:#5b75d62a; }
+.rpm-symbol { color:#ffbdad;background:#b65e4828; }
+.arch-symbol { color:#c9b7ff;background:#8a66d62b; }
+.flatpak-symbol { color:#a8e5c4;background:#399c6a2b; }
+.appimage-symbol { color:#ffc8a0;background:#c47a4228; }
+.apk-symbol { color:#9ed9ff;background:#398ac22b; }
 .format-card h3 { margin: 14px 0 5px; font-size: 14px; }
 .format-note { display: inline-block; margin-top: 14px; color: #a995d4; font: 9px var(--mono); letter-spacing: .5px; }
 .notice { display: flex; gap: 13px; align-items: flex-start; padding: 14px 16px; border: 1px solid #d2ae6b32; background: #d2ae6b0b; border-radius: 9px; margin-bottom: 25px; }
@@ -140,7 +121,6 @@ h2 { margin: 0; font-size: clamp(29px,3vw,39px); line-height: 1.2; letter-spacin
 .command-card p code, .notice code { color: #d9caff; font-size: .95em; }
 .concept-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
 .concept-card { padding: 17px; min-height: 190px; }
-.concept-number { display: block; color: #927bc7; font: 10px var(--mono); margin-bottom: 23px; }
 .concept-card h3 { margin: 0 0 7px; font-size: 13px; }
 .distro-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; background: #14121d; }
 .distro-table { border-collapse: collapse; width: 100%; min-width: 680px; text-align: left; font-size: 11px; }
@@ -151,62 +131,53 @@ h2 { margin: 0; font-size: clamp(29px,3vw,39px); line-height: 1.2; letter-spacin
 .distro-table td:first-child { color: #eee8fa; font-weight: 800; }
 .distro-table code { color: #d0baff; font-size: 10px; }
 .table-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; }
-.table-dot.purple { background:#b99aff; } .table-dot.orange { background:#f0a77e; } .table-dot.blue { background:#80b9f1; } .table-dot.green { background:#8de0a5; } .table-dot.cyan { background:#83dce4; } .table-dot.pink { background:#e2a0ed; }
-.closing { display: flex; align-items: end; justify-content: space-between; gap: 25px; padding: 35px; border: 1px solid #a78bfa30; border-radius: 15px; background: radial-gradient(ellipse at 80% 10%,#7956bd20,transparent 50%),#171421; margin-bottom: 65px; }
-.closing .eyebrow { margin-bottom: 10px; }
-.closing h2 { font-size: clamp(25px,3vw,35px); }
-.closing p { max-width: 570px; color: var(--muted); font-size: 11px; margin: 13px 0 0; }
+.table-dot.purple { background:#b99aff; }
+.table-dot.orange { background:#f0a77e; }
+.table-dot.blue { background:#80b9f1; }
+.table-dot.green { background:#8de0a5; }
+.table-dot.cyan { background:#83dce4; }
+.table-dot.pink { background:#e2a0ed; }
 .footer { min-height: 86px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 20px; color: var(--soft); font-size: 10px; }
 .footer .brand { font-size: 14px; }
 .footer .brand-mark { width: 25px; height: 25px; }
 .footer p { margin-right: auto; }
 .footer-note { font: 9px var(--mono); }
 [hidden] { display: none !important; }
-@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
-@media (max-width: 950px) {
-  .topnav { gap: 17px; }
-  .hero { gap: 10px; }
-  .hero-decoration { transform: scale(.82); margin: -25px -20px -25px 0; }
-  .manager-grid, .format-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .concept-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (prefers-reduced-motion: reduce) {*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-@media (max-width: 680px) {
-  .section-wrap { width: min(100% - 32px,560px); }
-  .topbar { height: 64px; padding: 0 16px; }
-  .topnav { display: none; }
-  .top-action { font-size: 10px; }
-  .version-tag { display: none; }
-  .hero { min-height: auto; padding-top: 70px; padding-bottom: 55px; }
-  .hero-decoration { display: none; }
-  h1 { font-size: clamp(48px,14vw,68px); letter-spacing: -3.5px; }
-  .hero-lede { font-size: 13px; }
-  .hero-meta { gap: 10px 15px; }
-  .search-section { margin-bottom: 58px; }
-  .search-box { height: 54px; padding: 0 12px; }
-  .search-box input { font-size: 11px; }
-  .search-box kbd { display: none; }
-  .section-block { margin-bottom: 66px; }
-  .section-heading { display: block; }
-  .section-heading > p { margin-top: 12px; }
-  .manager-grid, .format-grid, .command-grid, .concept-grid { grid-template-columns: 1fr; }
-  .manager-card { min-height: 190px; }
-  .format-card { min-height: auto; }
-  .concept-card { min-height: 150px; }
-  .concept-number { margin-bottom: 13px; }
-  .command-section { padding: 13px; }
-  .command-heading { flex-wrap: wrap; }
-  .command-family { margin-left: auto; }
-  .closing { display: block; padding: 23px; }
-  .closing .button { margin-top: 22px; }
-  .footer { flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; gap: 10px 15px; }
-  .footer p { width: 100%; order: 3; margin: 0; }
-  .footer-note { margin-left: auto; }
+@media (max-width: 950px) {.topnav { gap: 17px; }
+.hero { gap: 10px; }
+.manager-grid, .format-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.concept-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-
-/* Plain handbook look */
+@media (max-width: 680px) {.section-wrap { width: min(100% - 32px,560px); }
+.topbar { height: 64px; padding: 0 16px; }
+.topnav { display: none; }
+.top-action { font-size: 10px; }
+.hero { min-height: auto; padding-top: 70px; padding-bottom: 55px; }
+h1 { font-size: clamp(48px,14vw,68px); letter-spacing: -3.5px; }
+.hero-lede { font-size: 13px; }
+.search-section { margin-bottom: 58px; }
+.search-box { height: 54px; padding: 0 12px; }
+.search-box input { font-size: 11px; }
+.search-box kbd { display: none; }
+.section-block { margin-bottom: 66px; }
+.section-heading { display: block; }
+.section-heading > p { margin-top: 12px; }
+.manager-grid, .format-grid, .command-grid, .concept-grid { grid-template-columns: 1fr; }
+.manager-card { min-height: 190px; }
+.format-card { min-height: auto; }
+.concept-card { min-height: 150px; }
+.command-section { padding: 13px; }
+.command-heading { flex-wrap: wrap; }
+.command-family { margin-left: auto; }
+.footer { flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; gap: 10px 15px; }
+.footer p { width: 100%; order: 3; margin: 0; }
+.footer-note { margin-left: auto; }
+}
 :root { --bg:#191a1c; --line:#393c41; --text:#e8e6e1; --muted:#b0ada6; --soft:#8a877f; --link:#8fb8f0; --mono:"IBM Plex Mono",monospace; --sans:"IBM Plex Sans",system-ui,sans-serif; }
 .topbar { background:var(--bg); backdrop-filter:none; }
-h1,h2,h3,.brand { font-family:"Source Serif 4",Georgia,serif; letter-spacing:0; }
+h1, h2, h3, .brand { font-family:"Source Serif 4",Georgia,serif; letter-spacing:0; }
 h1 { font-size:clamp(38px,5vw,56px); line-height:1.15; }
 h2 { font-size:30px; }
 .gradient-text { background:none; color:inherit; }
@@ -239,12 +210,10 @@ select, .term-tools button { font:13px var(--sans); color:var(--text); backgroun
 #term-screen .err { color:#ff9d94; }
 .term-line { display:flex; white-space:pre-wrap; }
 .term-line input { flex:1; min-width:8ch; border:0; outline:0; padding:0; background:none; color:inherit; font:inherit; }
-#term-screen { white-space:normal; } #term-output { white-space:pre-wrap; }
-
+#term-screen { white-space:normal; }
+#term-output { white-space:pre-wrap; }
 #terminal { padding-top:28px; }
 :root { padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px); }
-
-/* Polish pass: same colors, more breathing room */
 .section-wrap { width:min(1040px, calc(100% - 40px)); }
 .topbar { padding-inline:max(20px, calc((100% - 1040px)/2)); }
 .topnav a { border-bottom:2px solid transparent; border-radius:0; }
@@ -279,26 +248,30 @@ select, .term-tools button { border-radius:8px; }
 .copy-command { border-radius:999px; }
 .search-box { border-radius:999px; padding-inline:24px; }
 .lib-pick select { margin-left:8px; }
-@media (max-width:680px) { .concept-grid { grid-template-columns:1fr; } .hero { padding-top:36px; } .command-section { padding:14px; } }
-
-/* Solar system */
+@media (max-width:680px) {.concept-grid { grid-template-columns:1fr; }
+.hero { padding-top:36px; }
+.command-section { padding:14px; }
+}
 .hero { justify-content:space-between; gap:24px; }
 .hero-copy { flex:1; }
 .solar { position:relative; flex:none; width:540px; aspect-ratio:1; container-type:inline-size; border-radius:50%; }
 .solar::before { content:""; position:absolute; inset:0; border-radius:50%; background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent), radial-gradient(1.5px 1.5px at 70% 18%,#fff,transparent), radial-gradient(1px 1px at 85% 62%,#fff,transparent), radial-gradient(1.5px 1.5px at 33% 78%,#fff,transparent), radial-gradient(1px 1px at 55% 44%,#fff,transparent), radial-gradient(1px 1px at 12% 58%,#fff,transparent), radial-gradient(1px 1px at 62% 88%,#fff,transparent); animation:twinkle 3s ease-in-out infinite alternate; }
 .sun { position:absolute; inset:0; margin:auto; width:14cqw; height:14cqw; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff3c4,#e6a93c 70%); color:#2b1b00; font:700 3.6cqw var(--mono); animation:sunpulse 3.5s ease-in-out infinite; }
-.orb { position:absolute; inset:0; margin:auto; width:var(--d); height:var(--d); border:1px solid #ffffff1f; border-radius:50%; pointer-events:none; transform:rotate(var(--a)); animation:orbit var(--t) linear infinite; }
-.globe { position:absolute; top:0; left:50%; translate:-50% -50%; width:max(34px,9cqw); aspect-ratio:1; padding:0; border:1px solid #ffffff55; border-radius:50%; color:#fff; font:500 clamp(8px,1.9cqw,11px) var(--mono); pointer-events:auto; transform:rotate(calc(-1 * var(--a))); animation:counter var(--t) linear infinite; box-shadow:inset -5px -6px 10px #0006, 0 0 14px #0008; }
-.globe:hover { scale:1.2; }
-.solar:hover .orb, .solar:hover .globe, .solar:focus-within .orb, .solar:focus-within .globe { animation-play-state:paused; }
-@keyframes orbit { to { rotate:360deg; } }
-@keyframes counter { to { rotate:-360deg; } }
 @keyframes twinkle { from { opacity:.25; } to { opacity:.9; } }
 @keyframes sunpulse { 0%,100% { box-shadow:0 0 24px #e6a93c77; } 50% { box-shadow:0 0 52px #e6a93ccc; } }
-@media (max-width:980px) { .hero { flex-direction:column; align-items:flex-start; } .solar { width:min(540px,100%); align-self:center; } }
-
-/* Distro logo colors */
-.arch-icon { --c:#1793d1; } .deb-icon { --c:#d70a53; } .fedora-icon { --c:#3c6eb4; } .suse-icon { --c:#73ba25; } .gentoo-icon { --c:#54487a; } .void-icon { --c:#478061; } .nix-icon { --c:#5277c3; } .alpine-icon { --c:#0d597f; } .flatpak-icon { --c:#4a90d9; } .snap-icon { --c:#e95420; }
+@media (max-width:980px) {.hero { flex-direction:column; align-items:flex-start; }
+.solar { width:min(540px,100%); align-self:center; }
+}
+.arch-icon { --c:#1793d1; }
+.deb-icon { --c:#d70a53; }
+.fedora-icon { --c:#3c6eb4; }
+.suse-icon { --c:#73ba25; }
+.gentoo-icon { --c:#54487a; }
+.void-icon { --c:#478061; }
+.nix-icon { --c:#5277c3; }
+.alpine-icon { --c:#0d597f; }
+.flatpak-icon { --c:#4a90d9; }
+.snap-icon { --c:#e95420; }
 .manager-icon { background:var(--c); color:#fff; }
 .manager-card:has(.arch-icon), .command-section#pacman-commands { --c:#1793d1; }
 .manager-card:has(.deb-icon), #apt-commands { --c:#d70a53; }
@@ -313,17 +286,96 @@ select, .term-tools button { border-radius:8px; }
 .manager-card, .manager-card.featured, .command-section { border-top:3px solid var(--c); }
 .manager-card:hover { border-color:var(--c); }
 .term { border-top:3px solid var(--c); transition:border-color .4s; }
-.table-dot.purple { background:#1793d1; } .table-dot.orange { background:#d70a53; } .table-dot.green { background:#7a6bab; } .table-dot.cyan { background:#478061; } .table-dot.pink { background:#2f86b5; }
-
-/* Shells and fastfetch */
+.table-dot.purple { background:#1793d1; }
+.table-dot.orange { background:#d70a53; }
+.table-dot.green { background:#7a6bab; }
+.table-dot.cyan { background:#478061; }
+.table-dot.pink { background:#2f86b5; }
 .term-field { flex:1; position:relative; min-width:8ch; display:flex; }
 .term-line .term-field input { width:100%; }
 #term-ghost { position:absolute; left:0; top:0; white-space:pre; pointer-events:none; }
 #term-ghost span { visibility:hidden; }
 #term-ghost b { font-weight:400; color:#6f7278; pointer-events:auto; cursor:pointer; position:relative; z-index:1; }
 #term-screen .art { color:var(--c); font-weight:500; white-space:pre; }
+.orb { position:absolute; inset:0; margin:auto; width:var(--d); height:var(--d); border:1px solid color-mix(in srgb,var(--c) 45%,transparent); border-radius:50%; pointer-events:none; }
+.orb::before { content:""; position:absolute; inset:-3px; border-radius:50%; opacity:var(--trail,1); -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px)); mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px)); }
+.orb.cw::before { background:conic-gradient(transparent 0 270deg,var(--c)); }
+.orb.ccw::before { background:conic-gradient(var(--c),transparent 90deg); }
+.globe { position:absolute; top:0; left:50%; translate:-50% -50%; width:max(29px,7.5cqw); aspect-ratio:1; padding:0; border:1px solid #ffffff66; border-radius:50%; color:#fff; font:500 clamp(7px,1.6cqw,10px) var(--mono); pointer-events:auto; box-shadow:inset -4px -5px 8px #0006; }
+.globe:hover { scale:1.25; }
+#align { position:absolute; right:0; bottom:0; z-index:2; font:13px var(--sans); color:var(--text); background:#26282c; border:1px solid var(--line); border-radius:999px; padding:8px 16px; }
+#align[aria-pressed="true"] { background:var(--link); color:#111; }
+.lang { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:14px; padding-top:14px; font-size:13px; }
+#cat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:14px; }
+#cat-grid img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:14px; background:#202225; }
+#more-cats { font:14px var(--sans); color:var(--text); background:#26282c; border:1px solid var(--line); border-radius:999px; padding:9px 18px; }
 </style>
-  
+
+<style>
+.concept-card code { display:block; margin-top:10px; padding:9px 11px; background:#0d0e0f; border-radius:8px; font:12px var(--mono); overflow-wrap:anywhere; }
+</style>
+<style>
+.term { border-radius:16px; border:1px solid color-mix(in srgb,var(--c) 40%,#333); border-top:3px solid var(--c); box-shadow:0 24px 60px #0009, 0 0 40px color-mix(in srgb,var(--c) 25%,transparent); }
+.term-tools { background:linear-gradient(#272a2f,#202225); border:0; }
+.term-title { background:#17181b; border:0; font-family:var(--mono); }
+#term-screen { background:radial-gradient(120% 90% at 50% 0,#171a21,#0a0b0d); border:0; line-height:1.65; scrollbar-width:thin; scrollbar-color:#444 transparent; }
+.term-line { background:none; border:0; padding:0; }
+#term-input { caret-color:var(--c); }
+#term-screen .head { color:#8fb8f0; font-weight:500; }
+#term-screen .ok { color:#a9d99b; }
+.term-tools button[data-action="0"] { background:var(--c); border-color:var(--c); color:#fff; }
+</style>
+<style>
+.topbar { flex-wrap:wrap; height:auto; row-gap:8px; padding-block:10px; }
+.topnav { display:none; }
+#tabs { order:3; flex-basis:100%; display:flex; gap:6px; overflow-x:auto; scrollbar-width:thin; }
+#tabs button { flex:none; font:13px var(--sans); color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; padding:6px 13px; }
+#tabs button[aria-current="true"] { background:var(--link); border-color:var(--link); color:#111; }
+main > section { scroll-margin-top:130px; }
+#term-screen .art .alt { color:#f0eee8; }
+.chip-stage { height:230px; display:grid; place-items:center; perspective:700px; }
+.chip { position:relative; width:130px; height:130px; transform-style:preserve-3d; animation:chipspin 9s linear infinite; }
+.chip::before { content:""; position:absolute; inset:-15px; --a:repeating-linear-gradient(90deg,#d8b45a 0 6px,transparent 6px 14px); --b:repeating-linear-gradient(0deg,#d8b45a 0 6px,transparent 6px 14px); background:var(--a) top/130px 15px no-repeat,var(--a) bottom/130px 15px no-repeat,var(--b) left/15px 130px no-repeat,var(--b) right/15px 130px no-repeat; }
+.chip::after { content:""; position:absolute; inset:0; background:#0c0d0f; transform:translateZ(-10px); }
+.chip .die { position:absolute; inset:0; display:grid; place-items:center; border:1px solid #6b7078; border-radius:4px; background:linear-gradient(135deg,#4a505a,#17191d 70%); color:#e6c06b; font:700 24px var(--mono); transform:translateZ(10px); }
+.chip i { position:absolute; background:#24272c; }
+.chip i:nth-of-type(1), .chip i:nth-of-type(2) { left:0; width:130px; height:20px; top:-10px; transform:rotateX(90deg); }
+.chip i:nth-of-type(2) { top:120px; }
+.chip i:nth-of-type(3), .chip i:nth-of-type(4) { top:0; width:20px; height:130px; left:-10px; transform:rotateY(90deg); background:#1b1d21; }
+.chip i:nth-of-type(4) { left:120px; }
+@keyframes chipspin { from { transform:rotateX(-14deg) rotateY(0deg); } to { transform:rotateX(-14deg) rotateY(360deg); } }
+.chip::after { content:"UEFI"; display:grid; place-items:center; color:#e6c06b; font:700 24px var(--mono); transform:translateZ(-10px) rotateY(180deg); }
+main > .search-section { margin-top:16px; }
+#term-screen .ff { line-height:1.15; }
+#term-screen .ff .art { letter-spacing:.14em; }
+#term-screen .art .alt { color:color-mix(in srgb, var(--c) 60%, #fff); }
+@media (max-width:680px) { #term-screen .ff .art { letter-spacing:0; font-size:10px; } }
+#term-screen .key { color:color-mix(in srgb, var(--c) 80%, #fff); font-weight:700; }
+#term-screen .rule { color:color-mix(in srgb, var(--c) 50%, transparent); }
+#term-screen .swatch { display:inline-block; white-space:pre; height:1.15em; vertical-align:top; }
+#term-screen .cmd, #term-prompt { color:color-mix(in srgb, var(--c) 75%, #fff); }
+main > section { scroll-margin-top:85px; }
+main > section { margin-bottom:140px; }
+.topbar #tabs { order:3; flex-basis:100%; flex-wrap:wrap; justify-content:center; }
+main > section { scroll-margin-top:130px; }
+@media (max-width:799px) { .topbar #tabs { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; } }
+html, body { overflow-x:clip; }
+.hero { overflow:clip; }
+#tabs button { cursor:pointer; transition:box-shadow .2s, border-color .2s; }
+#tabs button:hover { border-color:var(--link); box-shadow:0 0 12px 1px #8fb8f0aa; }
+#tabs button:hover:not([aria-current="true"]) { color:#fff; }
+#tabs button[aria-current="true"] { box-shadow:0 0 16px 2px #8fb8f0cc; }
+.topbar #tabs { padding:6px 4px; }
+.fym { display:none; position:fixed; inset:0; z-index:200; overflow:auto; background:#161112; padding:28px 0 60px; }
+.fym:target { display:block; }
+.fym h2 { font-size:clamp(34px,7vw,68px); color:#ff6b6b; margin:22px 0 28px; }
+.fym-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+.fym-card { border:1px solid #5a2b2f; border-radius:14px; padding:20px; background:#211718; }
+.fym-card p { color:var(--muted); line-height:1.65; }
+.fym-back { color:var(--link); }
+.fym-link { flex:none; font:13px var(--sans); color:#ff8f8f; border:1px solid #7a3338; border-radius:999px; padding:6px 13px; text-decoration:none; }
+.fym-link:hover { box-shadow:0 0 12px 1px #ff6b6baa; }
+</style>
 </head>
 <body>
   
@@ -339,6 +391,10 @@ select, .term-tools button { border-radius:8px; }
       <a href="#managers">Managers</a>
       <a href="#formats">Formats</a>
       <a href="#terminal">Terminal</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#boot">Booting</a>
+      <a href="#tux">Tux</a>
+      <a href="#cats">Cats</a>
       <a href="#commands">Commands</a>
       <a href="#concepts">Concepts</a>
     </nav>
@@ -346,6 +402,7 @@ select, .term-tools button { border-radius:8px; }
   </header>
 
   <main>
+    <div class="lang section-wrap"><label>Language <select id="lang-en"></select></label><label>🌐 <select id="lang-own" aria-label="Language, native names"></select></label></div>
     
     <section class="hero section-wrap" id="home">
       <div class="hero-copy">
@@ -372,7 +429,7 @@ select, .term-tools button { border-radius:8px; }
           <label>Shell <select id="term-shell"><option>bash</option><option>zsh</option><option>fish</option></select></label>
           <label>Distro <select id="term-distro"></select></label>
           <label>Package <select id="term-pkg"></select></label>
-          <label>Using <select id="term-tool"><option value="">distro default</option><option value="flatpak">Flatpak</option><option value="snap">Snap</option></select></label>
+          <label>Using <select id="term-tool"><option value="">distro default</option><option value="flatpak">Flatpak</option><option value="snap">Snap</option><option value="yay">yay (Arch)</option><option value="paru">paru (Arch)</option></select></label>
           <span><button type="button" data-action="0">Install</button><button type="button" data-action="1">Remove</button><button type="button" data-action="2">Search</button><button type="button" data-action="3">Info</button><button type="button" data-action="4">Update</button><button type="button" data-action="5">List</button></span>
         </div>
         <div class="term-title" id="term-title"></div>
@@ -380,6 +437,7 @@ select, .term-tools button { border-radius:8px; }
           <label class="term-line"><span id="term-prompt"></span><span class="term-field"><span id="term-ghost" aria-hidden="true"></span><input id="term-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></span></label>
         </div>
       </div>
+    <p style="font-size:12px;color:var(--muted)">Fastfetch logos: fastfetch project (MIT).</p>
     </section>
 
     <section class="search-section section-wrap" aria-label="Search PackageWiki">
@@ -478,6 +536,41 @@ select, .term-tools button { border-radius:8px; }
       <div class="notice"><span class="notice-icon">i</span><p><b>Safety note:</b> commands below are examples. Replace placeholder names with real package names. Review a package manager's proposed transaction before confirming it. Avoid partial upgrades and do not blindly paste commands from the internet.</p></div>
 
       <label class="lib-pick">Show commands for <select id="lib-distro"></select></label>
+      <div class="command-section searchable" id="universal-commands" data-search="universal basic commands every distro">
+<div class="command-heading"><div><h3>Works on every distro</h3></div></div>
+<div class="command-grid">
+<article class="command-card"><div class="command-top"><span>LS</span><button class="copy-command" data-copy="ls -la">Copy</button></div><code>ls -la</code><p>Lists files, including hidden ones.</p></article>
+<article class="command-card"><div class="command-top"><span>CD</span><button class="copy-command" data-copy="cd folder">Copy</button></div><code>cd folder</code><p>Moves into a folder.</p></article>
+<article class="command-card"><div class="command-top"><span>PWD</span><button class="copy-command" data-copy="pwd">Copy</button></div><code>pwd</code><p>Shows where you are.</p></article>
+<article class="command-card"><div class="command-top"><span>MKDIR</span><button class="copy-command" data-copy="mkdir name">Copy</button></div><code>mkdir name</code><p>Makes a folder.</p></article>
+<article class="command-card"><div class="command-top"><span>CP</span><button class="copy-command" data-copy="cp a b">Copy</button></div><code>cp a b</code><p>Copies a file.</p></article>
+<article class="command-card"><div class="command-top"><span>MV</span><button class="copy-command" data-copy="mv a b">Copy</button></div><code>mv a b</code><p>Moves or renames.</p></article>
+<article class="command-card"><div class="command-top"><span>RM</span><button class="copy-command" data-copy="rm file">Copy</button></div><code>rm file</code><p>Deletes for good. Double-check first.</p></article>
+<article class="command-card"><div class="command-top"><span>CAT</span><button class="copy-command" data-copy="cat file">Copy</button></div><code>cat file</code><p>Prints a file.</p></article>
+<article class="command-card"><div class="command-top"><span>GREP</span><button class="copy-command" data-copy="grep word file">Copy</button></div><code>grep word file</code><p>Finds text inside a file.</p></article>
+<article class="command-card"><div class="command-top"><span>FIND</span><button class="copy-command" data-copy="find . -name &quot;*.txt&quot;">Copy</button></div><code>find . -name "*.txt"</code><p>Finds files by name.</p></article>
+<article class="command-card"><div class="command-top"><span>MAN</span><button class="copy-command" data-copy="man ls">Copy</button></div><code>man ls</code><p>Opens the manual for a command.</p></article>
+<article class="command-card"><div class="command-top"><span>CHMOD</span><button class="copy-command" data-copy="chmod +x script.sh">Copy</button></div><code>chmod +x script.sh</code><p>Makes a script runnable.</p></article>
+<article class="command-card"><div class="command-top"><span>PS</span><button class="copy-command" data-copy="ps aux">Copy</button></div><code>ps aux</code><p>Lists running processes.</p></article>
+<article class="command-card"><div class="command-top"><span>DF</span><button class="copy-command" data-copy="df -h">Copy</button></div><code>df -h</code><p>Shows free disk space.</p></article>
+<article class="command-card"><div class="command-top"><span>DU</span><button class="copy-command" data-copy="du -sh folder">Copy</button></div><code>du -sh folder</code><p>Shows the size of a folder.</p></article>
+<article class="command-card"><div class="command-top"><span>PING</span><button class="copy-command" data-copy="ping -c 4 example.com">Copy</button></div><code>ping -c 4 example.com</code><p>Checks a network connection.</p></article>
+<article class="command-card"><div class="command-top"><span>TAR</span><button class="copy-command" data-copy="tar -xf file.tar.gz">Copy</button></div><code>tar -xf file.tar.gz</code><p>Unpacks an archive.</p></article>
+<article class="command-card"><div class="command-top"><span>HISTORY</span><button class="copy-command" data-copy="history">Copy</button></div><code>history</code><p>Shows earlier commands.</p></article>
+</div></div>
+      <div class="command-section searchable" id="owner-commands" data-search="file owner ownership chown stat permissions">
+<div class="command-heading"><div><h3>Who owns this file?</h3></div></div>
+<div class="command-grid">
+<article class="command-card"><div class="command-top"><span>FILE OWNER AND PERMISSIONS</span><button class="copy-command" data-copy="ls -l /usr/bin/bash">Copy</button></div><code>ls -l /usr/bin/bash</code><p>Shows the owning user, group and permissions.</p></article>
+<article class="command-card"><div class="command-top"><span>SHOW OWNER ONLY</span><button class="copy-command" data-copy="stat -c &#39;%U:%G&#39; /usr/bin/bash">Copy</button></div><code>stat -c '%U:%G' /usr/bin/bash</code><p>Prints just the user and group that own the file.</p></article>
+<article class="command-card"><div class="command-top"><span>CHANGE OWNER</span><button class="copy-command" data-copy="sudo chown user:group file.txt">Copy</button></div><code>sudo chown user:group file.txt</code><p>Gives a file to another user and group. Check the path first.</p></article>
+<article class="command-card"><div class="command-top"><span>PACKAGE OWNER: ARCH</span><button class="copy-command" data-copy="pacman -Qo /usr/bin/bash">Copy</button></div><code>pacman -Qo /usr/bin/bash</code><p>Shows which installed package owns the file.</p></article>
+<article class="command-card"><div class="command-top"><span>PACKAGE OWNER: DEBIAN, UBUNTU</span><button class="copy-command" data-copy="dpkg -S /usr/bin/bash">Copy</button></div><code>dpkg -S /usr/bin/bash</code><p>Searches installed packages for the file path.</p></article>
+<article class="command-card"><div class="command-top"><span>PACKAGE OWNER: FEDORA, OPENSUSE</span><button class="copy-command" data-copy="rpm -qf /usr/bin/bash">Copy</button></div><code>rpm -qf /usr/bin/bash</code><p>Asks the RPM database which package owns the file.</p></article>
+<article class="command-card"><div class="command-top"><span>PACKAGE OWNER: GENTOO</span><button class="copy-command" data-copy="qfile /usr/bin/bash">Copy</button></div><code>qfile /usr/bin/bash</code><p>Needs the portage-utils package.</p></article>
+<article class="command-card"><div class="command-top"><span>PACKAGE OWNER: VOID</span><button class="copy-command" data-copy="xbps-query -o /usr/bin/bash">Copy</button></div><code>xbps-query -o /usr/bin/bash</code><p>Searches installed packages for the file.</p></article>
+<article class="command-card"><div class="command-top"><span>PACKAGE OWNER: ALPINE</span><button class="copy-command" data-copy="apk info -W /usr/bin/bash">Copy</button></div><code>apk info -W /usr/bin/bash</code><p>Shows the package that installed the file.</p></article>
+</div></div>
       <div class="command-section searchable" id="pacman-commands" data-search="pacman arch cachyos package install remove upgrade search query sync database clean orphan">
         <div class="command-heading"><span class="manager-icon arch-icon">P</span><div><h3>Pacman</h3><p>Arch Linux, CachyOS, EndeavourOS, Manjaro and other Arch-based systems.</p></div><span class="command-family">ARCH</span></div>
         <div class="command-grid">
@@ -505,6 +598,18 @@ select, .term-tools button { border-radius:8px; }
         </div>
       </div>
 
+      <div class="command-section searchable" id="aur-commands" data-search="aur yay paru arch helper">
+<div class="command-heading"><div><h3>yay and paru</h3><p>AUR helpers for Arch. AUR packages are shared by users, so read the PKGBUILD before installing. Do not run yay or paru with sudo.</p></div></div>
+<div class="command-grid">
+<article class="command-card"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="yay -S package_name">Copy</button></div><code>yay -S package_name</code><p>Installs from the official repositories or the AUR.</p></article>
+<article class="command-card"><div class="command-top"><span>INSTALL</span><button class="copy-command" data-copy="paru -S package_name">Copy</button></div><code>paru -S package_name</code><p>The same job with paru.</p></article>
+<article class="command-card"><div class="command-top"><span>UPDATE SYSTEM</span><button class="copy-command" data-copy="yay">Copy</button></div><code>yay</code><p>Updates repository and AUR packages together.</p></article>
+<article class="command-card"><div class="command-top"><span>SEARCH</span><button class="copy-command" data-copy="paru -Ss search_term">Copy</button></div><code>paru -Ss search_term</code><p>Searches the repositories and the AUR.</p></article>
+<article class="command-card"><div class="command-top"><span>PACKAGE INFO</span><button class="copy-command" data-copy="yay -Si package_name">Copy</button></div><code>yay -Si package_name</code><p>Shows details before you install.</p></article>
+<article class="command-card"><div class="command-top"><span>REMOVE</span><button class="copy-command" data-copy="paru -Rns package_name">Copy</button></div><code>paru -Rns package_name</code><p>Removes a package and dependencies it no longer needs.</p></article>
+<article class="command-card"><div class="command-top"><span>LIST INSTALLED</span><button class="copy-command" data-copy="yay -Qm">Copy</button></div><code>yay -Qm</code><p>Lists packages that are not from the official repositories.</p></article>
+<article class="command-card"><div class="command-top"><span>READ THE BUILD FILE</span><button class="copy-command" data-copy="paru -Gp package_name">Copy</button></div><code>paru -Gp package_name</code><p>Prints the PKGBUILD so you can read it first.</p></article>
+</div></div>
       <div class="command-section searchable" id="apt-commands" data-search="apt debian ubuntu install remove upgrade update purge autoremove search show">
         <div class="command-heading"><span class="manager-icon deb-icon">A</span><div><h3>APT</h3><p>Debian, Ubuntu, Linux Mint and related distributions.</p></div><span class="command-family">DEBIAN</span></div>
         <div class="command-grid">
@@ -724,9 +829,168 @@ select, .term-tools button { border-radius:8px; }
     </section>
 
     
+    <section class="section-wrap section-block" id="hardware"><h2>Hardware basics</h2>
+<div class="chip-stage" translate="no" aria-hidden="true"><div class="chip"><div class="die">UEFI</div><i></i><i></i><i></i><i></i></div></div><div class="concept-grid">
+<article class="concept-card searchable"><h3>CPU (processor)</h3><p>Runs the instructions of every program. More cores help it do several jobs at once.</p><code>lscpu</code></article>
+<article class="concept-card searchable"><h3>RAM (memory)</h3><p>Fast, temporary space for running programs. It is cleared when the power goes off.</p><code>free -h</code></article>
+<article class="concept-card searchable"><h3>Storage</h3><p>SSDs and hard drives keep your files and system after shutdown. SSDs are much faster.</p><code>lsblk</code></article>
+<article class="concept-card searchable"><h3>GPU (graphics)</h3><p>Draws images and video. It may be built into the CPU or be a separate card.</p><code>lspci -k</code></article>
+<article class="concept-card searchable"><h3>Motherboard</h3><p>The main board that connects the parts and stores the firmware.</p><code>cat /sys/class/dmi/id/board_name</code></article>
+<article class="concept-card searchable"><h3>Power supply</h3><p>Turns wall power into the voltages the computer parts need.</p></article>
+<article class="concept-card searchable"><h3>USB devices</h3><p>Keyboards, mice, drives and other things you plug in.</p><code>lsusb</code></article>
+</div></section>
+    <section class="section-wrap section-block" id="boot"><h2>Booting and UEFI</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>What happens at boot</h3><p>Firmware starts, then the bootloader loads the kernel, which starts the init system and then your login screen.</p></article>
+<article class="concept-card searchable"><h3>UEFI and BIOS</h3><p>UEFI is the modern firmware that replaced the older BIOS. This command shows which mode you booted in.</p><code>[ -d /sys/firmware/efi ] &amp;&amp; echo UEFI || echo BIOS</code></article>
+<article class="concept-card searchable"><h3>EFI system partition</h3><p>A small FAT partition where UEFI finds bootloader files.</p><code>lsblk -f</code></article>
+<article class="concept-card searchable"><h3>GPT and MBR</h3><p>Two ways to lay out partitions. GPT is newer and handles large disks and many partitions.</p><code>lsblk -o NAME,PTTYPE</code></article>
+<article class="concept-card searchable"><h3>GRUB</h3><p>The most common Linux bootloader. It works with BIOS and UEFI. Debian and Ubuntu use update-grub.</p><code>sudo grub-mkconfig -o /boot/grub/grub.cfg</code></article>
+<article class="concept-card searchable"><h3>systemd-boot</h3><p>A simple boot manager for UEFI only.</p><code>bootctl status</code></article>
+<article class="concept-card searchable"><h3>Limine and rEFInd</h3><p>Limine is a small modern bootloader. rEFInd is a graphical boot menu for UEFI.</p></article>
+<article class="concept-card searchable"><h3>Secure Boot</h3><p>A UEFI feature that only allows trusted, signed boot software to start.</p><code>mokutil --sb-state</code></article>
+<article class="concept-card searchable"><h3>Boot entries</h3><p>Lists the boot options saved in UEFI firmware.</p><code>efibootmgr</code></article>
+<article class="concept-card searchable"><h3>Stay safe</h3><p>Changing partitions or bootloaders can stop a computer from starting. Back up first and keep a live USB.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="tux"><h2>Meet Tux</h2>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tux.svg" alt="Tux, the Linux penguin" width="160" style="display:block;margin:0 auto 8px;height:auto" onerror="this.hidden=true">
+<p style="text-align:center;font-size:12px;color:var(--muted)">Image: Tux by Larry Ewing (lewing@isc.tamu.edu), made with The GIMP.</p>
+<div class="concept-grid">
+<article class="concept-card searchable"><h3>Who is Tux?</h3><p>Tux is the penguin mascot of the Linux kernel. You will see him on logos, stickers and sometimes on screen while Linux boots.</p></article>
+<article class="concept-card searchable"><h3>Why a penguin?</h3><p>Linus Torvalds, who created Linux, liked penguins. He often told the story of being bitten by a little penguin at a zoo in Australia.</p></article>
+<article class="concept-card searchable"><h3>Who drew him?</h3><p>Larry Ewing drew the well-known version in 1996 using the GIMP image editor.</p></article>
+<article class="concept-card searchable"><h3>Where the name comes from</h3><p>The name is often explained as Torvalds UniX. It also suggests a tuxedo, which a penguin seems to wear.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="gnu"><h2>The GNU Project</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>How it began</h3><p>Richard Stallman announced GNU in 1983 to build a free Unix-like system. GNU means GNU’s Not Unix.</p></article>
+<article class="concept-card searchable"><h3>The four freedoms</h3><p>You may run the program, study it, share it and share your changed versions.</p></article>
+<article class="concept-card searchable"><h3>Free Software Foundation</h3><p>Stallman founded the FSF in 1985 to support the movement.</p></article>
+<article class="concept-card searchable"><h3>The GPL licence</h3><p>First released in 1989, it keeps shared versions of a program free as well.</p></article>
+<article class="concept-card searchable"><h3>Famous tools</h3><p>GCC, Bash, Emacs, glibc and the core utilities are used on countless systems.</p></article>
+<article class="concept-card searchable"><h3>GNU and Linux together</h3><p>GNU supplied the tools and Linux supplied a kernel. Together they make a complete system.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="linux"><h2>The Linux kernel</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>A student hobby</h3><p>Linus Torvalds announced his kernel in Helsinki in 1991 and moved it to GPL version 2 in 1992.</p></article>
+<article class="concept-card searchable"><h3>What a kernel does</h3><p>It manages the processor, memory and devices so that programs can use them safely.</p></article>
+<article class="concept-card searchable"><h3>Where it runs</h3><p>Android phones, routers, most web servers and all of the top 500 supercomputers.</p></article>
+<article class="concept-card searchable"><h3>Built in the open</h3><p>Thousands of people send patches, maintainers review them and a new release arrives every nine or ten weeks.</p></article>
+<article class="concept-card searchable"><h3>C and Rust</h3><p>The kernel is mostly written in C, with Rust support added in 2022.</p></article>
+<article class="concept-card searchable"><h3>Git</h3><p>Torvalds also created Git in 2005 to manage kernel development.</p></article>
+<article class="concept-card searchable"><h3>Kernel credits</h3><p>Linux was created by Linus Torvalds. Greg Kroah-Hartman, the subsystem maintainers and thousands of contributors keep it going.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="compare"><h2>Linux vs Windows</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>Cost and source</h3><p>Windows is proprietary and licensed by Microsoft. Most Linux distros are free and open source.</p></article>
+<article class="concept-card searchable"><h3>Control</h3><p>Linux lets you choose the desktop and when to update. Windows decides more of this for you.</p></article>
+<article class="concept-card searchable"><h3>Software and games</h3><p>Windows runs more commercial apps and anti-cheat games. Linux has package managers, and Proton runs many Windows games.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="microsoft"><h2>Microsoft and Linux</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>The insults</h3><p>In 2001 Microsoft CEO Steve Ballmer called Linux a cancer, and executive Jim Allchin called open source an intellectual property destroyer.</p></article>
+<article class="concept-card searchable"><h3>The turnaround</h3><p>In 2014 CEO Satya Nadella said Microsoft loves Linux. Windows Subsystem for Linux and Linux Foundation membership followed in 2016.</p></article>
+<article class="concept-card searchable"><h3>Their own Linux</h3><p>Microsoft’s internal CBL-Mariner became Azure Linux. Version 4.0, a Fedora-based server distro, became generally available in November 2026.</p></article>
+<article class="concept-card searchable"><h3>Courtroom monopoly</h3><p>A US court ruled that Microsoft illegally protected its Windows monopoly, and the EU fined it 497 million euros in 2004.</p></article>
+<article class="concept-card searchable"><h3>Embrace, extend, extinguish</h3><p>The infamous strategy: adopt an open standard, add private extras, then squeeze out rivals. Shameful.</p></article>
+<article class="concept-card searchable"><h3>The Halloween documents</h3><p>Leaked 1998 memos showed Microsoft studying how to fight open source.</p></article>
+<article class="concept-card searchable"><h3>Patent threats</h3><p>In 2007 it claimed Linux and other free software broke 235 of its patents, without publicly listing them.</p></article>
+<article class="concept-card searchable"><h3>Perfectly good PCs</h3><p>Windows 10 support ended in 2025, and Windows 11 rejects many PCs that still work. Install Linux instead of binning them.</p></article>
+<article class="concept-card searchable"><h3>Your PC, their rules</h3><p>Ads in the Start menu, pushy updates, data collection and the Recall backlash. No thanks.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="myths"><h2>Linux myths</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>Myth: only for programmers</h3><p>Mint, Ubuntu and Fedora offer friendly desktops for everyday use.</p></article>
+<article class="concept-card searchable"><h3>Myth: you must use the terminal</h3><p>Most daily tasks have graphical apps. The terminal is a handy extra.</p></article>
+<article class="concept-card searchable"><h3>Myth: no games</h3><p>Steam and Proton run thousands of games, though some anti-cheat titles still do not work.</p></article>
+<article class="concept-card searchable"><h3>Myth: no software</h3><p>Browsers, office suites, editors and creative tools are all available.</p></article>
+<article class="concept-card searchable"><h3>Myth: hard to install</h3><p>A guided installer and a live USB let you try it before installing.</p></article>
+<article class="concept-card searchable"><h3>Myth: there is no help</h3><p>Wikis and forums are large, and some companies sell paid support.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="companies"><h2>Companies that helped build Linux</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>Red Hat</h3><p>A major force behind the kernel, GNOME, systemd and Fedora.</p></article>
+<article class="concept-card searchable"><h3>Intel</h3><p>For many years one of the biggest kernel contributors, especially for drivers.</p></article>
+<article class="concept-card searchable"><h3>SUSE</h3><p>An early enterprise Linux company that backs openSUSE and kernel work.</p></article>
+<article class="concept-card searchable"><h3>Canonical</h3><p>Makes Ubuntu, which brought Linux to many new users.</p></article>
+<article class="concept-card searchable"><h3>IBM</h3><p>Invested heavily in Linux from around 2000 and bought Red Hat in 2019.</p></article>
+<article class="concept-card searchable"><h3>Google</h3><p>Builds Android and ChromeOS on Linux and contributes to the kernel.</p></article>
+<article class="concept-card searchable"><h3>AMD</h3><p>Supports open graphics drivers that work well on Linux.</p></article>
+<article class="concept-card searchable"><h3>Linaro and Meta</h3><p>Linaro improves Linux on Arm chips. Meta works on areas such as BPF and Btrfs.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="built"><h2>Built on open source</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>Android phones</h3><p>Android runs on the Linux kernel, so billions of phones depend on it.</p></article>
+<article class="concept-card searchable"><h3>The web</h3><p>Servers such as nginx and Apache deliver a huge share of the websites you visit.</p></article>
+<article class="concept-card searchable"><h3>Secure connections</h3><p>OpenSSL protects logins and payments across much of the internet.</p></article>
+<article class="concept-card searchable"><h3>Video and sound</h3><p>FFmpeg is inside countless players, editors and streaming services.</p></article>
+<article class="concept-card searchable"><h3>Apps that remember</h3><p>SQLite, a public-domain database, sits inside phones and browsers.</p></article>
+<article class="concept-card searchable"><h3>Modern AI and science</h3><p>Much research is built with Python, NumPy and PyTorch.</p></article>
+<article class="concept-card searchable"><h3>Cloud and supercomputers</h3><p>Most of the cloud and all of the top 500 supercomputers run Linux.</p></article>
+<article class="concept-card searchable"><h3>Steam Deck</h3><p>It stands on Linux, KDE, Wine and Mesa.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="help"><h2>Help Linux become better</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>Report bugs</h3><p>Say what you did, what you expected and what happened, and attach logs.</p></article>
+<article class="concept-card searchable"><h3>Write documentation</h3><p>Fix one confusing wiki page. No coding needed.</p></article>
+<article class="concept-card searchable"><h3>Translate</h3><p>Help your language through projects such as GNOME or KDE translation teams.</p></article>
+<article class="concept-card searchable"><h3>Help a beginner</h3><p>Answer a question kindly. Never just say “read the manual”.</p></article>
+<article class="concept-card searchable"><h3>Test new versions</h3><p>Try a beta on a spare machine and report what breaks.</p></article>
+<article class="concept-card searchable"><h3>Contribute code</h3><p>Start with an issue marked good first issue.</p></article>
+<article class="concept-card searchable"><h3>Donate</h3><p>Support a distro, a tool you use or a free software foundation.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="thanks"><h2>Thank you, open source</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>To every developer</h3><p>Thank you for writing code and giving it away. You made the tech world a purer, fairer place and you help us every day.</p></article>
+<article class="concept-card searchable"><h3>Maintainers</h3><p>Thank you for reviewing patches, fixing bugs and staying up late for strangers.</p></article>
+<article class="concept-card searchable"><h3>Writers and translators</h3><p>Thank you for the wikis, manuals and translations that help people learn.</p></article>
+<article class="concept-card searchable"><h3>Testers and helpers</h3><p>Thank you for bug reports, forum answers and patience with beginners.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="valve"><h2>Thank you, Valve</h2><p>Thank you for Proton, Steam on Linux and native Linux builds of CS:GO and CS2. They made Linux gaming far easier to enjoy.</p><div class="concept-grid">
+<article class="concept-card searchable"><h3>Steam on Linux</h3><p>Valve released Steam for Linux in 2013, giving many players a proper way to get games on their distro.</p></article>
+<article class="concept-card searchable"><h3>Proton</h3><p>Announced in 2018 and built on Wine, Proton lets many Windows games run on Linux through Steam.</p></article>
+<article class="concept-card searchable"><h3>CS:GO on Linux</h3><p>Valve brought a native Linux build of Counter-Strike: Global Offensive in 2014.</p></article>
+<article class="concept-card searchable"><h3>CS2 on Linux</h3><p>Counter-Strike 2 arrived in 2023 with a native Linux build too.</p></article>
+<article class="concept-card searchable"><h3>Steam Deck</h3><p>Valve’s handheld from 2022 runs SteamOS, which is Linux, and helped make far more games work well.</p></article>
+<article class="concept-card searchable"><h3>How Valve started</h3><p>Gabe Newell and Mike Harrington, both former Microsoft staff, founded Valve in 1996. Half-Life followed in 1998.</p></article>
+<article class="concept-card searchable"><h3>Who owns Valve</h3><p>Valve is private, with no public shares. Co-founder Gabe Newell leads it and is widely reported to own most of it.</p></article>
+<article class="concept-card searchable"><h3>Steam arrives</h3><p>Steam launched in 2003 to update Valve’s own games and grew into a huge PC game store.</p></article>
+<article class="concept-card searchable"><h3>Great Steam sales</h3><p>Spring, summer, autumn and winter sales bring deep discounts on thousands of games.</p></article>
+<article class="concept-card searchable"><h3>Steam Guard</h3><p>It protects your account with a code from email or the Steam mobile app when you sign in on a new device.</p></article>
+<article class="concept-card searchable"><h3>Steam Support</h3><p>help.steampowered.com handles accounts and purchases. Refunds usually apply within 14 days and under 2 hours played.</p></article>
+<article class="concept-card searchable"><h3>Half-Life 2 and Portal</h3><p>Half-Life 2 in 2004 and Portal in 2007 made Valve famous for clever design.</p></article>
+<article class="concept-card searchable"><h3>Counter-Strike began as a mod</h3><p>Fans made it as a Half-Life modification, and Valve brought the team and game on board.</p></article>
+<article class="concept-card searchable"><h3>Open source graphics</h3><p>Valve pays for work on Mesa drivers and DXVK, which helps every Linux gamer.</p></article>
+<article class="concept-card searchable"><h3>KDE on Steam Deck</h3><p>Desktop mode on the Steam Deck uses KDE Plasma, and Valve supports its development.</p></article>
+<article class="concept-card searchable"><h3>Steam Workshop</h3><p>Players share mods, maps and items right inside Steam.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="cs"><h2>Counter-Strike 2</h2><div class="concept-grid">
+<article class="concept-card searchable"><h3>How popular is it?</h3><p>It is the most played game on Steam, with a record of about 1.86 million players at once in April 2025.</p></article>
+<article class="concept-card searchable"><h3>An honest note</h3><p>It is one of the most popular competitive 5v5 games, but not clearly number one: League of Legends and Valorant report large audiences too.</p></article>
+<article class="concept-card searchable"><h3>Teams and goal</h3><p>Five Terrorists try to plant a bomb while five Counter-Terrorists stop or defuse it.</p></article>
+<article class="concept-card searchable"><h3>The economy</h3><p>Money from wins, losses and kills buys weapons, so saving at the right time matters.</p></article>
+<article class="concept-card searchable"><h3>On Linux</h3><p>Valve ships a native Linux version through Steam.</p></article>
+<article class="concept-card searchable"><h3>Widely recognised</h3><p>Since the 1999 original, it has become one of the most recognised competitive games.</p></article>
+<article class="concept-card searchable"><h3>Rules that last</h3><p>The bomb objective has stayed the same for decades. Match length changed: CS2 plays first to 13.</p></article>
+<article class="concept-card searchable"><h3>Why it feels fair</h3><p>No character abilities. Aim, money and teamwork decide, and teams swap sides at halftime.</p></article>
+<article class="concept-card searchable"><h3>The AK-47, or CV-47</h3><p>CV-47 was its in-game name in older versions. Its spray keeps the same basic shape since CS:GO, though CS2 made it slightly smaller.</p></article>
+<article class="concept-card searchable"><h3>No kernel anti-cheat</h3><p>Well done, Valve: VAC does not install a kernel driver, so CS2 stays friendly to Linux and your privacy.</p></article>
+</div></section>
+    <section class="section-wrap section-block" id="gambits"><h2>Five great chess gambits</h2><p>Classic picks, not an official ranking.</p><div class="concept-grid">
+<article class="concept-card searchable"><h3>Queen’s Gambit</h3><p>Offers a wing pawn to take the centre. Solid and very popular.</p><code>1.d4 d5 2.c4</code></article>
+<article class="concept-card searchable"><h3>King’s Gambit</h3><p>A bold old attack that opens lines early.</p><code>1.e4 e5 2.f4</code></article>
+<article class="concept-card searchable"><h3>Evans Gambit</h3><p>Gives a pawn for fast development in the Italian Game.</p><code>1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4</code></article>
+<article class="concept-card searchable"><h3>Benko Gambit</h3><p>Black gives a pawn for long pressure on the queenside.</p><code>1.d4 Nf6 2.c4 c5 3.d5 b5</code></article>
+<article class="concept-card searchable"><h3>Smith-Morra Gambit</h3><p>A sharp way to meet the Sicilian Defence.</p><code>1.e4 c5 2.d4 cxd4 3.c3</code></article>
+</div></section>
+    <section class="section-wrap section-block" id="cats"><h2>Cool cats</h2><div id="cat-grid"></div><button type="button" id="more-cats">More cats</button></section>
   </main>
 
-  <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">P</span><span>Package<span class="brand-accent">Wiki</span></span></a><p>An independent learning project about Linux software management.</p><span class="footer-note">Built for curious Linux users · 2026</span></footer>
+  <div id="fym" class="fym"><div class="section-wrap"><a href="#home" class="fym-back">← Back</a><h2>Fuck you microsoft</h2><div class="fym-grid">
+<article class="fym-card"><h3>Linux is communism?</h3><p>In 2000 Ballmer compared Linux to communism. Sharing code, how scary.</p></article>
+<article class="fym-card"><h3>“No innovation”</h3><p>Jim Allchin dismissed Linux as cloning existing technology. Then Microsoft shipped Linux inside Windows.</p></article>
+<article class="fym-card"><h3>Against the model</h3><p>In 2001 executive Craig Mundie argued that the open source model could not build mass-market software. Android says hello.</p></article>
+
+<article class="fym-card"><h3>Internet Explorer 6</h3><p>After beating its rivals, Microsoft let IE6 sit for years while web developers suffered.</p></article>
+<article class="fym-card"><h3>The upgrade trap</h3><p>In 2016, closing the Windows 10 pop-up with X could still leave the upgrade scheduled.</p></article>
+<article class="fym-card"><h3>Funding the SCO fight</h3><p>Microsoft paid SCO for licences while SCO was attacking Linux in court.</p></article>
+<article class="fym-card"><h3>“Get the Facts”</h3><p>A 2004 ad campaign pushed one-sided claims that Windows beat Linux.</p></article>
+<article class="fym-card"><h3>The format war</h3><p>Its OOXML format was rushed to ISO approval amid loud complaints about the process.</p></article>
+<article class="fym-card"><h3>Forced accounts</h3><p>Windows 11 Home setup pushes you to sign in online. It is your computer!</p></article>
+<article class="fym-card"><h3>Teams bundling</h3><p>The EU investigated Teams being tied to Office, and Microsoft agreed to changes in 2025.</p></article>
+<article class="fym-card"><h3>The answer</h3><p>Install Linux.</p></article>
+</div></div></div>
+<footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">P</span><span>Package<span class="brand-accent">Wiki</span></span></a><p>An independent learning project about Linux software management.</p><span class="footer-note">Built for curious Linux users · 2026</span></footer>
 <script>
 const searchInput = document.getElementById("site-search");
 const clearButton = document.getElementById("clear-search");
@@ -886,12 +1150,13 @@ document.querySelectorAll(".copy-command").forEach((button) => {
     const line = document.createElement("div");
     if (cls) line.className = cls;
     line.textContent = text || " ";
+    if (!cls) line.className = /^(::|>>>|\[\*\])/.test(text) ? "head" : /successfully|Complete!|100%|\[done\]|^OK/.test(text) ? "ok" : "";
     screen.appendChild(line);
     $("term-screen").scrollTop = $("term-screen").scrollHeight;
     return line;
   }
   async function stream(lines) {
-    for (const text of lines) {
+    for (const text of lines.filter(Boolean)) {
       if (text.endsWith("%")) {
         const label = text.slice(0, -1).padEnd(34);
         const line = print("");
@@ -918,7 +1183,7 @@ document.querySelectorAll(".copy-command").forEach((button) => {
       apk: { pre: [], post: [...each((x, i) => [`(${i}/${c}) Installing ${x}`]), "OK: packages installed"] },
       flatpak: { pre: ["Looking for matches…", "", "        ID                          Branch   Remote", ` 1.     ${n.padEnd(28)}stable   flathub`, ""], q: "Proceed with these changes to the system installation? [Y/n]:", post: [`Installing ${n}%`, "Installation complete."] },
       snap: { pre: [], post: [`Download snap "${n}"%`, `${n} ${v} installed`] },
-    }[mgr];
+    }[fam(mgr)];
   }
 
   const UPDATE = {
@@ -930,7 +1195,10 @@ document.querySelectorAll(".copy-command").forEach((button) => {
     xbps: ["[*] Updating repository index%"], nix: ["unpacking channels...", "no upgrades available"],
     apk: ["fetch APKINDEX.tar.gz", "OK: system is up to date"], flatpak: ["Looking for updates…", "Nothing to do."], snap: ["All snaps up to date."],
   };
-  const TOOLS = { apt: "apt", "apt-get": "apt", pacman: "pacman", dnf: "dnf", zypper: "zypper", emerge: "emerge", qlist: "emerge", "xbps-install": "xbps", "xbps-remove": "xbps", "xbps-query": "xbps", nix: "nix", apk: "apk", flatpak: "flatpak", snap: "snap" };
+  ["yay", "paru"].forEach((x) => { M[x] = { ver: "-1", cmds: [`${x} -S {p}`, `${x} -Rns {p}`, `${x} -Ss {p}`, `${x} -Si {p}`, x, `${x} -Q`], re: [`-S [^-]`, `-R(s|ns)? `, `-Ss `, `-[SQ]i `, `( -Syu)?$`, `-Q$`].map((r) => new RegExp(`^${x} ?${r}`)) }; });
+  UPDATE.yay = UPDATE.paru = [":: Synchronizing package databases...", ":: Searching AUR for updates...", " there is nothing to do"];
+  const fam = (x) => (x === "yay" || x === "paru" ? "pacman" : x);
+  const TOOLS = { yay: "yay", paru: "paru", apt: "apt", "apt-get": "apt", pacman: "pacman", dnf: "dnf", zypper: "zypper", emerge: "emerge", qlist: "emerge", "xbps-install": "xbps", "xbps-remove": "xbps", "xbps-query": "xbps", nix: "nix", apk: "apk", flatpak: "flatpak", snap: "snap" };
   const BINS = { python: "python", python3: "python", node: "nodejs", nvim: "neovim", firefox: "firefox", git: "git", vim: "vim", curl: "curl", htop: "htop", vlc: "vlc", gimp: "gimp" };
 
   function shell(cmd) {
@@ -949,8 +1217,8 @@ document.querySelectorAll(".copy-command").forEach((button) => {
       pwd: [cwd.replace("~", "/home/user")], whoami: ["user"], date: [new Date().toString()], echo: [arg],
       uname: [arg === "-r" ? kernel : arg === "-a" ? `Linux ${distro} ${kernel} x86_64 GNU/Linux` : "Linux"],
       cat: arg === "/etc/os-release" ? [`NAME="${label}"`, `ID=${distro}`] : [`cat: ${arg}: No such file or directory`],
-      free: ["       total   used   free", "Mem:    15Gi  3.2Gi  9.8Gi", "Swap:  4.0Gi     0B  4.0Gi"],
-      df: ["Filesystem  Size  Used Avail Use% Mounted on", "/dev/sda2   234G   41G  182G  19% /"],
+      free: ["       total   used   free", `Mem:  16000Mi  ${STATS[distro][0]}Mi`, "Swap:  4.0Gi     0B  4.0Gi"],
+      df: ["Filesystem  Size  Used Avail Use% Mounted on", `/dev/sda2   234G   ${STATS[distro][1]}G  ${223 - STATS[distro][1]}G  ${Math.round(STATS[distro][1] / 2.34) || 1}% /`],
       fastfetch: [`user@${distro}`, "-------------", `OS: ${label} x86_64`, `Kernel: ${kernel}`, `Shell: ${sh()}`, `Packages: ${612 + have().size} (${D[distro][1]})`, "Memory: 3.2 GiB / 15.5 GiB"],
       history: past.map((c, i) => `  ${i + 1}  ${c}`),
       help: ["Shell: ls cd pwd cat /etc/os-release uname whoami date echo free df fastfetch history clear", `Packages on ${label}:`, ...M[D[distro][1]].cmds.map((c) => "  " + c.replace("{p}", nameOf(pick.value, D[distro][1]))), "After installing, try: " + pick.value + " --version"],
@@ -982,18 +1250,21 @@ document.querySelectorAll(".copy-command").forEach((button) => {
     const auto = / (-y|--noconfirm)(?= |$)/.test(raw);
     const cmd = raw.replace(/^sudo /, "").replace(/ (-y|--noconfirm|--classic)(?= |$)/g, "");
     const first = cmd.split(" ")[0], m = TOOLS[first];
+    const own = cmd.match(/^(pacman -Qo|dpkg -S|rpm -qf|qfile|xbps-query -o|apk info -W|stat|ls -l)(?: (.*))?$/);
+    if (own) return owner(own[1], own[2]);
     if (first === "fastfetch" || first === "neofetch") return fastfetch();
     if (["bash", "zsh", "fish"].includes(cmd)) { $("term-shell").value = cmd; return; }
     if (!m) {
       const out = shell(cmd);
       return out ? stream(out) : print(notFound(first), "err");
     }
-    if (m !== D[distro][1] && m !== "flatpak" && m !== "snap") return print(notFound(first), "err");
+    if (m !== D[distro][1] && m !== "flatpak" && m !== "snap" && !(distro === "arch" && fam(m) === "pacman")) return print(notFound(first), "err");
     mgr = m;
     const action = M[m].re.findIndex((r) => r.test(cmd));
     if (action < 0) return print(`${first}: this practice shell doesn't simulate that. Type help.`, "err");
+    if (sudo && m !== "pacman" && fam(m) === "pacman") return print(`error: do not run ${m} as root. Remove sudo.`, "err");
     if ((M[m].root || m === "snap") && !sudo && [0, 1, 4].includes(action) && !cmd.includes("--pretend")) return print("error: you cannot perform this operation unless you are root.", "err");
-    const mine = [...have()].filter(([, by]) => by === m).map(([k]) => k);
+    const mine = [...have()].filter(([, by]) => fam(by) === fam(m)).map(([k]) => k);
     if (action === 4) return stream(UPDATE[m]);
     if (action === 5) return stream(mine.length ? mine.map((k) => `${nameOf(k)} ${PKGS[k][0]}${M[m].ver}`) : ["No practice packages installed yet."]);
 
@@ -1016,79 +1287,135 @@ document.querySelectorAll(".copy-command").forEach((button) => {
     await stream(p.post); done();
   }
 
-  // Put your own art here to replace a picture, e.g. { arch: "line one\nline two" }
-  const CUSTOM_ART = {};
   const ART = {
-    arch: String.raw` [####]      [####]
- [####]--()--[####]
- [####]  ||  [####]
-        _||_
-       (____)`,
-    debian: String.raw`       /\
-      /  \
-     | () |
-     |    |
-    /| || |\
-   /_|_||_|_\
-      *  *`,
-    ubuntu: String.raw`                .--.
- -  - - ------ (    )
-- - --------- (  ()  )
-  - - - ------ (    )
-                '--'`,
-    fedora: String.raw`        .---.
-     __/ o o \__
-   (__o__o__o__o__)
-       /     \
-      /  . .  \
-     /  .   .  \ `,
-    opensuse: String.raw`            __
-         .-'  )
-      .-'  .-'
-     (__.-'     *
-       /|\
-      / | \
-     /  |  \ `,
-    gentoo: String.raw`       _.._      *
-     .' .-'
-    /  /     *
-    |  |
-    \  '.___.;
-  *  '._    .'
-        ''''`,
-    void: String.raw`  *
-   \       *
-    \     / \
-     *---*   \
-          \   *
-           *`,
-    nixos: String.raw`        .----.
-      /  o     \
-  ===|==========|===
-      \     o  /
-        '----'`,
-    alpine: String.raw`         |
-       \ | /
-    ----(*)----
-       / | \
-         |       +`,
+    arch: String.raw`  _______           _______
+ |#|#|#|#|   ___   |#|#|#|#|
+ |#|#|#|#|==[ o ]==|#|#|#|#|
+ |#|#|#|#|  |___|  |#|#|#|#|
+              |
+           .-'-'-.
+          '._____.'
+              *     .`,
+    debian: String.raw`          /\        .
+         /  \
+        /____\     *
+        | () |
+        | () |
+       /|    |\
+      /_|____|_\
+         )||(
+        (:::::)
+         ':::'   .`,
+    ubuntu: String.raw`  .                  _.---._
+   -- - - ----====  /  o    \
+  - - - -----===== |     O   |
+   --- - ----=====  \  .    /
+      .              '-...-'
+                  *`,
+    fedora: String.raw`           _.---._
+         .'  o o  '.
+     ___/___________\___
+    (___o___o___o___o___)
+         '.._____..'
+          /   :   \
+         /  . : .  \
+        /___________\
+          ^^     ^^`,
+    opensuse: String.raw`                  __
+     *        _.-'  )
+          _.-'   _.'
+      _.-'   _.-'    .
+     (_____.'
+          //|\\
+         // | \\
+        //  |  \\
+       ^^   ^   ^^`,
+    gentoo: String.raw`        _.._     .
+      .' .::'   *
+     /  :::'
+    |  ::::
+    |  ::::.
+     \  ':::._    .-'
+  *   '._ ':::::::'
+         '-....-'    *`,
+    void: String.raw`   *              .
+    '.         *
+      '.     .' '.
+        *--*'     '.
+       /    '.      *
+      /       *----'
+     *        |
+         .    *`,
+    nixos: String.raw`            .-""""-.
+          .'  .::::.'.
+     __..-|  ::::::: |
+  .-'  __ |  :::::' _|..__
+ (  .-'  '.'.    .'.-'    )
+  '.__..---'-....-' __..-'
+          ''""""""''`,
+    alpine: String.raw`             |
+        .    |    .
+          \  |  /
+      ----- (#) -----
+          /  |  \
+        '    |    '
+             |       +`,
   };
   const VERSIONS = { bash: "5.3", zsh: "5.9", fish: "4.1" };
 
-  function fastfetch() {
+  const LOGO = { arch: "a/arch", debian: "d/debian", ubuntu: "u/ubuntu", fedora: "f/fedora", opensuse: "o/opensuse_tumbleweed", gentoo: "g/gentoo", void: "v/void", nixos: "n/nixos", alpine: "a/alpine" };
+  const loaded = {};
+  const loadLogo = async (d) => (loaded[d] ||= await fetch(`https://raw.githubusercontent.com/fastfetch-cli/fastfetch/363902739b12b627a69ab470ad1a658ddc2b9902/src/logo/ascii/${LOGO[d]}.txt`).then((r) => (r.ok ? r.text() : "")).catch(() => ""));
+
+  // sample usage per distro: [memory in MiB, disk in GiB]
+  const STATS = { arch: [412, 6], debian: [520, 9], ubuntu: [1229, 18], fedora: [1126, 15], opensuse: [890, 14], gentoo: [310, 12], void: [240, 4], nixos: [680, 16], alpine: [96, 1] };
+  async function fastfetch() {
     const [label, m, kernel] = D[distro];
-    const art = (CUSTOM_ART[distro] || ART[distro]).split("\n");
-    const info = [`user@${distro}`, "-".repeat(distro.length + 5), `OS: ${label} x86_64`, `Kernel: ${kernel}`, `Shell: ${sh()} ${VERSIONS[sh()]}`, `Packages: ${612 + have().size} (${m})`, "Terminal: PackageWiki", "Memory: 3.2 GiB / 15.5 GiB"];
+    const art = ((await loadLogo(distro)) || ART[distro]).trimEnd().split("\n");
+    const shown = (l) => l.replace(/\$\d/g, "").length;
+    const info = [`user@${distro}`, "─".repeat(28), `OS\t${label} x86_64`, `Kernel\t${kernel}`, "Uptime\t2 hours, 14 mins", `Packages\t${612 + have().size} (${m})`, `Shell\t${sh()} ${VERSIONS[sh()]}`, "Terminal\tPackageWiki", "CPU\tx86_64 (8 cores)", `Disk\t${STATS[distro][1]} GiB / 234 GiB`, `Memory\t${STATS[distro][0]} MiB / 16000 MiB (${Math.round(STATS[distro][0] / 160)}%)`, "", "@colors"];
     const wide = $("term-screen").clientWidth > 520;
-    const width = Math.max(...art.map((l) => l.length)) + 3;
-    const rows = wide ? info.map((text, i) => [(art[i] || "").padEnd(width), text]) : [...art.map((l) => [l, ""]), ...info.map((t) => ["", t])];
+    const width = Math.max(...art.map(shown)) + 3;
+    let tone = 1;
+    const off = Math.max(0, Math.floor((art.length - info.length) / 2));
+    const rows = wide && $("term-screen").clientWidth > (width + 36) * 10 ? Array.from({ length: Math.max(art.length, info.length) }, (_, i) => [(art[i] || "") + " ".repeat(width - shown(art[i] || "")), info[i - off] || ""]) : [...art.map((l) => [l, ""]), ...info.map((t) => ["", t])];
     rows.forEach(([left, right]) => {
       const line = print("");
+      line.classList.add("ff");
       const picture = document.createElement("span");
       picture.className = "art";
-      picture.textContent = left;
-      line.replaceChildren(picture, right || (left ? "" : " "));
+      left.split(/(\$\d)/).forEach((part) => {
+        if (/^\$\d$/.test(part)) { tone = Number(part[1]); return; }
+        const piece = document.createElement("span");
+        piece.className = tone % 2 ? "" : "alt";
+        piece.textContent = part.replaceAll("$$", () => "$");
+        picture.appendChild(piece);
+      });
+      line.replaceChildren(picture);
+      const add = (cls, text, color) => {
+        const s = document.createElement("span");
+        s.className = cls; s.textContent = text;
+        if (color) s.style.background = color;
+        line.appendChild(s);
+      };
+      const [key, value] = right.split("\t");
+      if (right === "@colors") ["#3b3f45", "#d9606a", "#73ba25", "#e6c06b", "#4a90d9", "#9b6bc8", "#2aa9a0", "#e8e6e1"].forEach((c) => add("swatch", "   ", c));
+      else if (value) { add("key", key.padEnd(10)); add("", value); }
+      else if (right) add(right.startsWith("user@") ? "key" : "rule", right);
+      else if (!left) add("", " ");
     });
+  }
+
+  function owner(tool, path) {
+    if (tool === "ls -l") return stream(path ? [`-rwxr-xr-x 1 root root 1.2M Dec 26 09:00 ${path}`] : ["drwxr-xr-x 2 user user 4.0K Dec 26 09:00 Documents", "drwxr-xr-x 2 user user 4.0K Dec 26 09:00 projects"]);
+    if (!path) return print(`usage: ${tool} <file>`, "err");
+    if (tool === "stat") return stream([`  File: ${path}`, "Access: (0755/-rwxr-xr-x)  Uid: (0/root)  Gid: (0/root)"]);
+    const needs = { "pacman -Qo": ["pacman"], "dpkg -S": ["apt"], "rpm -qf": ["dnf", "zypper"], qfile: ["emerge"], "xbps-query -o": ["xbps"], "apk info -W": ["apk"] }[tool];
+    const m = D[distro][1];
+    if (!needs.includes(m)) return print(notFound(tool.split(" ")[0]), "err");
+    const file = path.split("/").pop(), k = BINS[file];
+    if (file === "bash") return print(`${path} is owned by bash 5.3`);
+    return k && have().has(k) ? print(`${path} is owned by ${nameOf(k, m)} ${PKGS[k][0]}`) : print(`error: No package owns ${path}`, "err");
   }
 
   // fish-style autosuggestion
@@ -1111,11 +1438,11 @@ document.querySelectorAll(".copy-command").forEach((button) => {
     option(distroBox, id, label);
     option(lib, (m === "emerge" ? "portage" : m) + "-commands", label);
   });
-  option(lib, "flatpak-commands", "Flatpak"); option(lib, "snap-commands", "Snap");
+  option(lib, "aur-commands", "AUR (yay, paru)"); option(lib, "flatpak-commands", "Flatpak"); option(lib, "snap-commands", "Snap");
   Object.keys(PKGS).forEach((k) => option(pick, k, k));
 
   function filterLibrary() {
-    document.querySelectorAll(".command-section").forEach((s) => s.classList.toggle("other-distro", lib.value !== "all" && s.id !== lib.value));
+    document.querySelectorAll(".command-section").forEach((s) => s.classList.toggle("other-distro", lib.value !== "all" && s.id !== lib.value && s.id !== "owner-commands" && s.id !== "universal-commands" && !(lib.value === "pacman-commands" && s.id === "aur-commands")));
   }
   const showAll = () => { lib.value = "all"; filterLibrary(); };
   lib.addEventListener("change", () => { $("site-search").value = ""; runSearch(); filterLibrary(); });
@@ -1130,8 +1457,6 @@ document.querySelectorAll(".copy-command").forEach((button) => {
   distroBox.addEventListener("change", () => {
     if (busy) { distroBox.value = distro; return; }
     start();
-    lib.value = (D[distro][1] === "emerge" ? "portage" : D[distro][1]) + "-commands";
-    filterLibrary();
   });
   document.querySelectorAll("[data-action]").forEach((b) => b.addEventListener("click", () => {
     if (busy || pending) return;
@@ -1167,27 +1492,47 @@ document.querySelectorAll(".copy-command").forEach((button) => {
   const system = document.getElementById("solar"), lib = document.getElementById("lib-distro");
   // name, logo-inspired color, command section
   const planets = [["pacman", "#1793d1", "pacman"], ["apt", "#d70a53", "apt"], ["dnf", "#3c6eb4", "dnf"], ["zypper", "#73ba25", "zypper"], ["emerge", "#54487a", "portage"], ["xbps", "#478061", "xbps"], ["nix", "#7ebae4", "nix"], ["apk", "#0d597f", "apk"], ["flatpak", "#4a90d9", "flatpak"], ["snap", "#e95420", "snap"]];
-  system.innerHTML = '<div class="sun">PKG</div>';
-  planets.forEach(([name, color, id], i) => {
-    const ring = i % 5;
+  // every manager gets its own orbit; whole-number laps per 90s, so they all line up every 90s
+  const laps = [7, 6, 6, 5, 5, 4, 4, 3, 3, 2];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  system.innerHTML = '<div class="sun">PKG</div><button type="button" id="align">Line up</button>';
+  const bodies = planets.map(([name, color, id], i) => {
+    const dir = i % 2 ? -1 : 1;
     const orbit = document.createElement("div");
-    orbit.className = "orb";
-    // two planets share each ring, on opposite sides
-    orbit.style.cssText = `--d:${28 + ring * 16.5}cqw;--a:${ring * 72 + (i < 5 ? 0 : 180)}deg;--t:${28 + ring * 11}s`;
+    orbit.className = "orb " + (dir > 0 ? "cw" : "ccw");
+    orbit.style.cssText = `--d:${24 + i * 8}cqw;--c:${color}`;
     const planet = document.createElement("button");
-    planet.type = "button";
-    planet.className = "globe";
-    planet.textContent = name;
+    planet.type = "button"; planet.className = "globe"; planet.textContent = name;
     planet.style.background = color;
     if (name === "nix") planet.style.color = "#08131c";
-    planet.setAttribute("aria-label", `Show ${name} commands`);
     planet.addEventListener("click", () => {
       lib.value = `${id}-commands`;
       lib.dispatchEvent(new Event("change"));
       document.getElementById(lib.value).scrollIntoView();
     });
-    orbit.appendChild(planet);
-    system.appendChild(orbit);
+    orbit.appendChild(planet); system.appendChild(orbit);
+    // alternate above and below the sun so planets don't overlap when in line
+    return { orbit, planet, dir, home: i % 2 ? 180 : 0, laps: laps[i] };
+  });
+  let t = 70, mix = 0, locked = false, last = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    mix = Math.max(0, Math.min(1, mix + (locked ? dt : -dt) / 1.2));
+    if (!locked && !calm) t += dt;
+    bodies.forEach((b) => {
+      const free = b.home + b.dir * b.laps * 4 * t;
+      const diff = ((((b.home - free) % 360) + 540) % 360) - 180;
+      const angle = free + diff * mix * mix * (3 - 2 * mix);
+      b.orbit.style.rotate = `${angle}deg`;
+      b.planet.style.rotate = `${-angle}deg`;
+    });
+    system.style.setProperty("--trail", 1 - mix);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.getElementById("align").addEventListener("click", (e) => {
+    locked = !locked;
+    e.target.setAttribute("aria-pressed", locked);
   });
 
   const brand = { arch: "#1793d1", debian: "#d70a53", ubuntu: "#e95420", fedora: "#51a2da", opensuse: "#73ba25", gentoo: "#9b8ec4", void: "#478061", nixos: "#7ebae4", alpine: "#2f86b5" };
@@ -1204,6 +1549,115 @@ document.querySelectorAll(".copy-command").forEach((button) => {
     }));
     document.querySelectorAll(".manager-card, .format-card, .concept-card").forEach((card) => watcher.observe(card));
   }
+})();
+
+// ---- Languages, chess and cats ----
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const targets = [".hero h1", ".hero-lede", "#terminal h2", "#cats h2", "#more-cats", "#align", '[data-action="0"]', '[data-action="1"]', '[data-action="2"]', '[data-action="3"]', '[data-action="4"]', '[data-action="5"]'].map((s) => document.querySelector(s));
+  const original = targets.map((el) => el?.innerHTML);
+  // code: [English name, own name, ...strings in the order of targets]
+  const L = {
+    en: ["English", "English"],
+    mn: ["Mongolian", "Монгол", "Юу суулгаж байгаагаа мэд.", "Линуксийн пакет менежер, программын формат, репозитор болон системийг ажиллуулдаг командуудын өсөн нэмэгдэж буй нэвтэрхий толь.", "Терминал дээр туршаад үз", "Муурнууд", "Өөр муур", "Эгнүүлэх", "Суулгах", "Устгах", "Хайх", "Мэдээлэл", "Шинэчлэх", "Жагсаалт"],
+    es: ["Spanish", "Español", "Conoce lo que instalas.", "Una guía sencilla de los gestores de paquetes de Linux.", "Pruébalo en una terminal", "Gatos", "Más gatos", "Alinear", "Instalar", "Quitar", "Buscar", "Detalles", "Actualizar", "Lista"],
+    fr: ["French", "Français", "Sachez ce que vous installez.", "Un guide simple des gestionnaires de paquets Linux.", "Essayez dans un terminal", "Chats", "Plus de chats", "Aligner", "Installer", "Supprimer", "Chercher", "Infos", "Mettre à jour", "Liste"],
+    ru: ["Russian", "Русский", "Знайте, что вы устанавливаете.", "Простой справочник по пакетным менеджерам Linux.", "Попробуйте в терминале", "Котики", "Ещё котики", "Выстроить", "Установить", "Удалить", "Поиск", "Сведения", "Обновить", "Список"],
+    zh: ["Chinese", "中文", "清楚你安装的是什么。", "简明的 Linux 软件包管理器指南。", "在终端里试一试", "猫咪", "换一批", "排成一线", "安装", "删除", "搜索", "详情", "更新", "列表"],
+    ja: ["Japanese", "日本語", "何をインストールするか知ろう。", "Linuxパッケージマネージャーのやさしいガイド。", "ターミナルで試す", "ねこ", "ほかのねこ", "一列に並べる", "インストール", "削除", "検索", "詳細", "更新", "一覧"],
+  };
+  const boxes = [$("lang-en"), $("lang-own")];
+  boxes.forEach((box, n) => {
+    Object.entries(L).forEach(([code, row]) => box.add(new Option(row[n], code)));
+    box.addEventListener("change", () => {
+      const code = box.value;
+      boxes.forEach((b) => { b.value = code; });
+      document.documentElement.lang = code;
+      targets.forEach((el, i) => { if (!el) return; if (code === "en") el.innerHTML = original[i]; else el.textContent = L[code][i + 2]; });
+    });
+  });
+
+  function cats() {
+    $("cat-grid").textContent = "";
+    for (let i = 0; i < 4; i++) {
+      const img = new Image();
+      img.alt = "Random cat photo"; img.loading = "lazy";
+      img.onerror = () => { img.replaceWith("This cat couldn’t load here."); };
+      img.src = `https://cataas.com/cat?width=400&height=400&n=${Date.now() + i}`;
+      $("cat-grid").appendChild(img);
+    }
+  }
+  $("more-cats").addEventListener("click", cats);
+  cats();
+})();
+</script>
+<script>
+(() => {
+  document.querySelectorAll(".term, .lang, .solar, code, .brand").forEach((el) => el.setAttribute("translate", "no"));
+  const words = {"five great chess gambits": ["Шатрын шилдэг 5 гамбит","Cinco grandes gambitos","Cinq grands gambits","Пять отличных гамбитов","五大经典弃兵开局","名ギャンビット5選"], "companies that helped build linux": ["Линуксийг бүтээлцсэн компаниуд","Empresas que ayudaron a crear Linux","Les entreprises qui ont bâti Linux","Компании, строившие Linux","帮助构建 Linux 的公司","Linux を支えた企業"], "built on open source": ["Нээлттэй эх дээр бүтсэн","Construido con código abierto","Bâti sur l’open source","Построено на open source","建立在开源之上","オープンソースが支えるもの"], "help linux become better": ["Линуксийг сайжруулахад тусал","Ayuda a mejorar Linux","Aidez à améliorer Linux","Помогите улучшить Linux","帮助 Linux 变得更好","Linux をもっと良くしよう"], "the gnu project": ["GNU төсөл","El proyecto GNU","Le projet GNU","Проект GNU","GNU 计划","GNU プロジェクト"], "the linux kernel": ["Линукс цөм","El núcleo Linux","Le noyau Linux","Ядро Linux","Linux 内核","Linux カーネル"], "thank you, open source": ["Баярлалаа, нээлттэй эх","Gracias, código abierto","Merci, l’open source","Спасибо, open source","感谢开源","ありがとう、オープンソース"], "gnu and linux": ["GNU ба Линукс","GNU y Linux","GNU et Linux","GNU и Linux","GNU 与 Linux","GNU と Linux"], "linux vs windows": ["Линукс ба Windows","Linux frente a Windows","Linux face à Windows","Linux против Windows","Linux 对比 Windows","Linux と Windows"], "microsoft and linux": ["Microsoft ба Линукс","Microsoft y Linux","Microsoft et Linux","Microsoft и Linux","微软与 Linux","Microsoft と Linux"], "linux myths": ["Линуксийн тухай домгууд","Mitos sobre Linux","Idées reçues sur Linux","Мифы о Linux","关于 Linux 的误区","Linux の誤解"], "thank you, valve": ["Баярлалаа, Valve", "Gracias, Valve", "Merci, Valve", "Спасибо, Valve", "谢谢你，Valve", "ありがとう、Valve"], "meet tux": ["Tux-тэй танилц", "Conoce a Tux", "Voici Tux", "Знакомьтесь: Tux", "认识 Tux", "Tux を紹介"], "hardware basics": ["Техник хангамжийн үндэс", "Conceptos de hardware", "Bases du matériel", "Основы железа", "硬件基础", "ハードウェアの基本"], "booting and uefi": ["Асаалт ба UEFI", "Arranque y UEFI", "Démarrage et UEFI", "Загрузка и UEFI", "启动与 UEFI", "起動と UEFI"], "package managers": ["Пакет менежерүүд", "Gestores de paquetes", "Gestionnaires de paquets", "Пакетные менеджеры", "软件包管理器", "パッケージマネージャー"], "package formats": ["Пакетын форматууд", "Formatos de paquetes", "Formats de paquets", "Форматы пакетов", "软件包格式", "パッケージ形式"], "command library": ["Командын сан", "Biblioteca de comandos", "Bibliothèque de commandes", "Библиотека команд", "命令库", "コマンド集"], "core concepts": ["Үндсэн ойлголтууд", "Conceptos básicos", "Notions de base", "Основные понятия", "核心概念", "基本概念"], "distribution families": ["Дистрибутивын бүлгүүд", "Familias de distribuciones", "Familles de distributions", "Семейства дистрибутивов", "发行版家族", "ディストリビューションの系統"], "who owns this file?": ["Энэ файлын эзэн хэн бэ?", "¿De quién es este archivo?", "À qui est ce fichier ?", "Чей это файл?", "这个文件属于谁？", "このファイルの所有者は？"], "install": ["Суулгах", "Instalar", "Installer", "Установить", "安装", "インストール"], "remove": ["Устгах", "Quitar", "Supprimer", "Удалить", "删除", "削除"], "search": ["Хайх", "Buscar", "Chercher", "Поиск", "搜索", "検索"], "list installed": ["Суулгасан жагсаалт", "Listar instalados", "Lister les paquets installés", "Список установленных", "列出已安装", "インストール済み一覧"], "package info": ["Пакетын мэдээлэл", "Información del paquete", "Infos du paquet", "О пакете", "软件包信息", "パッケージ情報"], "package details": ["Пакетын дэлгэрэнгүй", "Detalles del paquete", "Détails du paquet", "Подробности пакета", "软件包详情", "パッケージ詳細"], "search installed": ["Суулгаснаас хайх", "Buscar instalados", "Chercher dans les installés", "Поиск установленных", "搜索已安装", "インストール済みを検索"], "find file owner": ["Файл эзэмшигч пакет", "Buscar dueño del archivo", "Trouver le paquet propriétaire", "Найти владельца файла", "查找文件所属包", "ファイルの所有元を調べる"], "find file provider": ["Файл агуулсан пакет", "Buscar proveedor del archivo", "Trouver le fournisseur du fichier", "Найти пакет с файлом", "查找提供文件的包", "ファイルを提供するパッケージ"], "clean cache": ["Кэш цэвэрлэх", "Limpiar caché", "Vider le cache", "Очистить кэш", "清理缓存", "キャッシュを削除"], "upgrade": ["Шинэчлэх", "Actualizar", "Mettre à niveau", "Обновить", "升级", "アップグレード"], "update system": ["Системийг шинэчлэх", "Actualizar el sistema", "Mettre à jour le système", "Обновить систему", "更新系统", "システム更新"], "update index": ["Индекс шинэчлэх", "Actualizar índice", "Actualiser l’index", "Обновить индекс", "更新索引", "インデックス更新"], "reinstall package": ["Пакетыг дахин суулгах", "Reinstalar paquete", "Réinstaller le paquet", "Переустановить пакет", "重新安装软件包", "再インストール"], "copy": ["Хуулах", "Copiar", "Copier", "Копировать", "复制", "コピー"], "commands": ["Командууд", "Comandos", "Commandes", "Команды", "命令", "コマンド"]};
+  const MN = {"Widely recognised": "Өргөн танигдсан", "Since the 1999 original, it has become one of the most recognised competitive games.": "1999 оны анхны хувилбараас хойш хамгийн танигдсан өрсөлдөөнт тоглоомуудын нэг болсон.", "Rules that last": "Тогтвортой дүрэм", "The bomb objective has stayed the same for decades. Match length changed: CS2 plays first to 13.": "Бөмбөгийн зорилго олон арван жил хэвээр. Харин тоглолтын урт өөрчлөгдөж, CS2 дээр 13 хүртэл тоглодог.", "Why it feels fair": "Яагаад шударга вэ", "No character abilities. Aim, money and teamwork decide, and teams swap sides at halftime.": "Дүрийн тусгай чадвар байхгүй. Онолт, мөнгө, багийн ажиллагаа шийддэг, хагас цагт баг талаа солино.", "The AK-47, or CV-47": "AK-47 буюу CV-47", "CV-47 was its in-game name in older versions. Its spray keeps the same basic shape since CS:GO, though CS2 made it slightly smaller.": "CV-47 бол хуучин хувилбар дахь нэр нь. CS:GO-оос хойш буудлагын хэлбэр үндсэндээ хэвээр, CS2 дээр арай жижигссэн.", "No kernel anti-cheat": "Цөмийн anti-cheat байхгүй", "Well done, Valve: VAC does not install a kernel driver, so CS2 stays friendly to Linux and your privacy.": "Сайн байна, Valve: VAC цөмийн драйвер суулгадаггүй тул CS2 Линукс болон нууцлалд ээлтэй.", "Linux is communism?": "Линукс бол коммунизм уу?", "In 2000 Ballmer compared Linux to communism. Sharing code, how scary.": "2000 онд Балмер Линуксийг коммунизмтай зүйрлэсэн. Код хуваалцах гэдэг чинь аймаар юм аа.", "“No innovation”": "“Шинэлэг зүйлгүй”", "Jim Allchin dismissed Linux as cloning existing technology. Then Microsoft shipped Linux inside Windows.": "Жим Оллчин Линуксийг бэлэн технологийг хуулдаг гэж үл тоосон. Дараа нь Microsoft Windows дотроо Линукс оруулсан.", "Against the model": "Загварын эсрэг", "In 2001 executive Craig Mundie argued that the open source model could not build mass-market software. Android says hello.": "2001 онд Крэйг Мунди нээлттэй эхийн загвар олон нийтийн программ бүтээж чадахгүй гэж маргасан. Android мэнд хүргэж байна.", "Lists files, including hidden ones.": "Нуугдмалыг оруулаад файлуудыг жагсаана.", "Moves into a folder.": "Хавтас руу орно.", "Shows where you are.": "Одоо байгаа замыг харуулна.", "Makes a folder.": "Хавтас үүсгэнэ.", "Copies a file.": "Файл хуулна.", "Moves or renames.": "Зөөх эсвэл нэр солих.", "Deletes for good. Double-check first.": "Бүрмөсөн устгана. Эхлээд сайн шалга.", "Prints a file.": "Файлын агуулгыг хэвлэнэ.", "Finds text inside a file.": "Файл дотроос үг хайна.", "Finds files by name.": "Нэрээр нь файл хайна.", "Opens the manual for a command.": "Командын гарын авлагыг нээнэ.", "Makes a script runnable.": "Скриптийг ажиллуулах боломжтой болгоно.", "Lists running processes.": "Ажиллаж буй процессуудыг жагсаана.", "Shows free disk space.": "Дискний сул зайг харуулна.", "Shows the size of a folder.": "Хавтасны хэмжээг харуулна.", "Checks a network connection.": "Сүлжээний холболтыг шалгана.", "Unpacks an archive.": "Архивыг задална.", "Shows earlier commands.": "Өмнөх командуудыг харуулна.", "Works on every distro": "Бүх дистрибутивт ажиллана", "Queen’s Gambit": "Бэрсний гамбит", "Offers a wing pawn to take the centre. Solid and very popular.": "Төвийг эзлэхийн тулд захын хүү санал болгоно. Бат бөх, их алдартай.", "King’s Gambit": "Ноёны гамбит", "A bold old attack that opens lines early.": "Шугамуудыг эрт нээдэг зоригтой сонгодог довтолгоо.", "Evans Gambit": "Эвансын гамбит", "Gives a pawn for fast development in the Italian Game.": "Итали нээлтэд хурдан хөгжлийн төлөө хүү өгнө.", "Benko Gambit": "Бенкогийн гамбит", "Black gives a pawn for long pressure on the queenside.": "Хар бэрсний жигүүрт удаан дарамтын төлөө хүү өгнө.", "Smith-Morra Gambit": "Смит-Моррагийн гамбит", "A sharp way to meet the Sicilian Defence.": "Сицилийн хамгаалалтын эсрэг хурц арга.", "Classic picks, not an official ranking.": "Албан ёсны эрэмбэ биш, сонгодог сонголтууд.", "Red Hat": "Red Hat", "A major force behind the kernel, GNOME, systemd and Fedora.": "Цөм, GNOME, systemd, Fedora-гийн гол хөдөлгөгч хүч.", "Intel": "Intel", "For many years one of the biggest kernel contributors, especially for drivers.": "Олон жилийн турш цөмд, ялангуяа драйверт хамгийн их хувь нэмэр оруулагчдын нэг.", "SUSE": "SUSE", "An early enterprise Linux company that backs openSUSE and kernel work.": "Байгууллагын Линуксийг эрт эхлүүлсэн, openSUSE болон цөмийн ажлыг дэмждэг компани.", "Canonical": "Canonical", "Makes Ubuntu, which brought Linux to many new users.": "Ubuntu-г бүтээж, олон шинэ хэрэглэгчийг Линукст татсан.", "IBM": "IBM", "Invested heavily in Linux from around 2000 and bought Red Hat in 2019.": "2000 оны орчмоос Линукст их хөрөнгө оруулж, 2019 онд Red Hat-ийг худалдан авсан.", "Google": "Google", "Builds Android and ChromeOS on Linux and contributes to the kernel.": "Android, ChromeOS-ийг Линукс дээр бүтээж, цөмд хувь нэмэр оруулдаг.", "AMD": "AMD", "Supports open graphics drivers that work well on Linux.": "Линукс дээр сайн ажилладаг нээлттэй график драйверыг дэмждэг.", "Linaro and Meta": "Linaro ба Meta", "Linaro improves Linux on Arm chips. Meta works on areas such as BPF and Btrfs.": "Linaro Arm чип дээрх Линуксийг сайжруулдаг. Meta BPF, Btrfs зэрэг дээр ажилладаг.", "How popular is it?": "Хэр алдартай вэ", "It is the most played game on Steam, with a record of about 1.86 million players at once in April 2025.": "Steam дээр хамгийн их тоглогддог тоглоом. 2025 оны 4 сард нэгэн зэрэг 1.86 сая орчим тоглогчийн дээд амжилт тогтоосон.", "An honest note": "Үнэнийг хэлэхэд", "It is one of the most popular competitive 5v5 games, but not clearly number one: League of Legends and Valorant report large audiences too.": "Өрсөлдөөнт 5v5 тоглоомуудаас хамгийн алдартайнхын нэг боловч шууд нэгдүгээрт гэж хэлэхгүй. League of Legends, Valorant ч маш олон тоглогчтой.", "Teams and goal": "Баг ба зорилго", "Five Terrorists try to plant a bomb while five Counter-Terrorists stop or defuse it.": "Таван террорист бөмбөг тавихыг оролдож, таван эсрэг террорист зогсоож эсвэл саармагжуулна.", "The economy": "Эдийн засаг", "Money from wins, losses and kills buys weapons, so saving at the right time matters.": "Ялалт, ялагдал, онооллын мөнгөөр зэвсэг авдаг тул зөв үед хуримтлуулах нь чухал.", "On Linux": "Линукс дээр", "Valve ships a native Linux version through Steam.": "Valve Steam-ээр Линуксийн хувилбар гаргадаг.", "Android phones": "Android утас", "Android runs on the Linux kernel, so billions of phones depend on it.": "Android Линукс цөм дээр ажилладаг тул хэдэн тэрбум утас түүнээс хамаардаг.", "The web": "Веб", "Servers such as nginx and Apache deliver a huge share of the websites you visit.": "nginx, Apache зэрэг сервер таны үздэг олон сайтыг хүргэдэг.", "Secure connections": "Аюулгүй холболт", "OpenSSL protects logins and payments across much of the internet.": "OpenSSL интернэтийн нэвтрэлт, төлбөрийн ихэнхийг хамгаалдаг.", "Video and sound": "Дүрс ба дуу", "FFmpeg is inside countless players, editors and streaming services.": "FFmpeg тоо томшгүй тоглуулагч, засварлагч, стрим үйлчилгээнд бий.", "Apps that remember": "Өгөгдөл хадгалдаг аппууд", "SQLite, a public-domain database, sits inside phones and browsers.": "Нийтийн өмчийн SQLite өгөгдлийн сан утас, хөтөч бүрд шахуу бий.", "Modern AI and science": "Орчин үеийн AI ба шинжлэх ухаан", "Much research is built with Python, NumPy and PyTorch.": "Олон судалгааг Python, NumPy, PyTorch ашиглан хийдэг.", "Cloud and supercomputers": "Үүл ба суперкомпьютер", "Most of the cloud and all of the top 500 supercomputers run Linux.": "Үүлний ихэнх болон шилдэг 500 суперкомпьютер бүгд Линуксээр ажилладаг.", "Steam Deck": "Steam Deck", "It stands on Linux, KDE, Wine and Mesa.": "Линукс, KDE, Wine, Mesa дээр тулгуурладаг.", "Report bugs": "Алдаа мэдээлэх", "Say what you did, what you expected and what happened, and attach logs.": "Юу хийсэн, юу хүлээсэн, юу болсныг бичиж, лог хавсарга.", "Write documentation": "Гарын авлага бичих", "Fix one confusing wiki page. No coding needed.": "Ойлгомжгүй нэг wiki хуудсыг зас. Код бичих шаардлагагүй.", "Translate": "Орчуулах", "Help your language through projects such as GNOME or KDE translation teams.": "GNOME, KDE-ийн орчуулгын багаар дамжуулан эх хэлээ дэмж.", "Help a beginner": "Эхлэгчид туслах", "Answer a question kindly. Never just say “read the manual”.": "Асуултад эелдэг хариул. Зүгээр “гарын авлага унш” гэж бүү хэл.", "Test new versions": "Шинэ хувилбар турших", "Try a beta on a spare machine and report what breaks.": "Нөөц компьютер дээр beta туршиж, эвдэрснийг мэдээл.", "Contribute code": "Код оруулах", "Start with an issue marked good first issue.": "“good first issue” тэмдэгтэй ажлаас эхэл.", "Donate": "Хандивлах", "Support a distro, a tool you use or a free software foundation.": "Дистрибутив, ашигладаг хэрэгсэл эсвэл чөлөөт программын санг дэмж.", "Internet Explorer 6": "Internet Explorer 6", "After beating its rivals, Microsoft let IE6 sit for years while web developers suffered.": "Өрсөлдөгчөө ялсныхаа дараа IE6-г олон жил орхиж, веб хөгжүүлэгчдийг зовоосон.", "The upgrade trap": "Шинэчлэлийн урхи", "In 2016, closing the Windows 10 pop-up with X could still leave the upgrade scheduled.": "2016 онд Windows 10-ын цонхыг X-ээр хаасан ч шинэчлэл товлогдсон хэвээр үлдэж байв.", "Funding the SCO fight": "SCO-гийн маргааныг тэтгэсэн нь", "Microsoft paid SCO for licences while SCO was attacking Linux in court.": "SCO Линуксийг шүүхээр довтолж байхад Microsoft түүнд лицензийн төлбөр төлсөн.", "“Get the Facts”": "“Get the Facts”", "A 2004 ad campaign pushed one-sided claims that Windows beat Linux.": "2004 оны зар сурталчилгаа Windows Линуксээс дээр гэх нэг талын мэдэгдэл түгээсэн.", "The format war": "Форматын дайн", "Its OOXML format was rushed to ISO approval amid loud complaints about the process.": "OOXML форматыг шуурхай ISO-оор батлуулсан нь үйл явцын талаар их гомдол дагуулсан.", "Forced accounts": "Албадсан бүртгэл", "Windows 11 Home setup pushes you to sign in online. It is your computer!": "Windows 11 Home суулгахдаа онлайнаар нэвтрэхийг тулгадаг. Энэ чинь таны компьютер!", "Teams bundling": "Teams-ийг хавсаргасан нь", "The EU investigated Teams being tied to Office, and Microsoft agreed to changes in 2025.": "ЕХ Teams-ийг Office-д хавсаргасныг шалгаж, Microsoft 2025 онд өөрчлөхөөр болсон.", "The answer": "Хариулт", "Install Linux.": "Линукс суулга.", "How it began": "Хэрхэн эхэлсэн", "Richard Stallman announced GNU in 1983 to build a free Unix-like system. GNU means GNU’s Not Unix.": "Ричард Сталлман 1983 онд Unix-тэй төстэй чөлөөт систем бүтээх GNU төслийг зарласан. GNU бол “GNU is Not Unix” гэсэн үг.", "The four freedoms": "Дөрвөн эрх чөлөө", "You may run the program, study it, share it and share your changed versions.": "Программыг ажиллуулах, судлах, түгээх, өөрчилсөн хувилбараа түгээх эрхтэй.", "Free Software Foundation": "Чөлөөт программын сан", "Stallman founded the FSF in 1985 to support the movement.": "Сталлман энэ хөдөлгөөнийг дэмжихээр 1985 онд FSF-ийг байгуулсан.", "The GPL licence": "GPL лиценз", "First released in 1989, it keeps shared versions of a program free as well.": "1989 онд анх гарсан бөгөөд түгээсэн хувилбарууд мөн чөлөөт хэвээр үлдэхийг шаарддаг.", "Famous tools": "Алдартай хэрэгслүүд", "GCC, Bash, Emacs, glibc and the core utilities are used on countless systems.": "GCC, Bash, Emacs, glibc, үндсэн хэрэгслүүдийг тоо томшгүй олон системд ашигладаг.", "GNU and Linux together": "GNU ба Линукс хамтдаа", "GNU supplied the tools and Linux supplied a kernel. Together they make a complete system.": "GNU хэрэгслүүдийг, Линукс цөмийг өгсөн. Хамтдаа бүрэн систем болдог.", "A student hobby": "Оюутны хобби", "Linus Torvalds announced his kernel in Helsinki in 1991 and moved it to GPL version 2 in 1992.": "Линус Торвальдс 1991 онд Хельсинкид цөмөө зарлаж, 1992 онд GPL 2 лиценз рүү шилжүүлсэн.", "What a kernel does": "Цөм юу хийдэг вэ", "It manages the processor, memory and devices so that programs can use them safely.": "Процессор, санах ой, төхөөрөмжийг удирдаж, программууд аюулгүй ашиглах боломж олгодог.", "Where it runs": "Хаана ажилладаг вэ", "Android phones, routers, most web servers and all of the top 500 supercomputers.": "Android утас, чиглүүлэгч, ихэнх веб сервер, дэлхийн шилдэг 500 суперкомпьютер бүгд.", "Built in the open": "Нээлттэй бүтээдэг", "Thousands of people send patches, maintainers review them and a new release arrives every nine or ten weeks.": "Олон мянган хүн засвар илгээж, хариуцагчид хянаж, есөн арван долоо хоног тутам шинэ хувилбар гардаг.", "C and Rust": "C ба Rust", "The kernel is mostly written in C, with Rust support added in 2022.": "Цөмийг голчлон C хэлээр бичсэн бөгөөд 2022 онд Rust дэмжлэг нэмсэн.", "Git": "Git", "Torvalds also created Git in 2005 to manage kernel development.": "Торвальдс цөмийн хөгжүүлэлтийг удирдахын тулд 2005 онд Git-ийг бүтээсэн.", "Kernel credits": "Цөмийн гавьяатнууд", "Linux was created by Linus Torvalds. Greg Kroah-Hartman, the subsystem maintainers and thousands of contributors keep it going.": "Линуксийг Линус Торвальдс бүтээсэн. Грег Кроа-Хартман, дэд системийн хариуцагчид, олон мянган хувь нэмэр оруулагч түүнийг авч явдаг.", "Half-Life 2 and Portal": "Half-Life 2 ба Portal", "Half-Life 2 in 2004 and Portal in 2007 made Valve famous for clever design.": "2004 оны Half-Life 2, 2007 оны Portal Valve-ийг ухаалаг дизайнаараа алдаршуулсан.", "Counter-Strike began as a mod": "Counter-Strike мод байсан", "Fans made it as a Half-Life modification, and Valve brought the team and game on board.": "Фенүүд Half-Life-ийн мод болгон бүтээсэн бөгөөд Valve баг, тоглоомыг нь авсан.", "Open source graphics": "Нээлттэй эхийн график", "Valve pays for work on Mesa drivers and DXVK, which helps every Linux gamer.": "Valve Mesa драйвер, DXVK-ийн ажлыг санхүүжүүлдэг нь Линуксийн бүх тоглогчид тустай.", "KDE on Steam Deck": "Steam Deck дээрх KDE", "Desktop mode on the Steam Deck uses KDE Plasma, and Valve supports its development.": "Steam Deck-ийн desktop горим KDE Plasma ашигладаг бөгөөд Valve түүний хөгжүүлэлтийг дэмждэг.", "Steam Workshop": "Steam Workshop", "Players share mods, maps and items right inside Steam.": "Тоглогчид мод, газрын зураг, эд зүйлсээ Steam дотроо хуваалцдаг.", "Courtroom monopoly": "Шүүхээр тогтоосон монополь", "A US court ruled that Microsoft illegally protected its Windows monopoly, and the EU fined it 497 million euros in 2004.": "АНУ-ын шүүх Microsoft Windows-ийн монополио хууль бусаар хамгаалсан гэж тогтоосон. ЕХ 2004 онд 497 сая еврогоор торгосон.", "Embrace, extend, extinguish": "Тэвэр, өргөтгө, устга", "The infamous strategy: adopt an open standard, add private extras, then squeeze out rivals. Shameful.": "Нээлттэй стандартыг авч, хаалттай нэмэлт хийж, дараа нь өрсөлдөгчөө шахах муу нэртэй стратеги. Ичмээр.", "The Halloween documents": "Халловины баримтууд", "Leaked 1998 memos showed Microsoft studying how to fight open source.": "1998 онд алдагдсан дотоод баримтууд Microsoft нээлттэй эхтэй хэрхэн тэмцэхээ судалж байсныг харуулсан.", "Patent threats": "Патентын сүрдүүлэг", "In 2007 it claimed Linux and other free software broke 235 of its patents, without publicly listing them.": "2007 онд Линукс болон чөлөөт программ 235 патентыг нь зөрчсөн гэж мэдэгдсэн ч жагсаалтыг нь нийтлээгүй.", "Perfectly good PCs": "Ажилладаг компьютерууд", "Windows 10 support ended in 2025, and Windows 11 rejects many PCs that still work. Install Linux instead of binning them.": "Windows 10-ын дэмжлэг 2025 онд дууссан, Windows 11 олон сайн компьютерийг голдог. Хаяхын оронд Линукс суулга.", "Your PC, their rules": "Таны компьютер, тэдний дүрэм", "Ads in the Start menu, pushy updates, data collection and the Recall backlash. No thanks.": "Start цэсэн дэх зар, тулгасан шинэчлэл, мэдээлэл цуглуулалт, Recall-ийн шуугиан. Хэрэггүй, баярлалаа.", "To every developer": "Бүх хөгжүүлэгчид", "Thank you for writing code and giving it away. You made the tech world a purer, fairer place and you help us every day.": "Код бичээд үнэгүй хуваалцсанд баярлалаа. Та нар технологийн ертөнцийг илүү ариун, шударга болгож, бидэнд өдөр бүр тусалдаг.", "Maintainers": "Хариуцагчид", "Thank you for reviewing patches, fixing bugs and staying up late for strangers.": "Засвар хянаж, алдаа засаж, танихгүй хүмүүсийн төлөө шөнөжин суусанд баярлалаа.", "Writers and translators": "Бичигчид ба орчуулагчид", "Thank you for the wikis, manuals and translations that help people learn.": "Хүмүүст суралцахад тусалдаг wiki, гарын авлага, орчуулгад баярлалаа.", "Testers and helpers": "Шалгагчид ба туслагчид", "Thank you for bug reports, forum answers and patience with beginners.": "Алдааны мэдээлэл, форумын хариулт, эхлэгчдэд тэвчээртэй хандсанд баярлалаа.", "Cost and source": "Үнэ ба эх код", "Windows is proprietary and licensed by Microsoft. Most Linux distros are free and open source.": "Windows бол Microsoft-ийн хаалттай, лицензтэй систем. Ихэнх Линукс үнэгүй, нээлттэй эхтэй.", "Control": "Хяналт", "Linux lets you choose the desktop and when to update. Windows decides more of this for you.": "Линукс дээр ширээний орчин, шинэчлэх цагаа өөрөө сонгоно. Windows үүний ихийг таны өмнөөс шийддэг.", "Software and games": "Программ ба тоглоом", "Windows runs more commercial apps and anti-cheat games. Linux has package managers, and Proton runs many Windows games.": "Windows дээр арилжааны программ, anti-cheat-тэй тоглоом илүү ажиллана. Линукс пакет менежертэй, Proton олон тоглоом ажиллуулна.", "The insults": "Доромжлол", "In 2001 Microsoft CEO Steve Ballmer called Linux a cancer, and executive Jim Allchin called open source an intellectual property destroyer.": "2001 онд Microsoft-ийн захирал Стив Балмер Линуксийг хорт хавдар гэж, Жим Оллчин нээлттэй эхийг оюуны өмчийг устгагч гэж нэрлэсэн.", "The turnaround": "Эргэлт", "In 2014 CEO Satya Nadella said Microsoft loves Linux. Windows Subsystem for Linux and Linux Foundation membership followed in 2016.": "2014 онд захирал Сатья Наделла Microsoft Линукст хайртай гэж хэлсэн. 2016 онд WSL гарч, Linux Foundation-д элссэн.", "Their own Linux": "Өөрсдийн Линукс", "Microsoft’s internal CBL-Mariner became Azure Linux. Version 4.0, a Fedora-based server distro, became generally available in November 2026.": "Microsoft-ийн дотоод CBL-Mariner нь Azure Linux болсон. Fedora дээр суурилсан 4.0 серверийн хувилбар 2026 оны 11 сард нийтэд гарсан.", "Myth: only for programmers": "Домог: зөвхөн программистад", "Mint, Ubuntu and Fedora offer friendly desktops for everyday use.": "Mint, Ubuntu, Fedora нь өдөр тутмын хэрэглээнд эвтэйхэн орчинтой.", "Myth: you must use the terminal": "Домог: терминал заавал хэрэгтэй", "Most daily tasks have graphical apps. The terminal is a handy extra.": "Өдөр тутмын ихэнх ажил график программтай. Терминал бол нэмэлт хэрэгсэл.", "Myth: no games": "Домог: тоглоом байхгүй", "Steam and Proton run thousands of games, though some anti-cheat titles still do not work.": "Steam, Proton олон мянган тоглоом ажиллуулна. Гэхдээ anti-cheat-тэй зарим тоглоом ажиллахгүй хэвээр.", "Myth: no software": "Домог: программ байхгүй", "Browsers, office suites, editors and creative tools are all available.": "Хөтөч, оффис, засварлагч, бүтээлийн хэрэгслүүд бүгд бий.", "Myth: hard to install": "Домог: суулгахад хэцүү", "A guided installer and a live USB let you try it before installing.": "Заавартай суулгагч, live USB-ээр суулгахаасаа өмнө туршиж болно.", "Myth: there is no help": "Домог: тусламж байхгүй", "Wikis and forums are large, and some companies sell paid support.": "Wiki, форум асар их бөгөөд зарим компани төлбөртэй дэмжлэг үзүүлдэг.", "How Valve started": "Valve хэрхэн эхэлсэн", "Gabe Newell and Mike Harrington, both former Microsoft staff, founded Valve in 1996. Half-Life followed in 1998.": "Microsoft-д ажиллаж байсан Гэйб Ньюэлл, Майк Харрингтон нар 1996 онд Valve-ийг байгуулсан. 1998 онд Half-Life гарсан.", "Who owns Valve": "Valve хэнийх вэ", "Valve is private, with no public shares. Co-founder Gabe Newell leads it and is widely reported to own most of it.": "Valve бол хувьцаагаа олон нийтэд гаргадаггүй хувийн компани. Үүсгэн байгуулагч Гэйб Ньюэлл удирддаг бөгөөд ихэнхийг нь эзэмшдэг гэж мэдээлдэг.", "Steam arrives": "Steam гарсан нь", "Steam launched in 2003 to update Valve’s own games and grew into a huge PC game store.": "Steam 2003 онд Valve-ийн тоглоомуудыг шинэчлэх зорилгоор гарч, асар том PC тоглоомын дэлгүүр болсон.", "Great Steam sales": "Steam-ийн том хямдрал", "Spring, summer, autumn and winter sales bring deep discounts on thousands of games.": "Хавар, зун, намар, өвлийн хямдралаар олон мянган тоглоом их хэмжээгээр хямдардаг.", "Steam Guard": "Steam Guard", "It protects your account with a code from email or the Steam mobile app when you sign in on a new device.": "Шинэ төхөөрөмжөөс нэвтрэхэд имэйл эсвэл Steam аппын кодоор бүртгэлийг хамгаална.", "Steam Support": "Steam-ийн тусламж", "help.steampowered.com handles accounts and purchases. Refunds usually apply within 14 days and under 2 hours played.": "help.steampowered.com бүртгэл, худалдан авалтад тусална. 14 хоногийн дотор, 2 цагаас бага тоглосон бол ихэвчлэн мөнгийг буцаана.", "Mode": "Горим", "Bot level": "Ботын түвшин", "Human vs bot": "Хүн ботын эсрэг", "Human vs human": "Хүн хүний эсрэг", "Simple": "Энгийн", "Intermediate": "Дунд", "Expert": "Мэргэшсэн", "Grandmaster": "Их мастер", "Maximum": "Дээд", "Steam on Linux": "Линукс дээрх Steam", "Valve released Steam for Linux in 2013, giving many players a proper way to get games on their distro.": "Valve 2013 онд Линуксийн Steam-ийг гаргаж, олон тоглогчид дистрибутив дээрээ тоглоом авах бодит боломж олгосон.", "Proton": "Proton", "Announced in 2018 and built on Wine, Proton lets many Windows games run on Linux through Steam.": "2018 онд танилцуулсан, Wine дээр суурилсан Proton нь Windows-ийн олон тоглоомыг Steam-ээр Линукс дээр ажиллуулдаг.", "CS:GO on Linux": "Линукс дээрх CS:GO", "Valve brought a native Linux build of Counter-Strike: Global Offensive in 2014.": "Valve 2014 онд Counter-Strike: Global Offensive-ийн Линуксийн хувилбарыг гаргасан.", "CS2 on Linux": "Линукс дээрх CS2", "Counter-Strike 2 arrived in 2023 with a native Linux build too.": "Counter-Strike 2 нь 2023 онд мөн Линуксийн хувилбартайгаа гарсан.", "Steam Deck": "Steam Deck", "Valve’s handheld from 2022 runs SteamOS, which is Linux, and helped make far more games work well.": "Valve-ийн 2022 оны гар консол Линукс дээр суурилсан SteamOS-той бөгөөд олон тоглоом сайн ажиллахад тусалсан.", "Thank you for Proton, Steam on Linux and native Linux builds of CS:GO and CS2. They made Linux gaming far easier to enjoy.": "Proton, Линуксийн Steam, CS:GO ба CS2-ын Линуксийн хувилбарт баярлалаа. Та нар Линукс дээр тоглохыг хамаагүй хялбар болгосон.", "Tux": "Tux", "Who is Tux?": "Tux гэж хэн бэ?", "Tux is the penguin mascot of the Linux kernel. You will see him on logos, stickers and sometimes on screen while Linux boots.": "Tux бол Линукс цөмийн сүлд болсон оцон шувуу. Түүнийг лого, наалт, заримдаа Линукс асах үед дэлгэц дээрээс харна.", "Why a penguin?": "Яагаад оцон шувуу вэ?", "Linus Torvalds, who created Linux, liked penguins. He often told the story of being bitten by a little penguin at a zoo in Australia.": "Линуксийг бүтээсэн Linus Torvalds оцон шувуунд дуртай байсан. Тэрээр Австралийн амьтны хүрээлэнд бяцхан оцон шувуунд хазуулсан тухайгаа олонтаа ярьдаг.", "Who drew him?": "Хэн зурсан бэ?", "Larry Ewing drew the well-known version in 1996 using the GIMP image editor.": "Алдартай хувилбарыг Larry Ewing 1996 онд GIMP зураг засварлагчаар зурсан.", "Where the name comes from": "Нэрний гарал", "The name is often explained as Torvalds UniX. It also suggests a tuxedo, which a penguin seems to wear.": "Нэрийг ихэвчлэн Torvalds UniX гэж тайлбарладаг. Мөн оцон шувууны өмссөн мэт харагддаг смокинг (tuxedo) гэсэн үгийг санагдуулдаг.", "Image: Tux by Larry Ewing (lewing@isc.tamu.edu), made with The GIMP.": "Зураг: Tux, зохиогч Larry Ewing (lewing@isc.tamu.edu), The GIMP ашиглан бүтээсэн.", "Installs from the official repositories or the AUR.": "Албан репозитор эсвэл AUR-аас суулгана.", "The same job with paru.": "paru-гаар мөн адил суулгана.", "Updates repository and AUR packages together.": "Репозитор болон AUR пакетуудыг хамт шинэчилнэ.", "Searches the repositories and the AUR.": "Репозитор болон AUR-аас хайна.", "Shows details before you install.": "Суулгахаас өмнө дэлгэрэнгүйг харуулна.", "Removes a package and dependencies it no longer needs.": "Пакет болон хэрэггүй болсон хамаарлыг устгана.", "Lists packages that are not from the official repositories.": "Албан репозитороос бус пакетуудыг жагсаана.", "Prints the PKGBUILD so you can read it first.": "Эхлээд уншихын тулд PKGBUILD-ийг хэвлэнэ.", "Read the build file": "Бүтээх файлыг унших", "AUR helpers for Arch. AUR packages are shared by users, so read the PKGBUILD before installing. Do not run yay or paru with sudo.": "Arch-ийн AUR туслах хэрэгслүүд. AUR пакетыг хэрэглэгчид оруулдаг тул суулгахаас өмнө PKGBUILD-ийг уншаарай. yay, paru-г sudo-той бүү ажиллуул.", "CPU (processor)": "CPU (процессор)", "Runs the instructions of every program. More cores help it do several jobs at once.": "Бүх программын зааврыг гүйцэтгэнэ. Олон цөмтэй бол зэрэг олон ажил хийхэд тустай.", "RAM (memory)": "RAM (санах ой)", "Fast, temporary space for running programs. It is cleared when the power goes off.": "Ажиллаж буй программын хурдан, түр санах ой. Тэжээл тасрахад арилна.", "Storage": "Хадгалах төхөөрөмж", "SSDs and hard drives keep your files and system after shutdown. SSDs are much faster.": "SSD, хатуу диск нь унтраасны дараа ч файл, системийг хадгална. SSD хамаагүй хурдан.", "GPU (graphics)": "GPU (график карт)", "Draws images and video. It may be built into the CPU or be a separate card.": "Зураг, видеог дүрслэнэ. CPU дотор суурилсан эсвэл тусдаа карт байж болно.", "Motherboard": "Эх хавтан", "The main board that connects the parts and stores the firmware.": "Эд ангиудыг холбож, firmware-ийг хадгалдаг үндсэн хавтан.", "Power supply": "Тэжээлийн блок", "Turns wall power into the voltages the computer parts need.": "Залгуурын цахилгааныг эд ангиудад хэрэгтэй хүчдэл болгоно.", "USB devices": "USB төхөөрөмжүүд", "Keyboards, mice, drives and other things you plug in.": "Гар, хулгана, диск болон залгадаг бусад төхөөрөмж.", "What happens at boot": "Асах үед юу болдог вэ", "Firmware starts, then the bootloader loads the kernel, which starts the init system and then your login screen.": "Эхлээд firmware ажиллаж, bootloader цөмийг ачаална. Цөм init системийг асааж, дараа нь нэвтрэх дэлгэц гарна.", "UEFI and BIOS": "UEFI ба BIOS", "UEFI is the modern firmware that replaced the older BIOS. This command shows which mode you booted in.": "UEFI бол хуучин BIOS-ыг орлосон орчин үеийн firmware. Энэ команд ямар горимоор ассаныг харуулна.", "EFI system partition": "EFI системийн хуваалт", "A small FAT partition where UEFI finds bootloader files.": "UEFI bootloader-ийн файлыг олдог жижиг FAT хуваалт.", "GPT and MBR": "GPT ба MBR", "Two ways to lay out partitions. GPT is newer and handles large disks and many partitions.": "Дискийг хуваах хоёр арга. GPT нь шинэ бөгөөд том диск, олон хуваалтыг дэмжинэ.", "GRUB": "GRUB", "The most common Linux bootloader. It works with BIOS and UEFI. Debian and Ubuntu use update-grub.": "Линуксийн хамгийн түгээмэл bootloader. BIOS, UEFI хоёуланд ажиллана. Debian, Ubuntu дээр update-grub ашиглана.", "systemd-boot": "systemd-boot", "A simple boot manager for UEFI only.": "Зөвхөн UEFI-д зориулсан энгийн boot менежер.", "Limine and rEFInd": "Limine ба rEFInd", "Limine is a small modern bootloader. rEFInd is a graphical boot menu for UEFI.": "Limine бол жижиг, орчин үеийн bootloader. rEFInd бол UEFI-ийн график boot цэс.", "Secure Boot": "Secure Boot", "A UEFI feature that only allows trusted, signed boot software to start.": "Зөвхөн итгэмжлэгдсэн, гарын үсэгтэй программыг асаахыг зөвшөөрдөг UEFI боломж.", "Boot entries": "Асаах бичлэгүүд", "Lists the boot options saved in UEFI firmware.": "UEFI-д хадгалсан асаах сонголтуудыг жагсаана.", "Stay safe": "Болгоомжил", "Changing partitions or bootloaders can stop a computer from starting. Back up first and keep a live USB.": "Хуваалт, bootloader өөрчилбөл компьютер асахгүй болж болно. Эхлээд нөөцөлж, live USB бэлэн байлга.", "Hardware": "Техник хангамж", "Booting": "Асаалт", "Managers": "Менежерүүд", "Formats": "Форматууд", "Terminal": "Терминал", "Chess": "Шатар", "Cats": "Муурнууд", "Concepts": "Ойлголтууд", "Explore commands": "Командуудыг үзэх", "Explore package managers": "Пакет менежерүүдтэй танилцах", "Browse the command index": "Командын жагсаалтыг үзэх", "Example only:": "Зөвхөн жишээ:", "you can’t download anything here, and no other packages will work. The sample packages are": "энд юу ч татаж авах боломжгүй бөгөөд өөр пакет ажиллахгүй. Жишээ пакетууд:", "and": "ба", ". Flatpak and Snap offer only some of them.": ". Flatpak, Snap дээр зөвхөн зарим нь бий.", "Try": "Жишээ хайлт:", ", or": "эсвэл", "Different ecosystems, different philosophies. Pick a manager to understand how your distribution handles software.": "Орчин бүр өөрийн гэсэн зарчимтай. Менежерээ сонгоод дистрибутив тань программыг хэрхэн удирддагийг мэдээрэй.", "Arch family": "Arch бүлэг", "The native package manager for Arch Linux and its derivatives, including CachyOS. Fast, direct, and tightly integrated with the system.": "Arch Linux болон CachyOS зэрэг түүнээс гаралтай системүүдийн үндсэн пакет менежер. Хурдан, шулуухан, системтэй нягт уялдсан.", "Format:": "Формат:", "Debian family": "Debian бүлэг", "The high-level package manager used by Debian and many derivatives. It resolves dependencies using configured repositories.": "Debian болон түүнээс гаралтай олон системийн хэрэглэдэг өндөр түвшний пакет менежер. Тохируулсан репозитороос хамаарлуудыг шийдвэрлэнэ.", "RPM family": "RPM бүлэг", "Fedora's modern package manager. It works with RPM packages and repository metadata to manage system software.": "Fedora-гийн орчин үеийн пакет менежер. RPM пакет, репозиторийн мета өгөгдөл ашиглан системийн программыг удирдана.", "openSUSE's command-line package management tool, known for detailed repository and dependency operations.": "openSUSE-ийн командын мөрийн пакет удирдах хэрэгсэл. Репозитор, хамаарлын нарийвчилсан үйлдлээрээ танигдсан.", "Gentoo's flexible package management system. Its emerge tool builds and installs software based on ebuild recipes.": "Gentoo-гийн уян хатан пакет удирдлагын систем. emerge хэрэгсэл нь ebuild жорын дагуу программыг бүтээж суулгана.", "Recipe:": "Жор:", "Void Linux's binary package system. It provides separate tools for installation, removal, and package queries.": "Void Linux-ийн хоёртын пакетын систем. Суулгах, устгах, лавлах тус тусын хэрэгсэлтэй.", "Cross-distro": "Бүх дистрибутивт", "A functional package manager focused on reproducible builds, isolated package storage, and declarative configuration.": "Дахин ижил үр дүнтэй бүтээх, тусгаарлагдсан хадгалалт, зарлах хэлбэрийн тохиргоонд төвлөрсөн функциональ пакет менежер.", "Model:": "Загвар:", "Store paths": "Store замууд", "Alpine Linux's lightweight package manager, designed for a small, efficient base system.": "Alpine Linux-ийн хөнгөн пакет менежер. Жижиг, үр ашигтай суурь системд зориулагдсан.", "Cross-distro apps": "Бүх дистрибутивт ажилладаг апп", "A cross-distribution system for desktop applications. Apps can use shared runtimes and sandbox permissions.": "Ширээний аппуудад зориулсан, дистрибутив харгалзахгүй систем. Аппууд дундын runtime болон хязгаарлагдмал орчны зөвшөөрөл ашиглана.", "Source:": "Эх сурвалж:", "Flathub / remotes": "Flathub / алсын репозитор", "Canonical's application packaging and delivery system, commonly associated with Ubuntu and snapd.": "Canonical-ийн апп багцлах, түгээх систем. Ихэвчлэн Ubuntu болон snapd-тэй холбоотой.", "No matching entries. Try a different search term.": "Тохирох зүйл олдсонгүй. Өөр үгээр хайж үзээрэй.", "A package format is the file structure used to distribute software. It is not always the same thing as the package manager.": "Пакетын формат гэдэг нь программыг түгээхэд ашиглах файлын бүтэц юм. Энэ нь пакет менежертэй үргэлж ижил зүйл биш.", "Debian package": "Debian пакет", "Used by Debian and derivatives. Commonly managed with APT and handled at a lower level by dpkg.": "Debian болон түүнээс гаралтай системүүд ашиглана. Ихэвчлэн APT-аар, доод түвшинд dpkg-ээр удирдана.", "Debian ecosystem": "Debian экосистем", "RPM package": "RPM пакет", "Used across RPM-based distributions such as Fedora and openSUSE. DNF and Zypper manage repository operations.": "Fedora, openSUSE зэрэг RPM дээр суурилсан дистрибутивууд ашиглана. Репозиторийн үйлдлийг DNF, Zypper хариуцна.", "RPM ecosystem": "RPM экосистем", "Arch package": "Arch пакет", "Arch packages commonly use the": "Arch пакетууд ихэвчлэн", "filename extension and are managed by pacman.": "өргөтгөлтэй бөгөөд pacman-аар удирдагдана.", "Arch ecosystem": "Arch экосистем", "Flatpak app": "Flatpak апп", "Flatpak apps are normally installed from remotes by application ID. A standalone bundle is also possible.": "Flatpak аппыг ихэвчлэн алсын репозитороос апп ID-аар нь суулгана. Дангаар нь багцалсан файл ч байж болно.", "Cross-distribution": "Бүх дистрибутивт", "A portable application image. It is generally run directly rather than installed through a system repository.": "Зөөврийн программын дүрс файл. Системийн репозитороос суулгалгүй шууд ажиллуулдаг.", "Portable application": "Зөөврийн программ", "Alpine package": "Alpine пакет", "Alpine's package archive format, managed using the apk-tools command-line utilities.": "Alpine-ийн пакетын архивын формат. apk-tools хэрэгслүүдээр удирдана.", "Alpine ecosystem": "Alpine экосистем", "Commands are grouped by tool. Read the explanation before running commands, especially operations that remove packages or change repositories.": "Командуудыг хэрэгслээр нь бүлэглэсэн. Ажиллуулахаасаа өмнө тайлбарыг уншаарай, ялангуяа пакет устгах, репозитор өөрчлөх үед.", "Safety note:": "Анхааруулга:", "commands below are examples. Replace placeholder names with real package names. Review a package manager's proposed transaction before confirming it. Avoid partial upgrades and do not blindly paste commands from the internet.": "доорх командууд жишээ юм. Орлуулах нэрийг бодит пакетын нэрээр солино. Батлахаасаа өмнө хийгдэх өөрчлөлтийг шалгаарай. Хагас шинэчлэлээс зайлсхийж, интернэтээс командыг бодолгүй хуулж болохгүй.", "Show commands for": "Харуулах командууд:", "Shows the owning user, group and permissions.": "Эзэмшигч хэрэглэгч, бүлэг, зөвшөөрлийг харуулна.", "Prints just the user and group that own the file.": "Зөвхөн файлын эзэмшигч хэрэглэгч, бүлгийг хэвлэнэ.", "Gives a file to another user and group. Check the path first.": "Файлыг өөр хэрэглэгч, бүлэгт шилжүүлнэ. Эхлээд замаа шалгаарай.", "Shows which installed package owns the file.": "Тухайн файлыг аль суулгасан пакет эзэмшдэгийг харуулна.", "Searches installed packages for the file path.": "Суулгасан пакетуудаас файлын замыг хайна.", "Asks the RPM database which package owns the file.": "RPM өгөгдлийн сангаас файлыг аль пакет эзэмшдэгийг асууна.", "Needs the portage-utils package.": "portage-utils пакет шаардлагатай.", "Searches installed packages for the file.": "Суулгасан пакетуудаас файлыг хайна.", "Shows the package that installed the file.": "Файлыг суулгасан пакетыг харуулна.", "Arch Linux, CachyOS, EndeavourOS, Manjaro and other Arch-based systems.": "Arch Linux, CachyOS, EndeavourOS, Manjaro болон Arch дээр суурилсан бусад систем.", "Installs a package from enabled repositories and resolves its required dependencies.": "Идэвхтэй репозитороос пакет суулгаж, шаардлагатай хамаарлыг шийдвэрлэнэ.", "Refreshes repository databases and upgrades installed packages together. This is the normal full-update operation.": "Репозиторийн жагсаалтыг сэргээж, суулгасан пакетуудыг хамтад нь шинэчилнэ. Энэ бол ердийн бүрэн шинэчлэл.", "Searches enabled repository databases for matching package names and descriptions.": "Идэвхтэй репозиторуудаас пакетын нэр, тайлбараар хайна.", "Displays repository information such as version, description, dependencies, and download size.": "Хувилбар, тайлбар, хамаарал, татах хэмжээ зэрэг репозиторийн мэдээллийг харуулна.", "Lists packages currently recorded as installed on the system.": "Системд суулгасан гэж бүртгэгдсэн пакетуудыг жагсаана.", "Searches the local installed-package database, rather than repository listings.": "Репозитор биш, суулгасан пакетын дотоод сангаас хайна.", "Shows detailed information about an installed package, including install date and reason.": "Суулгасан пакетын дэлгэрэнгүй, суулгасан огноо, шалтгааныг харуулна.", "Lists files installed by a package. Useful for finding binaries, icons, and configuration examples.": "Пакетын суулгасан файлуудыг жагсаана. Программ, дүрс, тохиргооны жишээ олоход хэрэгтэй.", "Finds which installed package owns a particular file.": "Тодорхой файлыг аль пакет эзэмшдэгийг олно.", "Removes the named package. Dependencies installed for it may remain if nothing else needs them.": "Нэрлэсэн пакетыг устгана. Түүнд зориулж суулгасан хамаарлууд үлдэж болно.", "Removes the package and dependencies that were installed with it and are no longer required. Review the removal list.": "Пакетыг, дагаж суугаад хэрэггүй болсон хамаарлын хамт устгана. Устгах жагсаалтыг шалгаарай.", "Lists installed packages marked as dependencies that are no longer required by another installed package.": "Хамаарлаар суусан ч одоо хэнд ч хэрэггүй болсон пакетуудыг жагсаана.", "Removes cached package files that are not currently installed. Keeping some cache can help with rollback.": "Одоо суулгаагүй пакетуудын кэш файлыг устгана. Зарим кэшийг үлдээвэл хуучин хувилбарт буцахад тустай.", "Refreshes package databases without upgrading installed packages. Avoid following this with a standalone install, as partial upgrades are unsupported.": "Шинэчлэлгүйгээр зөвхөн пакетын санг сэргээнэ. Дараа нь дан суулгалт хийхээс зайлсхий: хагас шинэчлэлийг дэмждэггүй.", "Removes the package, unneeded dependencies, and system-wide configuration files tracked by the package. User data in your home folder is not automatically erased.": "Пакет, хэрэггүй хамаарал, системийн тохиргооны файлыг нь устгана. Хувийн хавтас дахь өгөгдөл өөрөө устахгүй.", "Lists packages marked as explicitly installed rather than pulled in only as dependencies.": "Хамаарлаар биш, өөрөө сонгож суулгасан пакетуудыг жагсаана.", "Displays a dependency tree. The pactree utility is provided by the pacman-contrib package on Arch-based systems.": "Хамаарлын модыг харуулна. pactree хэрэгсэл pacman-contrib пакетад бий.", "Lists files contained in a package in the synchronized repository database. Useful before installing.": "Репозиторийн сан дахь пакетын файлуудыг жагсаана. Суулгахаас өмнө хэрэгтэй.", "Finds which installed package owns a file path. Replace the example path with the file you want to inspect.": "Файлын замыг эзэмшдэг пакетыг олно. Жишээ замыг шалгах файлаараа солино.", "Checks whether files recorded for an installed package are present. It is a quick integrity check, not a full security audit.": "Пакетын бүртгэлтэй файлууд байгаа эсэхийг шалгана. Бүрэн аюулгүй байдлын шалгалт биш.", "Debian, Ubuntu, Linux Mint and related distributions.": "Debian, Ubuntu, Linux Mint болон ойр төрлийн дистрибутив.", "Downloads current package indexes from configured repositories. It does not install upgrades by itself.": "Репозиторуудаас пакетын шинэ жагсаалтыг татна. Өөрөө шинэчлэл суулгахгүй.", "Upgrades installed packages when the operation does not require removing other packages.": "Бусад пакет устгах шаардлагагүй үед суулгасан пакетуудыг шинэчилнэ.", "Performs a broader upgrade that may install or remove packages to complete dependency changes. Review the plan.": "Хамаарлын өөрчлөлтөд зориулж пакет суулгаж, устгаж болох өргөн шинэчлэл. Төлөвлөгөөг шалгаарай.", "Installs a package and resolves dependencies from configured repositories.": "Пакет суулгаж, репозитороос хамаарлыг шийдвэрлэнэ.", "Removes the package but generally leaves its system configuration files behind.": "Пакетыг устгах ч системийн тохиргооны файлыг нь ихэвчлэн үлдээнэ.", "Removes the package and its package-managed system configuration files.": "Пакетыг системийн тохиргооны файлын хамт устгана.", "Offers to remove automatically installed packages that are no longer needed.": "Автоматаар суусан, хэрэггүй болсон пакетуудыг устгахыг санал болгоно.", "Searches package names and descriptions in available package indexes.": "Боломжит пакетуудаас нэр, тайлбараар хайна.", "Displays package metadata, including version, dependencies, and description.": "Хувилбар, хамаарал, тайлбар зэрэг мэдээллийг харуулна.", "Lists packages that APT recognizes as installed.": "APT-д суулгасан гэж бүртгэгдсэн пакетуудыг жагсаана.", "Installs a local Debian package file and can resolve dependencies using configured repositories.": "Дотоод .deb файлыг суулгаж, хамаарлыг репозитороос шийдвэрлэнэ.", "Lists files recorded as belonging to an installed Debian package.": "Суулгасан Debian пакетад харьяалагдах файлуудыг жагсаана.", "Searches package file indexes for a filename. Requires the optional apt-file tool and its index to be updated.": "Файлын нэрээр пакетын индексээс хайна. apt-file хэрэгсэл, шинэчилсэн индекс хэрэгтэй.", "Downloads a package file into the current directory without installing it.": "Пакетын файлыг суулгалгүй одоогийн хавтсанд татна.", "Asks APT to repair an incomplete dependency state. Inspect the proposed changes before confirming.": "Дутуу хамаарлыг засахыг APT-аас хүснэ. Батлахаас өмнө өөрчлөлтийг шалга.", "Shows installed and candidate versions and which repositories provide them.": "Суулгасан болон боломжит хувилбар, тэдгээрийг өгдөг репозиторыг харуулна.", "Fedora and other DNF-based RPM distributions.": "Fedora болон DNF ашигладаг бусад RPM дистрибутив.", "Installs a package from enabled repositories and resolves dependencies.": "Идэвхтэй репозитороос пакет суулгаж, хамаарлыг шийдвэрлэнэ.", "Removes a package and may also remove dependencies that are no longer needed.": "Пакетыг устгана, хэрэггүй болсон хамаарлыг мөн устгаж болно.", "Checks repositories and upgrades installed packages to available versions.": "Репозиторыг шалгаж, суулгасан пакетуудыг шинэчилнэ.", "Searches package names and summaries.": "Пакетын нэр, товч тайлбараас хайна.", "Shows package metadata such as version, repository, and description.": "Хувилбар, репозитор, тайлбар зэргийг харуулна.", "Lists packages currently installed and known to DNF.": "DNF-д бүртгэлтэй суулгасан пакетуудыг жагсаана.", "Displays a history of package transactions.": "Пакетын үйлдлийн түүхийг харуулна.", "Removes cached repository metadata and package data. DNF downloads what it needs again.": "Кэшлэсэн өгөгдөл, пакетыг устгана. DNF хэрэгтэйг дахин татна.", "Lists packages installed on the system.": "Системд суулгасан пакетуудыг жагсаана.", "Finds which available package provides a file path or command.": "Файл эсвэл командыг агуулсан пакетыг олно.", "Attempts to reverse a previous transaction. Check the proposed changes and package availability first.": "Өмнөх үйлдлийг буцаахыг оролдоно. Эхлээд өөрчлөлт, пакет байгаа эсэхийг шалгаарай.", "Downloads and reinstalls an already installed package from an enabled repository.": "Суулгасан пакетыг репозитороос дахин татаж суулгана.", "openSUSE Leap and Tumbleweed.": "openSUSE Leap болон Tumbleweed.", "Refreshes metadata for configured repositories.": "Репозиторуудын мета өгөгдлийг сэргээнэ.", "Updates installed packages where updates are available.": "Шинэчлэл гарсан пакетуудыг шинэчилнэ.", "Performs a distribution upgrade by reconciling installed packages with repository state. Commonly used for Tumbleweed snapshots; understand vendor and repository changes first.": "Пакетуудыг репозиторийн төлөвтэй тааруулж дистрибутивыг шинэчилнэ. Tumbleweed-д түгээмэл; нийлүүлэгч, репозиторийн өөрчлөлтийг ойлгосон байх хэрэгтэй.", "Installs a package and required dependencies.": "Пакет болон шаардлагатай хамаарлыг суулгана.", "Removes a package after showing the proposed transaction.": "Хийгдэх өөрчлөлтийг харуулаад пакетыг устгана.", "Searches package metadata in enabled repositories.": "Идэвхтэй репозиторуудаас пакет хайна.", "Lists configured repositories and their enabled status.": "Репозиторууд, идэвхтэй эсэхийг нь жагсаана.", "Displays package description, version, repository, and other metadata.": "Тайлбар, хувилбар, репозитор зэрэг мэдээллийг харуулна.", "Lists packages currently installed.": "Суулгасан пакетуудыг жагсаана.", "Searches package metadata for packages that provide a file or capability.": "Файл эсвэл боломжийг хангадаг пакетыг хайна.", "Clears cached repository and package data.": "Кэшлэсэн өгөгдөл, пакетыг цэвэрлэнэ.", "Gentoo Linux.": "Gentoo Linux.", "Synchronizes the local Portage tree with configured repository data.": "Дотоод Portage модыг репозитортой синк хийнэ.", "Builds and installs a package. The": "Пакетыг бүтээж суулгана.", "option shows the planned actions before proceeding.": "сонголт нь үргэлжлүүлэхээс өмнө төлөвлөсөн үйлдлийг харуулна.", "Updates the selected system set, including deep dependencies and USE-flag changes. This can take time and may require configuration work.": "Сонгосон системийн багцыг гүн хамаарал, USE тугийн өөрчлөлтийн хамт шинэчилнэ. Удаж, тохиргоо шаардаж болно.", "Removes a package from the world set. This does not necessarily uninstall it immediately.": "Пакетыг world багцаас хасна. Шууд устгана гэсэн үг биш.", "Proposes removal of packages no longer required. Inspect the proposed list carefully.": "Хэрэггүй болсон пакетуудыг устгахыг санал болгоно. Жагсаалтыг сайн шалга.", "Shows what Portage would install or change without performing the operation.": "Юу ч хийлгүйгээр Portage юуг суулгаж, өөрчлөхийг харуулна.", "Searches the Portage package tree for matching package names and descriptions.": "Portage модноос пакетын нэр, тайлбараар хайна.", "Displays build and environment information relevant to a package.": "Пакетад хамаарах бүтээх орчны мэдээллийг харуулна.", "Shows a proposed dependency tree without installing anything.": "Юу ч суулгалгүй хамаарлын модыг харуулна.", "Reviews and helps merge updated configuration files after package updates.": "Шинэчлэлийн дараа өөрчлөгдсөн тохиргооны файлыг шалгаж нэгтгэхэд тусална.", "Rebuilds the selected world set and its dependency tree. This is an advanced, time-consuming operation.": "world багц, хамаарлыг бүхэлд нь дахин бүтээнэ. Ахисан түвшний, удаан үйлдэл.", "Void Linux.": "Void Linux.", "Synchronizes repository indexes.": "Репозиторийн индексийг синк хийнэ.", "Synchronizes repositories and upgrades installed packages.": "Репозиторыг синк хийж, пакетуудыг шинэчилнэ.", "Installs a package and its dependencies.": "Пакет, түүний хамаарлыг суулгана.", "Removes a package from the system.": "Системээс пакет устгана.", "Removes orphaned packages that are no longer required by installed packages.": "Хэнд ч хэрэггүй болсон өнчин пакетуудыг устгана.", "Searches repository package metadata.": "Репозиторийн пакетуудаас хайна.", "Lists installed packages.": "Суулгасан пакетуудыг жагсаана.", "Shows information about a package in the repository index.": "Репозиторийн индекс дэх пакетын мэдээллийг харуулна.", "Searches the local installed-package database.": "Суулгасан пакетын дотоод сангаас хайна.", "Lists files installed by a package.": "Пакетын суулгасан файлуудыг жагсаана.", "Finds the installed package that owns a file.": "Файлыг эзэмшдэг суулгасан пакетыг олно.", "Forces reinstallation of a package. Useful for repairing files, but it downloads and replaces package contents.": "Пакетыг албадан дахин суулгана. Файл засахад тустай ч агуулгыг дахин татаж солино.", "Removes a package along with dependencies nothing else needs. Check the transaction carefully.": "Пакетыг хэнд ч хэрэггүй хамаарлын хамт устгана. Өөрчлөлтийг сайн шалга.", "Shows packages that depend on the selected package.": "Сонгосон пакетаас хамаардаг пакетуудыг харуулна.", "NixOS and standalone Nix installations.": "NixOS болон бие даасан Nix суулгалт.", "Searches the nixpkgs package collection for a matching attribute or description.": "nixpkgs цуглуулгаас пакет хайна.", "Installs a package into the current user's Nix profile.": "Одоогийн хэрэглэгчийн Nix профайлд пакет суулгана.", "Lists packages installed in the active Nix profile.": "Идэвхтэй профайл дахь пакетуудыг жагсаана.", "Removes a selected item from the current profile. Check the profile list for the correct selector.": "Профайлаас сонгосон зүйлийг хасна. Зөв нэрийг профайлын жагсаалтаас шалга.", "Removes unreachable store paths. Older generations may be needed for rollback, so understand what will become unavailable.": "Хүрэх боломжгүй болсон store замыг устгана. Буцахад хуучин үе хэрэг болж болзошгүй.", "Updates inputs recorded by the flake in the current directory and writes the new lock file.": "Одоогийн хавтасны flake-ийн оролтыг шинэчилж, шинэ lock файл бичнэ.", "Builds the default output described by the flake in the current directory.": "Одоогийн хавтасны flake-ийн үндсэн гаралтыг бүтээнэ.", "Enters a development shell defined by the current flake or project.": "Одоогийн flake эсвэл төслийн хөгжүүлэлтийн орчинд орно.", "Prints store path information for a flake installable.": "Flake-ийн store замын мэдээллийг хэвлэнэ.", "Shows profile history on supported Nix versions, helping inspect previous profile states.": "Дэмждэг Nix хувилбарт профайлын түүхийг харуулна.", "Removes unreachable store paths and old profile generations. This reduces rollback options, so use deliberately.": "Хэрэггүй store зам, хуучин үеийг устгана. Буцах боломж багасах тул болгоомжтой.", "Alpine Linux.": "Alpine Linux.", "Refreshes the local package index from configured repositories.": "Репозиторуудаас пакетын дотоод индексийг сэргээнэ.", "Upgrades installed packages to available versions.": "Суулгасан пакетуудыг шинэчилнэ.", "Removes a package and dependencies that are no longer needed when possible.": "Пакет болон боломжтой бол хэрэггүй болсон хамаарлыг устгана.", "Searches available package indexes.": "Боломжит пакетуудаас хайна.", "Displays information about a package.": "Пакетын мэдээллийг харуулна.", "Displays detailed metadata for an installed package.": "Суулгасан пакетын дэлгэрэнгүй мэдээллийг харуулна.", "Searches package names and descriptions.": "Пакетын нэр, тайлбараас хайна.", "Shows the changes an install would make without applying them.": "Суулгавал гарах өөрчлөлтийг хийлгүйгээр харуулна.", "Cross-distribution desktop applications. Examples use Flathub as the remote.": "Дистрибутив харгалзахгүй ширээний аппууд. Жишээнүүд Flathub ашиглана.", "Flatpak is mainly an application distribution system, not a replacement for your distribution's system package manager. An app ID such as": "Flatpak бол голчлон апп түгээх систем бөгөөд дистрибутивын пакет менежерийг орлохгүй. Жишээ нь", "identifies an application.": "гэх апп ID аппыг тодорхойлно.", "Searches configured Flatpak remotes for applications matching the search term.": "Тохируулсан Flatpak репозиторуудаас апп хайна.", "Adds Flathub as a user-level remote by default. Use": "Анхдагчаар Flathub-ийг хэрэглэгчийн түвшинд нэмнэ. Бүх системд нэмэх бол", "if you intentionally want a system-wide remote.": "ашиглана.", "Installs Firefox from Flathub. Flatpak asks for confirmation and any required runtime downloads.": "Flathub-аас Firefox суулгана. Flatpak баталгаажуулалт асууж, хэрэгтэй runtime татна.", "Launches an installed Flatpak application by its application ID.": "Суулгасан Flatpak аппыг ID-аар нь ажиллуулна.", "Lists installed applications and runtimes.": "Суулгасан апп, runtime-уудыг жагсаана.", "Displays information about an installed application or runtime.": "Суулгасан апп эсвэл runtime-ийн мэдээллийг харуулна.", "Updates installed Flatpak applications and runtimes.": "Flatpak апп, runtime-уудыг шинэчилнэ.", "Uninstalls the selected application. Its user data is normally retained unless you explicitly remove it.": "Сонгосон аппыг устгана. Хэрэглэгчийн өгөгдөл ихэвчлэн үлдэнэ.", "Offers to remove runtimes and extensions no longer used by installed apps.": "Ашиглагдахаа больсон runtime, өргөтгөлийг устгахыг санал болгоно.", "Shows configured remotes and details such as their URLs and scope.": "Тохируулсан репозиторууд, хаяг, хамрах хүрээг харуулна.", "Displays the permissions declared for an installed app, such as filesystem and device access.": "Аппын файл, төхөөрөмжид хандах зэрэг зөвшөөрлийг харуулна.", "Checks and repairs Flatpak installation data. System-wide repair may require elevated privileges.": "Flatpak суулгалтын өгөгдлийг шалгаж засна. Системийн засварт админ эрх хэрэгтэй байж болно.", "Updates only the selected application and its required runtime components.": "Зөвхөн сонгосон апп, түүнд хэрэгтэй runtime-ийг шинэчилнэ.", "Shows information about an application available from a configured remote, without installing it.": "Алсын репозитор дахь аппын мэдээллийг суулгалгүй харуулна.", "Displays permission overrides applied to an application.": "Аппад тавьсан зөвшөөрлийн өөрчлөлтийг харуулна.", "Shows permissions recorded by the desktop portal permission store for the application.": "Ширээний порталын санд бүртгэгдсэн аппын зөвшөөрлийг харуулна.", "Uninstalls the app and removes its app-specific user data. This is destructive for that app profile.": "Аппыг хувийн өгөгдлийнх нь хамт устгана. Өгөгдөл сэргэхгүй.", "Checks and repairs the per-user Flatpak installation.": "Хэрэглэгчийн Flatpak суулгалтыг шалгаж засна.", "Displays Flatpak installation and update history when supported by the system.": "Flatpak суулгалт, шинэчлэлийн түүхийг харуулна.", "Lists installed applications without listing runtimes.": "Runtime-гүйгээр зөвхөн аппуудыг жагсаана.", "Canonical's application packaging system.": "Canonical-ийн апп багцлах систем.", "Searches the Snap Store for matching applications.": "Snap Store-оос апп хайна.", "Installs a snap package. The snapd service must be available on the distribution.": "Snap пакет суулгана. snapd үйлчилгээ ажиллаж байх ёстой.", "Lists installed snaps and their versions.": "Суулгасан snap, хувилбарыг жагсаана.", "Checks for and applies available snap updates.": "Snap шинэчлэлийг шалгаж суулгана.", "Removes an installed snap.": "Суулгасан snap-ийг устгана.", "Displays publisher, channels, versions, and other information about a snap.": "Нийтлэгч, суваг, хувилбар зэрэг мэдээллийг харуулна.", "Reverts a snap to its previously installed revision when that revision is available.": "Боломжтой бол snap-ийг өмнөх хувилбарт нь буцаана.", "Lists interfaces connected to a snap, which helps inspect its access to system resources.": "Snap-д холбогдсон интерфэйсүүдийг жагсаана. Системд хандах эрхийг шалгахад тустай.", "Removes a snap without creating the usual automatic data snapshot. Check before using because it discards that recovery path.": "Snap-ийг өгөгдлийн автомат нөөцгүй устгана. Сэргээх боломжгүй болох тул эхлээд шалга.", "Understanding these ideas makes package-manager output much less mysterious.": "Эдгээр ойлголтыг мэдвэл пакет менежерийн гаралт хамаагүй ойлгомжтой болно.", "Repository": "Репозитор", "A collection of packages and metadata maintained by a distribution, project, or software publisher. Your package manager downloads from configured repositories.": "Дистрибутив, төсөл эсвэл нийтлэгчийн хөтөлдөг пакет, мета өгөгдлийн цуглуулга. Пакет менежер эндээс татна.", "Dependency": "Хамаарал", "A package or component another program needs to work. Package managers resolve many dependencies automatically.": "Өөр программ ажиллахад хэрэгтэй пакет эсвэл бүрэлдэхүүн. Пакет менежер ихэнхийг автоматаар шийдвэрлэнэ.", "Mirror": "Толин сервер", "A server that hosts a copy of repository data. Mirrors help distribute downloads across regions and reduce load on a single server.": "Репозиторийн хуулбарыг байршуулдаг сервер. Татах ачааллыг бүс нутгуудад хуваарилна.", "Package database": "Пакетын өгөгдлийн сан", "Local records about installed packages, versions, files, and dependencies. Package managers use this to track system state.": "Суулгасан пакет, хувилбар, файл, хамаарлын дотоод бүртгэл. Системийн төлөвийг хянахад ашиглана.", "Runtime": "Runtime орчин", "A shared set of libraries and components an application can use. Flatpak runtimes reduce the need for every app to bundle everything.": "Апп ашиглаж болох дундын сангуудын багц. Апп бүр бүгдийг дотроо багтаах шаардлагагүй болно.", "Sandbox": "Хязгаарлагдмал орчин", "A boundary that limits what an application can access. Sandboxing can reduce exposure, but actual protection depends on permissions and system configuration.": "Аппын хандаж чадах зүйлийг хязгаарладаг хашлага. Бодит хамгаалалт нь зөвшөөрөл, тохиргооноос хамаарна.", "Release model": "Хувилбар гаргах загвар", "Rolling distributions update continuously. Fixed-release distributions publish larger, versioned releases with a more defined support period.": "Rolling дистрибутив тасралтгүй шинэчлэгддэг. Тогтмол хувилбарт дистрибутив дэмжлэгийн тодорхой хугацаатай том хувилбар гаргадаг.", "Orphan package": "Өнчин пакет", "A package installed as a dependency that is no longer required by another installed package. Check before removing it.": "Хамаарлаар суусан ч одоо хэнд ч хэрэггүй болсон пакет. Устгахаас өмнө шалга.", "Distributions often share a package format or toolchain, but their repositories, release policies, and defaults can differ.": "Дистрибутивууд пакетын формат, хэрэгслээ хуваалцах боловч репозитор, бодлого, анхдагч тохиргоо нь ялгаатай байж болно.", "Family": "Бүлэг", "Examples": "Жишээ", "Typical package tooling": "Түгээмэл хэрэгсэл", "Common format": "Түгээмэл формат", "ebuild recipes": "ebuild жор", "An independent learning project about Linux software management.": "Линуксийн программ удирдлагын тухай бие даасан сургалтын төсөл.", "Built for curious Linux users · 2026": "Сонирхогч Линукс хэрэглэгчдэд зориулав · 2026"};
+  const order = ["mn", "es", "fr", "ru", "zh", "ja"], nodes = [];
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const node = walk.currentNode, key = node.nodeValue.trim().toLowerCase();
+    if ((words[key] || MN[node.nodeValue.trim()]) && !node.parentElement.closest("[translate=no], script, style")) nodes.push([node, node.nodeValue, key]);
+  }
+  ["lang-en", "lang-own"].forEach((id) => document.getElementById(id).addEventListener("change", (e) => {
+    const i = order.indexOf(e.target.value);
+    nodes.forEach(([node, original, key]) => {
+      const raw = original.trim();
+      node.nodeValue = i === 0 && MN[raw] ? original.replace(raw, () => MN[raw]) : words[key]?.[i] ?? original;
+    });
+    const search = document.getElementById("site-search");
+    search.dataset.en ||= search.placeholder;
+    search.placeholder = i === 0 ? "Пакет, команд хайх…" : search.dataset.en;
+  }));
+})();
+</script>
+<script>
+(() => {
+  const NAMES = { gnu: ["GNU", "GNU"], linux: ["Linux", "Линукс"], companies: ["Companies", "Компаниуд"], cs: ["CS2", "CS2"], gambits: ["Gambits", "Гамбит"], built: ["Built on it", "Нээлттэй эх дээр"], help: ["Help Linux", "Туслах"], thanks: ["Thank you", "Баярлалаа"], compare: ["vs Windows", "Windows-той"], microsoft: ["Microsoft", "Microsoft"], myths: ["Myths", "Домгууд"], valve: ["Valve", "Valve"], home: ["Home", "Нүүр"], terminal: ["Terminal", "Терминал"], managers: ["Managers", "Менежерүүд"], formats: ["Formats", "Форматууд"], commands: ["Commands", "Командууд"], concepts: ["Concepts", "Ойлголтууд"], distros: ["Distros", "Дистрибутивууд"], hardware: ["Hardware", "Техник хангамж"], boot: ["Booting", "Асаалт"], tux: ["Tux", "Tux"], cats: ["Cats", "Муурнууд"] };
+  const sections = [...document.querySelectorAll("main > section[id]")];
+  const bar = document.createElement("nav");
+  bar.id = "tabs"; bar.setAttribute("translate", "no"); bar.setAttribute("aria-label", "Sections");
+  const buttons = sections.map((s) => s.id).map((id) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.tab = id; b.textContent = NAMES[id]?.[0] || id;
+    b.addEventListener("click", () => { show(id); document.getElementById(id).scrollIntoView(); });
+    bar.appendChild(b);
+    return b;
+  });
+  function show(id) {
+    buttons.forEach((b) => b.setAttribute("aria-current", b.dataset.tab === id));
+  }
+  const owner = (el) => el?.closest("main > section[id]")?.id;
+  const rage = document.createElement("a");
+  rage.href = "#fym"; rage.textContent = "Fuck you microsoft"; rage.className = "fym-link";
+  bar.appendChild(rage);
+  document.querySelector(".topbar").appendChild(bar);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".globe")) show("commands");
+    const link = e.target.closest('a[href^="#"]');
+    const target = link && document.getElementById(link.getAttribute("href").slice(1));
+    if (!target || target.id === "fym" || location.hash === "#fym") return;
+    e.preventDefault();
+    show(owner(target) || "home");
+    target.scrollIntoView();
+  }, true);
+  document.addEventListener("change", (e) => {
+    if (e.target.id.startsWith("lang-")) buttons.forEach((b) => { b.textContent = NAMES[b.dataset.tab][e.target.value === "mn" ? 1 : 0]; });
+  });
+  let clicked = false, timer;
+  bar.addEventListener("click", () => { clicked = true; });
+  addEventListener("scroll", () => {
+    clearTimeout(timer);
+    if (clicked) { timer = setTimeout(() => { clicked = false; }, 200); return; }
+    let current = sections[0];
+    sections.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+    show(current.id);
+  }, { passive: true });
+  show(owner(document.getElementById(location.hash.slice(1))) || "home");
 })();
 </script>
 </body>
